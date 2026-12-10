@@ -8,9 +8,13 @@
                   и телеметрия            и защиты
 ```
 
-## LSO-FOC 2319/2320
+## Текущая диагностика АИР56Б2
 
-Актуальный кандидат для прогона на 5 Гц с автостопом через 5 секунд опубликован в [ветке LSO-FOC](https://github.com/11lisov11/mic_practice/tree/codex/lso-foc-5hz). Там находятся исходники, отчёт проверки на ПК и [образы кандидата](https://github.com/11lisov11/mic_practice/releases/tag/v0.2.0-lso.1). Аппаратные замеры этой пары ещё предстоят.
+[Рабочие исходники и отчёты](https://github.com/11lisov11/mic_practice/tree/codex/bench-development) включают сборки Uno Q 2026120105 и Nucleo 2026120106. В [захвате V/f](https://github.com/11lisov11/mic_practice/tree/codex/bench-development/artifacts/live_bench_20261123/air56_trip_history/vf_once_20261201_164045_608997) токовая защита остановила привод через 303 мс. В [отдельном опыте LSO-FOC](https://github.com/11lisov11/mic_practice/blob/codex/bench-development/artifacts/live_bench_20261123/foc_2346_5hz_20261129_183056_255980/capture/start_diagnostic.json) ток намагничивания не достиг диапазона перехода в RUN. Пятисекундный разгон под FOC проверен на модели и требует подтверждения на стенде.
+
+## Предыдущий кандидат LSO-FOC 2319/2320
+
+Ноябрьский кандидат для прогона на 5 Гц с автостопом через 5 секунд опубликован в [ветке LSO-FOC](https://github.com/11lisov11/mic_practice/tree/codex/lso-foc-5hz). Там находятся исходники, отчёт проверки на ПК и [образы кандидата](https://github.com/11lisov11/mic_practice/releases/tag/v0.2.0-lso.1). Аппаратные замеры этой пары ещё предстоят.
 
 ## Проверенный выпуск 2111/2112
 

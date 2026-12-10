@@ -84,7 +84,7 @@ int main(void)
     return subprocess.check_output([str(exe)], text=True, timeout=10).strip()
 
 
-def firmware_fault_and_export():
+def firmware_fault_and_export(observer='ACIM_LSO_CalcAngle'):
     link, _, _ = startup.startup_fixture(ELF)
     fw, s = link.fw, link.s
     fw.cpu.mem_map(0x50000000, 0x1000)
@@ -98,7 +98,7 @@ def firmware_fault_and_export():
     fw.put(link.mc + 25, 6, 'B')  # MCSDK RUN
     lso = s['ACIM_LSO_Component_M1']
     # Hold an impossible estimated rotor speed while feeding valid current ADC frames.
-    angle_fn = s['ACIM_LSO_CalcAngle'] & ~1
+    angle_fn = s[observer] & ~1
     fw.cpu.hook_add(UC_HOOK_CODE, link.stub, user_data='hold observer input', begin=angle_fn, end=angle_fn)
     fw.put(lso + 72, 2 * math.tau, 'f')
     fw.put(lso + 84, 2 * math.tau, 'f')

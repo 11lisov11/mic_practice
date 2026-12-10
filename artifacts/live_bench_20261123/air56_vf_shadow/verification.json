@@ -1,0 +1,372 @@
+{
+  "builds": [
+    2026113001,
+    2026113002
+  ],
+  "cases": {
+    "prior": {
+      "ccr_sha256": "0b4817535736674f4bf20335c6b22c6c712197731748cdf95c5fb25bf1793169",
+      "writes": 320003,
+      "model": {
+        "first_run_ms": null,
+        "start_phase_voltage_vector_peak_V": 15.00186813310614,
+        "current_vector_peak_A": 0.728526366369747,
+        "simulated_rotor_mean_electrical_Hz_at_fault": null,
+        "selected_adc_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "checkpoints": [
+          {
+            "time_ms": 1000,
+            "rpm": 288.6301042714253,
+            "observer_rpm": 0.0
+          },
+          {
+            "time_ms": 2000,
+            "rpm": 297.5936874472316,
+            "observer_rpm": 0.0
+          },
+          {
+            "time_ms": 3000,
+            "rpm": 297.5917910568067,
+            "observer_rpm": 0.0
+          },
+          {
+            "time_ms": 4000,
+            "rpm": 297.58798427954554,
+            "observer_rpm": 0.0
+          },
+          {
+            "time_ms": 5000,
+            "rpm": 297.59118280506567,
+            "observer_rpm": 0.0
+          }
+        ],
+        "stop_ms": 5000,
+        "simulated_ms": 5000,
+        "pole_loss_V": 0.0,
+        "first_fault": 0,
+        "worst_run_speed_error_rpm": 0.0,
+        "speed_band_pass": true,
+        "settled_rpm_range": null,
+        "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+      },
+      "records": []
+    },
+    "candidate": {
+      "ccr_sha256": "0b4817535736674f4bf20335c6b22c6c712197731748cdf95c5fb25bf1793169",
+      "writes": 320003,
+      "model": {
+        "first_run_ms": null,
+        "start_phase_voltage_vector_peak_V": 15.00186813310614,
+        "current_vector_peak_A": 0.728526366369747,
+        "simulated_rotor_mean_electrical_Hz_at_fault": null,
+        "selected_adc_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "checkpoints": [
+          {
+            "time_ms": 1000,
+            "rpm": 288.6301042714253,
+            "observer_rpm": 0.0
+          },
+          {
+            "time_ms": 2000,
+            "rpm": 297.5936874472316,
+            "observer_rpm": 0.0
+          },
+          {
+            "time_ms": 3000,
+            "rpm": 297.5917910568067,
+            "observer_rpm": 0.0
+          },
+          {
+            "time_ms": 4000,
+            "rpm": 297.58798427954554,
+            "observer_rpm": 0.0
+          },
+          {
+            "time_ms": 5000,
+            "rpm": 297.59118280506567,
+            "observer_rpm": 0.0
+          }
+        ],
+        "stop_ms": 5000,
+        "simulated_ms": 5000,
+        "pole_loss_V": 0.0,
+        "first_fault": 0,
+        "worst_run_speed_error_rpm": 0.0,
+        "speed_band_pass": true,
+        "settled_rpm_range": null,
+        "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+      },
+      "records": [
+        [
+          3515,
+          17600,
+          -992,
+          -112,
+          -89,
+          2658,
+          -10175,
+          320,
+          0.7225155234336853,
+          31.278188705444336,
+          30.99677085876465
+        ],
+        [
+          3515,
+          18000,
+          -208,
+          -928,
+          1817,
+          1942,
+          -1986,
+          320,
+          0.7220715880393982,
+          31.338666915893555,
+          31.08588409423828
+        ],
+        [
+          3515,
+          18400,
+          688,
+          -1200,
+          2658,
+          88,
+          6216,
+          320,
+          0.7215325832366943,
+          31.5314884185791,
+          31.214935302734375
+        ],
+        [
+          3515,
+          18800,
+          1184,
+          -768,
+          1942,
+          -1818,
+          14419,
+          320,
+          0.7214128971099854,
+          31.394453048706055,
+          31.13153648376465
+        ],
+        [
+          3515,
+          19200,
+          992,
+          96,
+          88,
+          -2659,
+          22618,
+          320,
+          0.7215238809585571,
+          31.490352630615234,
+          31.230356216430664
+        ],
+        [
+          3515,
+          19600,
+          208,
+          928,
+          -1818,
+          -1943,
+          30808,
+          320,
+          0.7216976284980774,
+          31.390573501586914,
+          31.11916732788086
+        ],
+        [
+          3515,
+          20000,
+          -688,
+          1200,
+          -2659,
+          -89,
+          -26541,
+          320,
+          0.7220416069030762,
+          31.442581176757812,
+          31.162900924682617
+        ],
+        [
+          3515,
+          20400,
+          -1184,
+          768,
+          -1943,
+          1817,
+          -18357,
+          320,
+          0.7222214937210083,
+          31.310640335083008,
+          31.059083938598633
+        ],
+        [
+          3515,
+          49600,
+          -992,
+          -96,
+          -89,
+          2658,
+          -10169,
+          320,
+          0.7220413684844971,
+          31.451608657836914,
+          31.183794021606445
+        ],
+        [
+          3515,
+          50000,
+          -208,
+          -928,
+          1817,
+          1942,
+          -1974,
+          320,
+          0.721779465675354,
+          31.344501495361328,
+          31.113998413085938
+        ],
+        [
+          3515,
+          50400,
+          688,
+          -1200,
+          2658,
+          88,
+          6225,
+          320,
+          0.7214257717132568,
+          31.503700256347656,
+          31.203821182250977
+        ],
+        [
+          3515,
+          50800,
+          1184,
+          -768,
+          1942,
+          -1818,
+          14422,
+          320,
+          0.7214331030845642,
+          31.377777099609375,
+          31.11736488342285
+        ],
+        [
+          3515,
+          51200,
+          992,
+          96,
+          88,
+          -2659,
+          22618,
+          320,
+          0.7215754985809326,
+          31.480093002319336,
+          31.220552444458008
+        ],
+        [
+          3515,
+          51600,
+          208,
+          928,
+          -1818,
+          -1943,
+          30810,
+          320,
+          0.7217541337013245,
+          31.387744903564453,
+          31.12181854248047
+        ],
+        [
+          3515,
+          52000,
+          -688,
+          1200,
+          -2659,
+          -89,
+          -26539,
+          320,
+          0.7220513820648193,
+          31.455791473388672,
+          31.166641235351562
+        ],
+        [
+          3515,
+          52400,
+          -1184,
+          768,
+          -1943,
+          1817,
+          -18355,
+          320,
+          0.7222276329994202,
+          31.30481719970703,
+          31.055885314941406
+        ]
+      ]
+    },
+    "overcurrent": {
+      "ccr_sha256": "dd1229d347dd7a0153d8a78ac3945a5451b54610a92ab9cab55247efe32cf47a",
+      "writes": 2559,
+      "model": {
+        "first_run_ms": null,
+        "start_phase_voltage_vector_peak_V": 0.5220883534136458,
+        "current_vector_peak_A": 0.025027285903019083,
+        "simulated_rotor_mean_electrical_Hz_at_fault": null,
+        "selected_adc_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "checkpoints": [],
+        "stop_ms": 40.0,
+        "simulated_ms": 100,
+        "pole_loss_V": 0.0,
+        "first_fault": 64,
+        "worst_run_speed_error_rpm": 0.0,
+        "speed_band_pass": null,
+        "settled_rpm_range": null,
+        "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+      },
+      "records": []
+    }
+  },
+  "off_emulator_max_instructions": 1216,
+  "off_emulator_cases": 64,
+  "physical_DWT_measured": false,
+  "board_commands": 0,
+  "ram_after_bss": 1644
+}

@@ -1,0 +1,841 @@
+{
+  "pair": [
+    2026112339,
+    2026112340
+  ],
+  "recorded": {
+    "capture": {
+      "start_ms": 720211,
+      "end_ms": 720623,
+      "elapsed_ms": 412,
+      "rows": 41,
+      "stop_reason": 4,
+      "max_cycles": 998,
+      "first_fault": 16,
+      "injected_samples": 6401,
+      "dwt_budget_pass": true,
+      "sha256": "55d774a97b1de940d72f070f1bef22778694002c904654ec1eb00e2a7d5e74cd"
+    },
+    "bus_V": 326.0,
+    "timer_ccr": [
+      2656,
+      2420,
+      2892,
+      5184
+    ],
+    "pairs": {
+      "start_ms": 720211,
+      "complete_windows": 200,
+      "rejected_windows": 0,
+      "uv_samples": 3201,
+      "vw_samples": 3200,
+      "plateau_windows": 140,
+      "plateau_reconstructed_id_A": 0.019126814238879145,
+      "plateau_direct_id_A": 0.02908628814074458,
+      "last_reconstructed_id_A": 0.028773716517857144,
+      "last_direct_id_A": 0.0545501708984375,
+      "max_window_difference_A": 0.09111676897321429
+    },
+    "measured_terminal_voltage_valid": false,
+    "exact_sample_replay": {
+      "repetitions_per_frame": 16,
+      "compiled_Id_counts_UV_VW": [
+        42,
+        -11
+      ],
+      "compiled_Id_A_UV_VW": [
+        0.025177001953125,
+        -0.006593976702008928
+      ]
+    },
+    "open_loop_fixed_voltage_zero_initial_flux": {
+      "ideal": {
+        "mean_A": 1.165394694293839,
+        "end_A": 1.340438822731405,
+        "duration_s": 0.28
+      },
+      "timer_deadtime_only": {
+        "mean_A": 0.602502782641492,
+        "end_A": 0.692999654632654,
+        "duration_s": 0.28
+      }
+    },
+    "vd_counts": 2918,
+    "vw_line_command_V": 28.966867469879517,
+    "vd_command_V": 16.724028731315155,
+    "vd_from_firmware_scale_V": 16.761218172901913,
+    "ideal_steady_Id_A": 1.367459422020863,
+    "rs_ohm": 12.23,
+    "requested_Id_A": 0.5053383963448661,
+    "winding_Vd_at_requested_Id_V": 6.180288587297713,
+    "dead_time_us": 1.3411764705882352,
+    "dead_time_loss_per_pole_V": 6.995576470588235,
+    "steady_Id_after_timer_dead_time_only_A": 0.7069691589904901,
+    "implied_total_line_loss_V_if_settled": 28.35073316988065,
+    "implied_per_pole_loss_V_if_symmetric": 14.175366584940326,
+    "raw_sample_Id_A": [
+      0.025957051526829377,
+      -0.006575786386796775
+    ]
+  },
+  "pwm_register_cases": 108,
+  "models": {
+    "candidate_timer_loss_sharp": {
+      "simulation": {
+        "first_run_ms": 184,
+        "start_phase_voltage_vector_peak_V": 17.290944959495317,
+        "current_vector_peak_A": 0.5465912504097722,
+        "selected_adc_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "checkpoints": [],
+        "stop_ms": 248.0,
+        "simulated_ms": 5000,
+        "pole_loss_V": null,
+        "first_fault": 32,
+        "speed_band_pass": null,
+        "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+      },
+      "compare_snapshots": {
+        "100": [
+          2656,
+          2472,
+          2840
+        ],
+        "200": [
+          2656,
+          2430,
+          2882
+        ]
+      },
+      "inverter_model": {
+        "switching_us": 1.3411764705882352,
+        "assumed_conduction_V": 0.75,
+        "sign_transition_A": 0.004,
+        "averaged_period_substeps": 8
+      },
+      "largest_common_shift_eighths": 0,
+      "rotor_fault": {
+        "start_ms": 3514,
+        "reason": "rotor_rate",
+        "samples": 256,
+        "field_hz": 1.511132836341858,
+        "rotor_hz": 1.3417646884918213,
+        "reference_hz": 0.11250028759241104,
+        "measured_slip_hz": 0.0,
+        "current_equivalent_flux_counts": 795.783447265625
+      },
+      "common_mode_capture": {
+        "start_ms": 3514,
+        "centered": {
+          "windows": 0,
+          "uv_id_A": null,
+          "vw_id_A": null
+        },
+        "clamped": {
+          "windows": 0,
+          "uv_id_A": null,
+          "vw_id_A": null
+        },
+        "clamped_vw_ccr": null
+      }
+    },
+    "old_high_loss": {
+      "simulation": {
+        "first_run_ms": null,
+        "start_phase_voltage_vector_peak_V": 16.724028731315144,
+        "current_vector_peak_A": 0.03971069408079593,
+        "selected_adc_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "checkpoints": [],
+        "stop_ms": 400.0625,
+        "simulated_ms": 500,
+        "pole_loss_V": null,
+        "first_fault": 16,
+        "speed_band_pass": null,
+        "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+      },
+      "compare_snapshots": {
+        "100": [
+          2656,
+          2471,
+          2841
+        ],
+        "200": [
+          2656,
+          2420,
+          2892
+        ],
+        "300": [
+          2656,
+          2420,
+          2892
+        ],
+        "390": [
+          2656,
+          2420,
+          2892
+        ]
+      },
+      "inverter_model": {
+        "switching_us": 2.6,
+        "assumed_conduction_V": 0.75,
+        "sign_transition_A": 0.035,
+        "averaged_period_substeps": 8
+      },
+      "largest_common_shift_eighths": 0,
+      "rotor_fault": null
+    },
+    "old_timer_loss_sharp": {
+      "simulation": {
+        "first_run_ms": 184,
+        "start_phase_voltage_vector_peak_V": 17.290944959495317,
+        "current_vector_peak_A": 0.5465912504097722,
+        "selected_adc_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "checkpoints": [],
+        "stop_ms": 248.0,
+        "simulated_ms": 5000,
+        "pole_loss_V": null,
+        "first_fault": 32,
+        "speed_band_pass": null,
+        "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+      },
+      "compare_snapshots": {
+        "100": [
+          2656,
+          2472,
+          2840
+        ],
+        "200": [
+          2656,
+          2430,
+          2882
+        ]
+      },
+      "inverter_model": {
+        "switching_us": 1.3411764705882352,
+        "assumed_conduction_V": 0.75,
+        "sign_transition_A": 0.004,
+        "averaged_period_substeps": 8
+      },
+      "largest_common_shift_eighths": 0,
+      "rotor_fault": {
+        "start_ms": 3514,
+        "reason": "rotor_rate",
+        "samples": 256,
+        "field_hz": 1.511132836341858,
+        "rotor_hz": 1.3417646884918213,
+        "reference_hz": 0.11250028759241104,
+        "measured_slip_hz": 0.0,
+        "current_equivalent_flux_counts": 795.783447265625
+      }
+    },
+    "old_high_loss_sharp": {
+      "simulation": {
+        "first_run_ms": null,
+        "start_phase_voltage_vector_peak_V": 16.724028731315144,
+        "current_vector_peak_A": 0.015962095631704934,
+        "selected_adc_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "checkpoints": [],
+        "stop_ms": 400.0625,
+        "simulated_ms": 500,
+        "pole_loss_V": null,
+        "first_fault": 16,
+        "speed_band_pass": null,
+        "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+      },
+      "compare_snapshots": {
+        "100": [
+          2656,
+          2470,
+          2842
+        ],
+        "200": [
+          2656,
+          2420,
+          2892
+        ],
+        "300": [
+          2656,
+          2420,
+          2892
+        ],
+        "390": [
+          2656,
+          2420,
+          2892
+        ]
+      },
+      "inverter_model": {
+        "switching_us": 2.6,
+        "assumed_conduction_V": 0.75,
+        "sign_transition_A": 0.004,
+        "averaged_period_substeps": 8
+      },
+      "largest_common_shift_eighths": 0,
+      "rotor_fault": null
+    },
+    "candidate_high_loss_sharp": {
+      "simulation": {
+        "first_run_ms": 340,
+        "start_phase_voltage_vector_peak_V": 22.322326484594374,
+        "current_vector_peak_A": 0.5042014805190774,
+        "selected_adc_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "checkpoints": [],
+        "stop_ms": 404.0,
+        "simulated_ms": 5000,
+        "pole_loss_V": null,
+        "first_fault": 32,
+        "speed_band_pass": null,
+        "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+      },
+      "compare_snapshots": {
+        "100": [
+          2656,
+          2470,
+          2842
+        ],
+        "200": [
+          236,
+          0,
+          472
+        ],
+        "300": [
+          2656,
+          2341,
+          2971
+        ],
+        "390": [
+          2697,
+          2330,
+          2982
+        ]
+      },
+      "inverter_model": {
+        "switching_us": 2.6,
+        "assumed_conduction_V": 0.75,
+        "sign_transition_A": 0.004,
+        "averaged_period_substeps": 8
+      },
+      "largest_common_shift_eighths": 8,
+      "rotor_fault": {
+        "start_ms": 3514,
+        "reason": "rotor_rate",
+        "samples": 256,
+        "field_hz": 2.183422803878784,
+        "rotor_hz": 1.8673244714736938,
+        "reference_hz": 0.11250028759241104,
+        "measured_slip_hz": 0.0,
+        "current_equivalent_flux_counts": 776.8688354492188
+      },
+      "common_mode_capture": {
+        "start_ms": 3514,
+        "centered": {
+          "windows": 25,
+          "uv_id_A": 0.010046822684151786,
+          "vw_id_A": 0.01007080078125
+        },
+        "clamped": {
+          "windows": 10,
+          "uv_id_A": 0.36434718540736605,
+          "vw_id_A": 0.3639275687081473
+        },
+        "clamped_vw_ccr": [
+          0,
+          472
+        ]
+      }
+    },
+    "archive_rows": {
+      "simulation": {
+        "first_run_ms": null,
+        "start_phase_voltage_vector_peak_V": 16.724028731315162,
+        "current_vector_peak_A": 1.3512502184574995,
+        "selected_adc_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "checkpoints": [],
+        "stop_ms": 400.0625,
+        "simulated_ms": 500,
+        "pole_loss_V": 0.0,
+        "first_fault": 16,
+        "speed_band_pass": null,
+        "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+      },
+      "compare_snapshots": {
+        "100": [
+          2656,
+          2467,
+          2845
+        ],
+        "200": [
+          236,
+          0,
+          472
+        ],
+        "300": [
+          236,
+          0,
+          472
+        ],
+        "390": [
+          236,
+          0,
+          472
+        ]
+      },
+      "inverter_model": null,
+      "largest_common_shift_eighths": 8,
+      "rotor_fault": null,
+      "common_mode_capture": {
+        "start_ms": 3514,
+        "centered": {
+          "windows": 25,
+          "uv_id_A": 0.0354156494140625,
+          "vw_id_A": 0.0354156494140625
+        },
+        "clamped": {
+          "windows": 109,
+          "uv_id_A": 0.020986334524492136,
+          "vw_id_A": 0.020986334524492136
+        },
+        "clamped_vw_ccr": [
+          0,
+          472
+        ]
+      }
+    },
+    "zero_feedback": {
+      "simulation": {
+        "first_run_ms": null,
+        "start_phase_voltage_vector_peak_V": 16.724028731315162,
+        "current_vector_peak_A": 1.3510303519718634,
+        "selected_adc_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "checkpoints": [],
+        "stop_ms": 400.0625,
+        "simulated_ms": 500,
+        "pole_loss_V": 0.0,
+        "first_fault": 16,
+        "speed_band_pass": null,
+        "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+      },
+      "compare_snapshots": {
+        "100": [
+          2656,
+          2470,
+          2842
+        ],
+        "200": [
+          236,
+          0,
+          472
+        ],
+        "300": [
+          236,
+          0,
+          472
+        ],
+        "390": [
+          236,
+          0,
+          472
+        ]
+      },
+      "inverter_model": null,
+      "largest_common_shift_eighths": 8,
+      "rotor_fault": null,
+      "common_mode_capture": {
+        "start_ms": 3514,
+        "centered": {
+          "windows": 25,
+          "uv_id_A": 0.0,
+          "vw_id_A": 0.0
+        },
+        "clamped": {
+          "windows": 108,
+          "uv_id_A": 0.0,
+          "vw_id_A": 0.0
+        },
+        "clamped_vw_ccr": [
+          0,
+          472
+        ]
+      }
+    },
+    "nominal": {
+      "simulation": {
+        "first_run_ms": 140,
+        "start_phase_voltage_vector_peak_V": 8.22028530861253,
+        "current_vector_peak_A": 0.541509523989914,
+        "selected_adc_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "checkpoints": [
+          {
+            "time_ms": 1000,
+            "rpm": 160.40695914129466,
+            "observer_rpm": 162.0
+          },
+          {
+            "time_ms": 2000,
+            "rpm": 306.9847330809325,
+            "observer_rpm": 300.0
+          },
+          {
+            "time_ms": 3000,
+            "rpm": 304.8502791534853,
+            "observer_rpm": 300.0
+          },
+          {
+            "time_ms": 4000,
+            "rpm": 303.61584920307627,
+            "observer_rpm": 300.0
+          },
+          {
+            "time_ms": 5000,
+            "rpm": 302.49365447090975,
+            "observer_rpm": 300.0
+          }
+        ],
+        "stop_ms": 5000,
+        "simulated_ms": 5000,
+        "pole_loss_V": 0.0,
+        "first_fault": 0,
+        "speed_band_pass": true,
+        "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+      },
+      "compare_snapshots": {
+        "100": [
+          2656,
+          2546,
+          2766
+        ],
+        "200": [
+          2657,
+          2561,
+          2750
+        ],
+        "300": [
+          2684,
+          2570,
+          2741
+        ],
+        "390": [
+          2724,
+          2578,
+          2734
+        ]
+      },
+      "inverter_model": null,
+      "largest_common_shift_eighths": 0,
+      "rotor_fault": null,
+      "common_mode_capture": {
+        "start_ms": 3514,
+        "centered": {
+          "windows": 0,
+          "uv_id_A": null,
+          "vw_id_A": null
+        },
+        "clamped": {
+          "windows": 0,
+          "uv_id_A": null,
+          "vw_id_A": null
+        },
+        "clamped_vw_ccr": null
+      }
+    },
+    "candidate_high_loss": {
+      "simulation": {
+        "first_run_ms": 338,
+        "start_phase_voltage_vector_peak_V": 22.3232638264027,
+        "current_vector_peak_A": 0.540094104630246,
+        "selected_adc_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "checkpoints": [
+          {
+            "time_ms": 1000,
+            "rpm": 18.841600023523263,
+            "observer_rpm": 0.0
+          },
+          {
+            "time_ms": 2000,
+            "rpm": 335.4624180348053,
+            "observer_rpm": 312.0
+          },
+          {
+            "time_ms": 3000,
+            "rpm": 327.70295627859,
+            "observer_rpm": 312.0
+          },
+          {
+            "time_ms": 4000,
+            "rpm": 309.89135280459385,
+            "observer_rpm": 306.0
+          },
+          {
+            "time_ms": 5000,
+            "rpm": 307.34719621493946,
+            "observer_rpm": 300.0
+          }
+        ],
+        "stop_ms": 5000,
+        "simulated_ms": 5000,
+        "pole_loss_V": null,
+        "first_fault": 0,
+        "speed_band_pass": false,
+        "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+      },
+      "compare_snapshots": {
+        "100": [
+          2656,
+          2471,
+          2841
+        ],
+        "200": [
+          236,
+          0,
+          472
+        ],
+        "300": [
+          2656,
+          2342,
+          2972
+        ],
+        "390": [
+          2627,
+          2332,
+          2981
+        ]
+      },
+      "inverter_model": {
+        "switching_us": 2.6,
+        "assumed_conduction_V": 0.75,
+        "sign_transition_A": 0.035,
+        "averaged_period_substeps": 8
+      },
+      "largest_common_shift_eighths": 8,
+      "rotor_fault": null,
+      "common_mode_capture": {
+        "start_ms": 3514,
+        "centered": {
+          "windows": 25,
+          "uv_id_A": 0.04316057477678571,
+          "vw_id_A": 0.04316057477678571
+        },
+        "clamped": {
+          "windows": 9,
+          "uv_id_A": 0.3673977322048611,
+          "vw_id_A": 0.37006196521577384
+        },
+        "clamped_vw_ccr": [
+          0,
+          472
+        ]
+      }
+    },
+    "timer_loss": {
+      "simulation": {
+        "first_run_ms": 184,
+        "start_phase_voltage_vector_peak_V": 17.22008043097281,
+        "current_vector_peak_A": 0.5430975030933028,
+        "selected_adc_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "checkpoints": [
+          {
+            "time_ms": 1000,
+            "rpm": 143.50198715238005,
+            "observer_rpm": 138.0
+          },
+          {
+            "time_ms": 2000,
+            "rpm": 317.92359714831474,
+            "observer_rpm": 312.0
+          },
+          {
+            "time_ms": 3000,
+            "rpm": 310.99810021761454,
+            "observer_rpm": 306.0
+          },
+          {
+            "time_ms": 4000,
+            "rpm": 310.9278695757905,
+            "observer_rpm": 306.0
+          },
+          {
+            "time_ms": 5000,
+            "rpm": 308.240877448484,
+            "observer_rpm": 306.0
+          }
+        ],
+        "stop_ms": 5000,
+        "simulated_ms": 5000,
+        "pole_loss_V": null,
+        "first_fault": 0,
+        "speed_band_pass": true,
+        "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+      },
+      "compare_snapshots": {
+        "100": [
+          2656,
+          2474,
+          2838
+        ],
+        "200": [
+          2656,
+          2430,
+          2882
+        ],
+        "300": [
+          2686,
+          2439,
+          2873
+        ],
+        "390": [
+          2677,
+          2439,
+          2872
+        ]
+      },
+      "inverter_model": {
+        "switching_us": 1.3411764705882352,
+        "assumed_conduction_V": 0.75,
+        "sign_transition_A": 0.035,
+        "averaged_period_substeps": 8
+      },
+      "largest_common_shift_eighths": 0,
+      "rotor_fault": null,
+      "common_mode_capture": {
+        "start_ms": 3514,
+        "centered": {
+          "windows": 0,
+          "uv_id_A": null,
+          "vw_id_A": null
+        },
+        "clamped": {
+          "windows": 0,
+          "uv_id_A": null,
+          "vw_id_A": null
+        },
+        "clamped_vw_ccr": null
+      }
+    }
+  },
+  "wire": {
+    "default": "FOC",
+    "vf_ack": true,
+    "wrong_mode_rejected": true,
+    "excess_frequency_rejected": true,
+    "live_switch_rejected": true,
+    "rotor_estimate_unavailable_in_vf": true,
+    "stop_disables_pwm": true,
+    "previous_capture_cannot_be_overwritten": true
+  },
+  "archive_files_verified": 1945,
+  "protection_trip_replayed": true,
+  "trip_A": 1.35,
+  "dwt_emulator_cases": 64,
+  "max_emulator_instructions": 1170,
+  "actual_board_DWT_pending": true,
+  "hardware_commands": 0,
+  "hardware_root_cause_proven": false,
+  "approved_for_powered_run": false,
+  "images_sha256": {
+    "ACIM-AIR56B2-LSO_FOC.bin": "617c739c80e3b7bad07e8b3dcd07c20a92a3f169d97c5377a77ab15f8e732bb5",
+    "ACIM-AIR56B2-LSO_FOC.elf": "72acea1a5a558abb556a21600f107d504d857a7d5892e11b296b478b90d7fc41",
+    "ACIM-AIR56B2-LSO_FOC.hex": "356892fef022372cf3f337e2b49d71884ed37b62a5ae91a7df727d83976e5f13",
+    "UNOQ-LSO_CAPTURE.elf-zsk.bin": "f3de4e2721e87f1ce110e2a960d55187c49ceda446330812f383d4ea21f680ac"
+  }
+}

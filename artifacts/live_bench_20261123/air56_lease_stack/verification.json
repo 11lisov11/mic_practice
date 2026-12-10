@@ -1,0 +1,96 @@
+{
+  "pair": [
+    2026120103,
+    2026120104
+  ],
+  "old_nested": {
+    "frames": {
+      "main": 184,
+      "AIR56_OffDwtService": 816,
+      "MC_RunMotorControlTasks": 8,
+      "MC_Scheduler": 152,
+      "TSK_MediumFrequencyTaskM1": 216
+    },
+    "exception_bytes": 208,
+    "lowest_sp": "0x20005088",
+    "bss_end": "0x200051ec",
+    "margin": -356,
+    "tick_address": "0x200050ac",
+    "tick_stores": [
+      {
+        "pc": "0x800e9bc",
+        "value": 0,
+        "r1": 0
+      }
+    ]
+  },
+  "new_nested": {
+    "frames": {
+      "main": 8,
+      "AIR56_OffDwtService": 16,
+      "MC_RunMotorControlTasks": 8,
+      "MC_Scheduler": 152,
+      "TSK_MediumFrequencyTaskM1": 216
+    },
+    "exception_bytes": 208,
+    "lowest_sp": "0x20005458",
+    "bss_end": "0x20004ed8",
+    "margin": 1408,
+    "tick_address": "0x20004d98",
+    "tick_stores": []
+  },
+  "captured": {
+    "start_ms": 1659460,
+    "end_ms": 57935059,
+    "elapsed_ms": 56275599,
+    "rows": 59,
+    "stop_reason": 3,
+    "max_cycles": 1589,
+    "first_fault": 0,
+    "injected_samples": 9385,
+    "dwt_budget_pass": true,
+    "sha256": "111262b9539903d5f27ad6097d7ab0a9e1632c5082c90e2788af0a5bb2ce71f0"
+  },
+  "last_adc_ms": 600.9893941176471,
+  "true_timeout": {
+    "start_ms": 3514,
+    "end_ms": 3814,
+    "live_tick": 3814,
+    "last_packet_ms": 3514,
+    "end_cycles": 648380000,
+    "last_packet_cycles": 597380000,
+    "msp": 536893264,
+    "ipsr": 0,
+    "gap_hal_ms": 300,
+    "gap_dwt_ms_modulo_wrap": 300.0
+  },
+  "injected_hal_error": {
+    "start_ms": 3514,
+    "end_ms": 57935059,
+    "live_tick": 57935059,
+    "last_packet_ms": 3514,
+    "end_cycles": 597550000,
+    "last_packet_cycles": 597380000,
+    "msp": 536893264,
+    "ipsr": 0,
+    "gap_hal_ms": 57931545,
+    "gap_dwt_ms_modulo_wrap": 1.0
+  },
+  "archive": {
+    "start_ms": 3514,
+    "pages": 11,
+    "archive_sha256": "0693415783f1466a9d93204d42b2641fb79b4906740f885733a709601bb9ead4",
+    "native_confirmed": true
+  },
+  "cases": 64,
+  "observed_word_as_qd": {
+    "q": 1235,
+    "d": 884,
+    "bus_V": 327.0,
+    "equivalent_peak_V": 8.750728574825313,
+    "implied_vf_hz": 2.916909524941771,
+    "carrier_duration_s": 0.5865625
+  },
+  "emulated_max_instructions": 1213,
+  "physical_DWT_measured": false
+}

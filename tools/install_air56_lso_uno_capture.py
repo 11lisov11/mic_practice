@@ -65,7 +65,7 @@ print(json.dumps(dict(deployed=True,backup=str(backup),server_sha256=sha(data),
 def install(*, out=OUT, pair=NEW, previous_native=LSO,
             previous_uno=SUPERVISOR/'release/uno_2026112201_if_foc.elf-zsk.bin',
             previous_uno_build=2026112201, verification='uno_capture_PC.json',
-            verify_uart_startup=False):
+            verify_uart_startup=False, expected_caps=2, flash_native=True):
     sha = release.base.sha
     approved = release.base.read_json(out/verification)
     protected = release.base.read_json(out/'preserved_inputs_sha256.json')
@@ -80,6 +80,8 @@ def install(*, out=OUT, pair=NEW, previous_native=LSO,
     new_elf, new_hex, new_bin = images(out)
     expected, _ = programmed_hex_image(new_hex, new_bin.read_bytes())
     old, _ = programmed_hex_image(old_hex, old_bin.read_bytes())
+    if not flash_native:
+        assert expected == old, 'Uno-only install requires the existing native image'
     uno = out/'image/UNOQ-LSO_CAPTURE.elf-zsk.bin'
     attempts = sorted(out.glob('hardware_install_r[0-9]*'))
     assert not any((path/'flash_intent.json').exists() for path in attempts), 'Review issued flash first'
@@ -201,10 +203,11 @@ while True:
         save()
         run(upload+['openocd_cfg=flash_verify_unoq_history_hold.cfg'],'program_uno_once',100)
         assert 'VERIFIED AND HELD' in (folder/'program_uno_once.log').read_text(encoding='utf8')
-        report['nucleo_flash']=1
-        save()
-        run([str(io.PROGRAMMER),'-c','port=SWD','mode=UR','sn='+io.STLINK_SERIAL,
-             '-w',str(new_hex),'-v','-rst'],'program_nucleo_once',75)
+        if flash_native:
+            report['nucleo_flash']=1
+            save()
+            run([str(io.PROGRAMMER),'-c','port=SWD','mode=UR','sn='+io.STLINK_SERIAL,
+                 '-w',str(new_hex),'-v','-rst'],'program_nucleo_once',75)
         native_name=f'nucleo_{pair[1]%10000:04d}_flash_readback'
         native=read(FLASH,len(expected),native_name)
         assert native==expected
@@ -234,7 +237,7 @@ while True:
                 assert (state.get('fw_build'),state.get('mc_fw_build'))==pair
                 assert state['state']=='SAFE' and state['pwm']==0 and not state['bp_status']&0x22
                 assert state['bp_vbus_valid'] == 1 and 0<=state['bp_vdc']<20 and 0<=state['mc_age_ms']<300
-                assert state['research_native_caps']==2 and state['research_native_valid']==1
+                assert state['research_native_caps']==expected_caps and state['research_native_valid']==1
                 assert state['foc_timing_cases']==64
                 if verify_uart_startup:
                     diagnostic=state.get('mc_uart_startup') or {}

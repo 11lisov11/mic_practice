@@ -4,6 +4,7 @@ import json
 import math
 import struct
 import sys
+from collections import deque
 
 from unicorn import UC_HOOK_CODE
 
@@ -85,13 +86,20 @@ def overcurrent_replay(snapshot):
     return dict(unchanged_trip_code=64, replay_counts=recovered['phase_counts'])
 
 
-def model_from_timer():
-    link, step, frozen = startup.startup_fixture(ELF)
+def model_from_timer(elf=ELF, profile=OUT, bus=320.0, pole_loss=0.0, duration_ms=5000,
+                     expect_run=True, startup_limit_V=20.05, output=None, expected_fault=0,
+                     sample_currents=None, observe_command=None, settled_from_s=2, use_adc_irq=False,
+                     algorithm=2, caps=2, rpm_range=(285,315), prepare_feedback=None,
+                     report_speed_deviation=False, inverter_poles=None, inverter_substeps=8,
+                     rotor_locked=False, inertia_scale=1., load_torque=0., lock_at_ms=None):
+    link, step, frozen = startup.startup_fixture(elf, algorithm=algorithm, caps=caps)
     fw, s = link.fw, link.s
     pwm, foc = s['PWM_Handle_M1'], s['FOCVars']
     lso = s['ACIM_LSO_Component_M1']
+    link.set_vbus(round(bus))
     fw.cpu.mem_map(0x50000000, 0x1000)
     fw.put(s['pwmcHandle'], pwm)
+    physical_zero = prepare_feedback(fw, pwm) if prepare_feedback else None
     for suffix in ('Iq', 'Id'):
         fw.call('PID_HandleInit', s[f'PID{suffix}Handle_M1'])
 
@@ -104,14 +112,15 @@ def model_from_timer():
     fw.put(link.mc + 25, 16, 'B')  # The actual CHARGE_BOOT_CAP-to-START code installs the caps.
     fw.call('TSK_MediumFrequencyTaskM1')
     assert fw.get(link.mc + 25, 'B') == 4 and fw.get(TIM1 + 0x44) & 0x8000
-    for offset in (0x88, 0x8c, 0x90):
-        fw.put(pwm + offset, 32768)
+    if physical_zero is None:
+        for offset in (0x88, 0x8c, 0x90):
+            fw.put(pwm + offset, 32768)
     for index, value in enumerate((2656, 2656, 2656, 5184)):
         fw.put(TIM1 + 0x34 + 4 * index, value)
     fw.put(TIM1 + 0x2c, TIMER_HALF)
     fw.put(pwm + 0x7a, 4, 'B')
-    m = json.loads((OUT / 'AIR56B2_profile.json').read_text())['motor']
-    plant = MotorParameters(m['Rs'], m['Rr'], m['Lls'], 1.5*m['Lms'], m['inertia']/1e6,
+    m = json.loads((profile / 'AIR56B2_profile.json').read_text())['motor']
+    plant = MotorParameters(m['Rs'], m['Rr'], m['Lls'], 1.5*m['Lms'], m['inertia']*inertia_scale/1e6,
                             m['friction']/1e6, m['polesPairs'], 1.35, .01)
     state = MotorState()
     alpha = beta = 0.0
@@ -120,36 +129,110 @@ def model_from_timer():
     entered = None
     used_pairs = set()
     checkpoints = []
-    for tick in range(1,80001):
+    stopped_at_ms = None
+    actual_fault = 0
+    speed_pass = None
+    worst_speed_error_rpm = 0.0
+    settled_min, settled_max = None, None
+    rotor_window = deque(maxlen=256)
+    rotor_window_at_fault = None
+    for tick in range(1,duration_ms * 16 + 1):
+        locked = rotor_locked or (lock_at_ms is not None and tick >= lock_at_ms * 16)
+        if entered is not None and expected_fault in (None, 32):
+            rotor_window.append(state.omega_m * m['polesPairs'] / math.tau)
         currents=(alpha,(-alpha+root3*beta)/2,(-alpha-root3*beta)/2)
         picked=PHASE_PAIRS[fw.get(pwm + 0x7a,'B')]
         used_pairs.add(picked)
-        for offset, phase in zip((0x80,0x180), picked):
-            fw.put(0x50000000 + offset,32768-16*round(currents[phase]/(16*AMP)))
+        adc_currents = currents if sample_currents is None else sample_currents(tick)
+        if physical_zero is None:
+            for offset, phase in zip((0x80,0x180), picked):
+                fw.put(0x50000000 + offset,32768-16*round(adc_currents[phase]/(16*AMP)))
+        else:
+            # Execute the firmware's TIM update. Decode its actual channel selection
+            # independently via the board pins, as the ADC hardware would.
+            fw.call('R3_2_TIMx_UP_IRQHandler', pwm)
+            for base, adc in ((0x50000000, 1), (0x50000100, 2)):
+                jsqr = fw.get(base + 0x4c)
+                assert jsqr & 3 == 0
+                channel = (jsqr >> 9) & 31
+                zero, phase = physical_zero[adc, channel]
+                fw.put(base + 0x80, zero - 16 * round(adc_currents[phase] / (16 * AMP)))
+                fw.put(base + 0x4c, 0)  # injected queue context consumed
         fw.put(DWT, link.now * 170000 + tick * 10625 % 170000)
-        fw.call('TSK_HighFrequencyTask')
-        assert fw.get(TIM1 + 0x44) & 0x8000, (tick, fw.get(link.trace + 28))
+        if use_adc_irq:
+            fw.put(0x50000000, 0x40)  # ADC1 injected end-of-sequence
+            fw.put(0x50000100, 0x40)  # fresh ADC2 in this simulated timer epoch
+        fw.call('ADC1_2_IRQHandler' if use_adc_irq else 'TSK_HighFrequencyTask')
+        if not (fw.get(TIM1 + 0x44) & 0x8000):
+            fault = fw.get(link.trace + 28)
+            assert fault and (expected_fault is None or fault == expected_fault), (tick, fault)
+            actual_fault = fault
+            stopped_at_ms = tick / 16
+            if len(rotor_window) == rotor_window.maxlen:
+                rotor_window_at_fault = sum(rotor_window) / len(rotor_window)
+            break
         a,b,c,trigger = fw.words(TIM1 + 0x34,4)
         assert legal_window((a,b,c),trigger,fw.get(pwm + 0x7a,'B'))
-        va = (2*a-b-c)*320/(3*TIMER_HALF)
-        vb = (b-c)*320/(root3*TIMER_HALF)
+        poles = [duty * bus / TIMER_HALF for duty in (a, b, c)]
         if entered is None:
-            start_peak_v=max(start_peak_v,math.hypot(va,vb))
-        state,alpha,beta = _step(plant,state,va,vb,0.0,1/16000,False)
+            start_peak_v = max(start_peak_v, math.hypot((2 * poles[0] - poles[1] - poles[2]) / 3,
+                                                       (poles[1] - poles[2]) / root3))
+        if pole_loss:
+            # Smooth the sign near current zero to approximate freewheel transitions.
+            poles = [v - pole_loss * max(-1.0, min(1.0, i / .035)) for v, i in zip(poles, currents)]
+        if inverter_poles is None:
+            u, v, w = poles
+            va, vb = (2*u-v-w)/3, (v-w)/root3
+            state,alpha,beta = _step(plant,state,va,vb,load_torque,1/16000,locked)
+        else:
+            if pole_loss or inverter_substeps < 1:
+                raise ValueError("Use one loss model and a positive integration step count")
+            for _ in range(inverter_substeps):
+                currents = (alpha, (-alpha+root3*beta)/2, (-alpha-root3*beta)/2)
+                u,v,w = inverter_poles((a,b,c), currents, bus)
+                state,alpha,beta = _step(plant,state,(2*u-v-w)/3,(v-w)/root3,load_torque,
+                                         1/(16000*inverter_substeps),locked)
         peak_a=max(peak_a,math.hypot(alpha,beta))
         if tick%32==0:
+            if observe_command is not None:
+                observe_command(link, tick // 16)
             step(tick//16,fw.get(foc+10,'h'))
             if entered is None and fw.get(link.mc+25,'B')==6:
                 entered=tick//16
+            if entered is not None:
+                rpm = state.omega_m * 60 / math.tau
+                difference = fw.get(lso+88,'f') - rpm
+                worst_speed_error_rpm = max(worst_speed_error_rpm, abs(difference))
+                if tick >= settled_from_s * 16000:
+                    settled_min = rpm if settled_min is None else min(settled_min, rpm)
+                    settled_max = rpm if settled_max is None else max(settled_max, rpm)
             if tick%16000==0:
                 checkpoints.append({'time_ms':tick//16,'rpm':state.omega_m*60/math.tau,'observer_rpm':fw.get(lso+88,'f')})
-    summary=frozen()
-    assert entered is not None and entered>=78
-    assert start_peak_v<=20.05 and peak_a<.8
-    assert all(285<=s['rpm']<=315 for s in checkpoints[1:])
-    assert summary['stop_reason']==1 and summary['terminal_faults']==0 and not fw.get(TIM1 + 0x44)&0x8000
+    if expect_run is not None:
+        assert (entered is not None and entered >= 78) if expect_run else entered is None, (entered, peak_a)
+    assert start_peak_v <= startup_limit_V, start_peak_v
+    if sample_currents is None:
+        assert peak_a < .8, peak_a
+    if duration_ms == 5000 and not actual_fault:
+        summary = frozen()
+        speed_pass = all(rpm_range[0]<=s['rpm']<=rpm_range[1] for s in checkpoints[settled_from_s - 1:])
+        if not report_speed_deviation:
+            assert speed_pass, (pole_loss, checkpoints)
+        assert summary['stop_reason']==1 and summary['terminal_faults']==0 and not fw.get(TIM1 + 0x44)&0x8000
+    if expected_fault is not None:
+        assert actual_fault == expected_fault
+    if actual_fault:
+        assert stopped_at_ms is not None
+        step(int(stopped_at_ms) + 2, fw.get(foc + 10, 'h'))
+    if output is not None:
+        output(link)
     return dict(first_run_ms=entered,start_phase_voltage_vector_peak_V=start_peak_v,current_vector_peak_A=peak_a,
-                selected_adc_pairs=sorted(used_pairs), checkpoints=checkpoints, stop_ms=5000,
+                simulated_rotor_mean_electrical_Hz_at_fault=rotor_window_at_fault,
+                selected_adc_pairs=sorted(used_pairs), checkpoints=checkpoints,
+                stop_ms=stopped_at_ms or (5000 if duration_ms == 5000 else None), simulated_ms=duration_ms,
+                pole_loss_V=pole_loss if inverter_poles is None else None, first_fault=actual_fault,
+                worst_run_speed_error_rpm=worst_speed_error_rpm, speed_band_pass=speed_pass,
+                settled_rpm_range=[settled_min,settled_max] if settled_min is not None else None,
                 scope='quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor')
 
 

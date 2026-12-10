@@ -1,0 +1,113 @@
+{
+  "recorded_trip": {
+    "raw": [
+      34928,
+      33328
+    ],
+    "phase_counts": [
+      -1956,
+      2276,
+      -320
+    ],
+    "fault": 64,
+    "outputs_off": true
+  },
+  "first_sample": {
+    "records": 1,
+    "first": 1,
+    "last": 1,
+    "adc1": [
+      34768
+    ],
+    "receipt": {
+      "start_ms": 3515,
+      "pages": 18,
+      "archive_sha256": "de5cd7a0fa6e9131a65ab3fdc56976d74e55e7dadc16fa0819b2cb9cfdb83e7b",
+      "native_confirmed": true
+    }
+  },
+  "one_sample_spike": {
+    "records": 16,
+    "first": 34,
+    "last": 49,
+    "adc1": [
+      32704,
+      32704,
+      32704,
+      32704,
+      32704,
+      32704,
+      32704,
+      32704,
+      32704,
+      32704,
+      32704,
+      32704,
+      32704,
+      32704,
+      32704,
+      30416
+    ],
+    "receipt": {
+      "start_ms": 3515,
+      "pages": 33,
+      "archive_sha256": "1ce1e7644faa60f3586f8f3fac308e33d53047a8bdbb1e6c86b2ef293accc1c0",
+      "native_confirmed": true
+    }
+  },
+  "growing_current": {
+    "records": 16,
+    "first": 58,
+    "last": 73,
+    "adc1": [
+      31040,
+      31024,
+      30992,
+      30960,
+      30928,
+      30896,
+      30880,
+      30848,
+      30816,
+      30784,
+      30752,
+      30736,
+      30704,
+      30672,
+      30640,
+      30624
+    ],
+    "receipt": {
+      "start_ms": 3515,
+      "pages": 33,
+      "archive_sha256": "cd5838e605bf1edec3efab853087a83db5224dbabd02d0d5f65528e1dd48bf64",
+      "native_confirmed": true
+    }
+  },
+  "resume_archive": {
+    "start_ms": 3514,
+    "pages": 11,
+    "archive_sha256": "4f9b810646e645c4c57860bdda70aded64e71d23a0030ee938d1eeb4c007b2ac",
+    "native_confirmed": true
+  },
+  "ccm_code_bytes": 7152,
+  "nested": {
+    "frames": {
+      "main": 8,
+      "AIR56_OffDwtService": 16,
+      "MC_RunMotorControlTasks": 8,
+      "MC_Scheduler": 152,
+      "TSK_MediumFrequencyTaskM1": 216
+    },
+    "exception_bytes": 208,
+    "lowest_sp": "0x20005458",
+    "bss_end": "0x20004ed8",
+    "margin": 1408,
+    "tick_address": "0x20004d98",
+    "tick_stores": []
+  },
+  "emulated_cases": 64,
+  "emulated_max_instructions": 1256,
+  "physical_DWT_measured": false,
+  "hardware_commands": 0
+}

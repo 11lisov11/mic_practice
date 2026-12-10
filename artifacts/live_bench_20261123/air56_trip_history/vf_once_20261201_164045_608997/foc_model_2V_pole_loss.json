@@ -1,0 +1,58 @@
+{
+  "first_run_ms": 150,
+  "start_phase_voltage_vector_peak_V": 10.552293474224854,
+  "current_vector_peak_A": 0.5449048266803581,
+  "simulated_rotor_mean_electrical_Hz_at_fault": null,
+  "selected_adc_pairs": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "checkpoints": [
+    {
+      "time_ms": 1000,
+      "rpm": 149.62323654557983,
+      "observer_rpm": 144.0
+    },
+    {
+      "time_ms": 2000,
+      "rpm": 302.31482724270313,
+      "observer_rpm": 300.0
+    },
+    {
+      "time_ms": 3000,
+      "rpm": 303.38941391087553,
+      "observer_rpm": 300.0
+    },
+    {
+      "time_ms": 4000,
+      "rpm": 303.3929426877358,
+      "observer_rpm": 300.0
+    },
+    {
+      "time_ms": 5000,
+      "rpm": 301.9466619851858,
+      "observer_rpm": 300.0
+    }
+  ],
+  "stop_ms": 5000,
+  "simulated_ms": 5000,
+  "pole_loss_V": 2,
+  "first_fault": 0,
+  "worst_run_speed_error_rpm": 6.679796992802835,
+  "speed_band_pass": true,
+  "settled_rpm_range": [
+    301.77909694021827,
+    306.6207052501073
+  ],
+  "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+}

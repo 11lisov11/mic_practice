@@ -1,0 +1,217 @@
+{
+  "pair": [
+    2026112335,
+    2026112336
+  ],
+  "passed": true,
+  "cases": {
+    "air56_adc_zero": [
+      {
+        "idle_periods": 0,
+        "first_ccr": [
+          2656,
+          2465,
+          2849
+        ],
+        "last_ccr": [
+          2652,
+          2505,
+          2808
+        ],
+        "max_commanded_line_voltage_V": 24.05722891566265,
+        "model_peak_A": 0.5086198986886453,
+        "model_final_alpha_beta_A": [
+          -0.003061568667595928,
+          -0.5086106842559851
+        ]
+      },
+      {
+        "idle_periods": 160,
+        "first_ccr": [
+          2643,
+          1792,
+          3521
+        ],
+        "last_ccr": [
+          2655,
+          2510,
+          2803
+        ],
+        "max_commanded_line_voltage_V": 106.60052710843374,
+        "model_peak_A": 1.10435892408754,
+        "model_final_alpha_beta_A": [
+          -0.006546187027850356,
+          -0.6759254540993123
+        ]
+      },
+      {
+        "idle_periods": 1600,
+        "first_ccr": [
+          2852,
+          723,
+          4588
+        ],
+        "last_ccr": [
+          903,
+          4099,
+          4409
+        ],
+        "max_commanded_line_voltage_V": 239.40625,
+        "model_peak_A": 4.2939621344329595,
+        "model_final_alpha_beta_A": [
+          -3.097569958035576,
+          -2.9401930512403602
+        ]
+      }
+    ],
+    "air56_bootstrap": [
+      {
+        "idle_periods": 0,
+        "first_ccr": [
+          0,
+          0,
+          0
+        ],
+        "last_ccr": [
+          0,
+          0,
+          0
+        ],
+        "max_commanded_line_voltage_V": 0.0,
+        "model_peak_A": 0.0,
+        "model_final_alpha_beta_A": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "idle_periods": 160,
+        "first_ccr": [
+          0,
+          0,
+          0
+        ],
+        "last_ccr": [
+          0,
+          0,
+          0
+        ],
+        "max_commanded_line_voltage_V": 0.0,
+        "model_peak_A": 0.0,
+        "model_final_alpha_beta_A": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "idle_periods": 1600,
+        "first_ccr": [
+          0,
+          0,
+          0
+        ],
+        "last_ccr": [
+          0,
+          0,
+          0
+        ],
+        "max_commanded_line_voltage_V": 0.0,
+        "model_peak_A": 0.0,
+        "model_final_alpha_beta_A": [
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "nominal_after_bootstrap": {
+    "first_run_ms": 140,
+    "start_phase_voltage_vector_peak_V": 8.22028530861253,
+    "current_vector_peak_A": 0.5418177393934612,
+    "selected_adc_pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "checkpoints": [
+      {
+        "time_ms": 1000,
+        "rpm": 159.99482726066964,
+        "observer_rpm": 156.0
+      },
+      {
+        "time_ms": 2000,
+        "rpm": 306.73872474108214,
+        "observer_rpm": 306.0
+      },
+      {
+        "time_ms": 3000,
+        "rpm": 304.85630307816336,
+        "observer_rpm": 300.0
+      },
+      {
+        "time_ms": 4000,
+        "rpm": 303.1785029482099,
+        "observer_rpm": 300.0
+      },
+      {
+        "time_ms": 5000,
+        "rpm": 302.626902072953,
+        "observer_rpm": 300.0
+      }
+    ],
+    "stop_ms": 5000,
+    "simulated_ms": 5000,
+    "pole_loss_V": 0.0,
+    "first_fault": 0,
+    "speed_band_pass": true,
+    "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+  },
+  "commands": {
+    "default": "FOC",
+    "vf_ack": true,
+    "wrong_mode_rejected": true,
+    "excess_frequency_rejected": true,
+    "live_switch_rejected": true,
+    "rotor_estimate_unavailable_in_vf": true,
+    "stop_disables_pwm": true,
+    "previous_capture_cannot_be_overwritten": true
+  },
+  "recorded_vector_A": 1.3722126432662325,
+  "recorded_phase_A": [
+    -1.2480599539620536,
+    1.117978777204241,
+    0.1300811767578125
+  ],
+  "phase_zeros_U1_V2_W2_V1": [
+    33043,
+    32950,
+    33065,
+    33017
+  ],
+  "modeled_bus_V": 326,
+  "modeled_f_pwm_Hz": 16000,
+  "archive_files_checked": 1831,
+  "limits_unchanged": true,
+  "nominal_current_trip_A": 1.35,
+  "off_emulated_cases": 64,
+  "off_emulated_max_instructions": 1164,
+  "actual_target_DWT_pending": true,
+  "hardware_commands": 0,
+  "installed": false,
+  "images_sha256": {
+    "ACIM-AIR56B2-LSO_FOC.bin": "62ae73894d6f062a0d7e0e0dce5b573b54cfb176b917f4ff2d850cfdecc675d7",
+    "ACIM-AIR56B2-LSO_FOC.elf": "7575f83e165e7fc9b53e67f319299a7787e5ffaf27341ed8f4603cfb8d5dc674",
+    "ACIM-AIR56B2-LSO_FOC.hex": "6678a645c6332dea328c3d8c739f0ba60f116ce0935bdf1cb81585163a9b9907",
+    "UNOQ-LSO_CAPTURE.elf-zsk.bin": "fd08cacc1d1cb2c90cd0a4136859c65e5c75d104c578f32c02a445f482a5d587"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "source": "2026120104 ELF MCM_Clarke + MCM_Park_Generic, emulated CORDIC; nominal model at matching carrier indices",
+  "records": [
+    {
+      "t": 1.1,
+      "Id_A": 0.015585763113839286,
+      "Iq_A": 0.0011989048549107143,
+      "current_norm_A": 0.015860020458608626,
+      "model_Id_A": 0.7277352469308036,
+      "flux_A": 0.2010970562696457,
+      "model_flux_A": 0.7225155234336853,
+      "phase_peak_voltage_command_V": 14.9951990047752
+    },
+    {
+      "t": 1.125,
+      "Id_A": 0.24997166224888392,
+      "Iq_A": 0.293731689453125,
+      "current_norm_A": 0.3863599944810474,
+      "model_Id_A": 0.7241385323660714,
+      "flux_A": 0.17303317785263062,
+      "model_flux_A": 0.7220715880393982,
+      "phase_peak_voltage_command_V": 14.994811429827143
+    },
+    {
+      "t": 1.15,
+      "Id_A": 0.3548758370535714,
+      "Iq_A": 0.17803737095424108,
+      "current_norm_A": 0.3976630836359918,
+      "model_Id_A": 0.7211412702287946,
+      "flux_A": 0.2424716055393219,
+      "model_flux_A": 0.7215325832366943,
+      "phase_peak_voltage_command_V": 14.994995195059987
+    },
+    {
+      "t": 1.175,
+      "Id_A": 0.48195975167410715,
+      "Iq_A": 0.03896440778459821,
+      "current_norm_A": 0.4838765735867159,
+      "model_Id_A": 0.7199423653738839,
+      "flux_A": 0.29755252599716187,
+      "model_flux_A": 0.7214128971099854,
+      "phase_peak_voltage_command_V": 14.998752421898388
+    },
+    {
+      "t": 1.2,
+      "Id_A": 0.4963466099330357,
+      "Iq_A": 0.21040780203683035,
+      "current_norm_A": 0.5394236989493324,
+      "model_Id_A": 0.72174072265625,
+      "flux_A": 0.336233913898468,
+      "model_flux_A": 0.7215238809585571,
+      "phase_peak_voltage_command_V": 15.000770957992755
+    },
+    {
+      "t": 1.225,
+      "Id_A": 0.2793448311941964,
+      "Iq_A": 0.022779192243303572,
+      "current_norm_A": 0.2805744755151556,
+      "model_Id_A": 0.7247379847935268,
+      "flux_A": 0.3586081266403198,
+      "model_flux_A": 0.7216976284980774,
+      "phase_peak_voltage_command_V": 15.002979568797643
+    },
+    {
+      "t": 1.25,
+      "Id_A": 0.33509390694754465,
+      "Iq_A": -0.09411403111049108,
+      "current_norm_A": 0.34821392954178176,
+      "model_Id_A": 0.72174072265625,
+      "flux_A": 0.36066749691963196,
+      "model_flux_A": 0.7220416069030762,
+      "phase_peak_voltage_command_V": 15.001304715761151
+    },
+    {
+      "t": 1.275,
+      "Id_A": -0.05215236118861607,
+      "Iq_A": -0.1384735107421875,
+      "current_norm_A": 0.1470520870190579,
+      "model_Id_A": 0.7199423653738839,
+      "flux_A": 0.3078416883945465,
+      "model_flux_A": 0.7222214937210083,
+      "phase_peak_voltage_command_V": 14.99903968740771
+    }
+  ],
+  "below_flux_band": 6,
+  "below_Id_band": 5,
+  "norm_below_Id_band": 4,
+  "min_Id_A": 0.3536769321986607,
+  "max_Id_A": 0.6564004080636161,
+  "min_trigger_distance_ticks": 2318,
+  "min_trigger_distance_us": 13.635294117647058,
+  "window_note": "Recorded compares at fault handler; not a measurement of voltage at the IPM pins.",
+  "signed_current_5Hz_fit": {
+    "n": 100,
+    "interval_s": [
+      1.15,
+      2.15
+    ],
+    "phase_peak_A": [
+      0.25902427337383943,
+      0.2638489988357414,
+      0.16592641123218008
+    ],
+    "residual_rms_A": [
+      0.09316384070769533,
+      0.08594229013656123,
+      0.09516848560447908
+    ],
+    "description": "Least-squares 5 Hz fundamental from final signed sample in each 10 ms window. W reconstructed. Not RMS or full-rate peak."
+  }
+}

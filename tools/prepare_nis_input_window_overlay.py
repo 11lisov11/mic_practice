@@ -41,7 +41,7 @@ def main():
     path=overlay/'web_hmi/server.py';s=path.read_text(encoding='utf-8')
     helper=(ROOT/'tools/observer_exact_peak_decode.py').read_text(encoding='utf-8')
     s=once(s,'def decode_adc_peak_hex(value, expected_build=2026102510):',helper+'\n\ndef decode_adc_peak_hex(value, expected_build=2026102510):')
-    s=once(s,"    if len(raw) != 1024:\n        raise ValueError('ADC trace must contain 1024 bytes')",
+    s=once(s,"    if len(raw) != 1024:\n        raise ValueError('ADC trace must contain 1024 bytes')", 
         "    if len(raw)==1024 and int.from_bytes(raw[4:6],'little')==3:\n        return decode_exact_adc_peak_hex(value,expected_build)\n    if len(raw) != 1024:\n        raise ValueError('ADC trace must contain 1024 bytes')")
     s=once(s,'data.update(mc_adc_peak_valid=0,mc_adc_peak=None,',
            'data.update(mc_adc_peak_source_valid=0,mc_adc_peak_valid=0,mc_adc_peak=None,')

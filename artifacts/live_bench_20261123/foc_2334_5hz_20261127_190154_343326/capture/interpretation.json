@@ -1,0 +1,67 @@
+{
+  "verified_crc_pages": [
+    0,
+    1,
+    257,
+    258,
+    259,
+    260,
+    267,
+    268,
+    269
+  ],
+  "old_hashes_checked": 1810,
+  "stop_source": "native software vector overcurrent before RUN",
+  "firmware_clock_elapsed_ms": 12,
+  "trace_samples": 8,
+  "fault_sample": 3,
+  "first_fault": 64,
+  "target_reached": false,
+  "auto_stop_limit_ms": 5000,
+  "amp_per_count": 0.0005994524274553571,
+  "threshold_A": 1.3499668666294642,
+  "frame_dq": "Reconstructed with the flashed firmware Clarke/Park on saved phase counts at the fixed START angle of zero; the guard precedes Park in the trip ISR.",
+  "continuous_native_dq_available": false,
+  "zero_command": {
+    "event": "zero_command_snapshot",
+    "angle_counts": 0,
+    "Id_A": -0.7750919886997768,
+    "Iq_A": -0.9477342878069196,
+    "phase_U_A": -0.9477342878069196,
+    "phase_V_A": 1.1449541364397322,
+    "phase_W_A": -0.1972198486328125,
+    "vector_A": 1.224204755077105
+  },
+  "trip": {
+    "event": "first_overcurrent_snapshot",
+    "angle_counts": 0,
+    "Id_A": -0.5706787109375,
+    "Iq_A": -1.2480599539620536,
+    "phase_U_A": -1.2480599539620536,
+    "phase_V_A": 1.117978777204241,
+    "phase_W_A": 0.1300811767578125,
+    "vector_A": 1.3722126432662325
+  },
+  "trip_jdr": [
+    31152,
+    32848
+  ],
+  "trip_ccr": [
+    2656,
+    2656,
+    2656,
+    5184
+  ],
+  "final": {
+    "state": "SAFE",
+    "pwm": 0,
+    "bp_status": 12,
+    "bp_fault": 3,
+    "armed": 0,
+    "age_ms": 45,
+    "estop": 1,
+    "sd": "HIGH",
+    "break_irq": true,
+    "vbus": 325.0
+  }
+}

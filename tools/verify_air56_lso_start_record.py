@@ -15,10 +15,14 @@ from verify_air56_lso_uno_capture import UnoExchange, test_uno
 CAPTURE = ROOT / 'artifacts/live_bench_20261123/lso_2306_hmi_autostop_161006_230004/capture/capture.bin'
 
 
-def startup_fixture(elf):
-    link = UnoExchange(elf, NEW[1])
+def startup_fixture(elf, algorithm=2, caps=2):
+    link = UnoExchange(elf, NEW[1], caps=caps)
     link.qualify_link_and_bus()
-    assert link.start()
+    mode = 3 if algorithm == 1 else 6
+    if algorithm == 1:
+        selected = link.send(8, 0, struct.pack('<BBIBB', 3, algorithm, 0, 1, 0xa6))
+        assert selected[1][5] == algorithm
+    assert link.start(mode)
     link.emulate_running()
     fw, s = link.fw, link.s
     foc, lso = s['FOCVars'], s['ACIM_LSO_Component_M1']
@@ -41,7 +45,7 @@ def startup_fixture(elf):
         fw.call('TSK_MediumFrequencyTaskM1')
         if at_ms % 40 == 0 and at_ms < 5000:
             fw.put(s['air56_uart_poll_cycles'], link.now * 170000)
-            assert link.send(6, 1, struct.pack('<I', 5000))
+            assert link.send(mode, 1, struct.pack('<I', 5000))
 
     def frozen():
         fw.put(s['air56_uart_poll_cycles'], link.now * 170000)

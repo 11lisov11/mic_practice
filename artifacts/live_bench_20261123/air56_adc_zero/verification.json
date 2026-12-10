@@ -1,0 +1,994 @@
+{
+  "passed": true,
+  "pair": [
+    2026112333,
+    2026112334
+  ],
+  "hardware_commands": 0,
+  "installed": false,
+  "models": {
+    "trace": {
+      "first_run_ms": null,
+      "start_phase_voltage_vector_peak_V": 16.724028731315144,
+      "current_vector_peak_A": 1.3522341819246257,
+      "selected_adc_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "checkpoints": [],
+      "stop_ms": 400.0625,
+      "simulated_ms": 500,
+      "pole_loss_V": 0.0,
+      "first_fault": 16,
+      "speed_band_pass": null,
+      "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor",
+      "bus_V": 326,
+      "snapshots": {
+        "267": {
+          "present": true,
+          "sector": 5,
+          "raw_jdr": [
+            32752,
+            32960
+          ],
+          "used_offsets": [
+            32800,
+            33008
+          ],
+          "measured_A": {
+            "U": 0.028773716517857144,
+            "V": 0.028773716517857144
+          },
+          "programmed_ccr": [
+            2656,
+            2656,
+            2656,
+            5184
+          ],
+          "ccer": 1365,
+          "bdtr": 36864,
+          "moe": true,
+          "six_outputs_enabled": true,
+          "previous_vd_counts": 0
+        },
+        "268": {
+          "present": true,
+          "sector": 5,
+          "raw_jdr": [
+            32848,
+            33040
+          ],
+          "used_offsets": [
+            32800,
+            33008
+          ],
+          "measured_A": {
+            "U": -0.028773716517857144,
+            "V": -0.019182477678571428
+          },
+          "programmed_ccr": [
+            2656,
+            2420,
+            2892,
+            5184
+          ],
+          "ccer": 1365,
+          "bdtr": 36864,
+          "moe": true,
+          "six_outputs_enabled": true,
+          "previous_vd_counts": 2918
+        },
+        "269": {
+          "present": true,
+          "sector": 1,
+          "raw_jdr": [
+            32736,
+            32784
+          ],
+          "used_offsets": [
+            32704,
+            32864
+          ],
+          "measured_A": {
+            "V": -0.019182477678571428,
+            "W": 0.04795619419642857
+          },
+          "programmed_ccr": [
+            2656,
+            2420,
+            2892,
+            5184
+          ],
+          "ccer": 1365,
+          "bdtr": 36864,
+          "moe": true,
+          "six_outputs_enabled": true,
+          "previous_vd_counts": 2918
+        }
+      }
+    },
+    "0": {
+      "first_run_ms": 140,
+      "start_phase_voltage_vector_peak_V": 8.195069709506345,
+      "current_vector_peak_A": 0.5416400684185454,
+      "selected_adc_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "checkpoints": [
+        {
+          "time_ms": 1000,
+          "rpm": 160.02739884860793,
+          "observer_rpm": 156.0
+        },
+        {
+          "time_ms": 2000,
+          "rpm": 306.5039477292905,
+          "observer_rpm": 300.0
+        },
+        {
+          "time_ms": 3000,
+          "rpm": 304.9991230289047,
+          "observer_rpm": 300.0
+        },
+        {
+          "time_ms": 4000,
+          "rpm": 303.86158409427526,
+          "observer_rpm": 306.0
+        },
+        {
+          "time_ms": 5000,
+          "rpm": 302.2755050013217,
+          "observer_rpm": 300.0
+        }
+      ],
+      "stop_ms": 5000,
+      "simulated_ms": 5000,
+      "pole_loss_V": 0.0,
+      "first_fault": 0,
+      "speed_band_pass": true,
+      "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor",
+      "bus_V": 325,
+      "snapshots": {
+        "267": {
+          "present": true,
+          "sector": 5,
+          "raw_jdr": [
+            32800,
+            33008
+          ],
+          "used_offsets": [
+            32800,
+            33008
+          ],
+          "measured_A": {
+            "U": 0.0,
+            "V": 0.0
+          },
+          "programmed_ccr": [
+            2656,
+            2656,
+            2656,
+            5184
+          ],
+          "ccer": 1365,
+          "bdtr": 36864,
+          "moe": true,
+          "six_outputs_enabled": true,
+          "previous_vd_counts": 0
+        },
+        "268": {
+          "present": false
+        },
+        "269": {
+          "present": false
+        }
+      }
+    },
+    "10.9": {
+      "first_run_ms": 218,
+      "start_phase_voltage_vector_peak_V": 20.558321426434045,
+      "current_vector_peak_A": 0.5330529013720074,
+      "selected_adc_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "checkpoints": [
+        {
+          "time_ms": 1000,
+          "rpm": 130.16337829386555,
+          "observer_rpm": 126.0
+        },
+        {
+          "time_ms": 2000,
+          "rpm": 314.61854788880237,
+          "observer_rpm": 312.0
+        },
+        {
+          "time_ms": 3000,
+          "rpm": 306.7861214289743,
+          "observer_rpm": 306.0
+        },
+        {
+          "time_ms": 4000,
+          "rpm": 310.0368892634755,
+          "observer_rpm": 306.0
+        },
+        {
+          "time_ms": 5000,
+          "rpm": 307.2773485236546,
+          "observer_rpm": 300.0
+        }
+      ],
+      "stop_ms": 5000,
+      "simulated_ms": 5000,
+      "pole_loss_V": 10.9,
+      "first_fault": 0,
+      "speed_band_pass": true,
+      "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor",
+      "bus_V": 325,
+      "snapshots": {
+        "267": {
+          "present": true,
+          "sector": 5,
+          "raw_jdr": [
+            32800,
+            33008
+          ],
+          "used_offsets": [
+            32800,
+            33008
+          ],
+          "measured_A": {
+            "U": 0.0,
+            "V": 0.0
+          },
+          "programmed_ccr": [
+            2656,
+            2656,
+            2656,
+            5184
+          ],
+          "ccer": 1365,
+          "bdtr": 36864,
+          "moe": true,
+          "six_outputs_enabled": true,
+          "previous_vd_counts": 0
+        },
+        "268": {
+          "present": true,
+          "sector": 5,
+          "raw_jdr": [
+            32800,
+            33296
+          ],
+          "used_offsets": [
+            32800,
+            33008
+          ],
+          "measured_A": {
+            "U": 0.0,
+            "V": -0.17264229910714285
+          },
+          "programmed_ccr": [
+            2656,
+            2420,
+            2892,
+            5184
+          ],
+          "ccer": 1365,
+          "bdtr": 36864,
+          "moe": true,
+          "six_outputs_enabled": true,
+          "previous_vd_counts": 2918
+        },
+        "269": {
+          "present": true,
+          "sector": 1,
+          "raw_jdr": [
+            32992,
+            32576
+          ],
+          "used_offsets": [
+            32704,
+            32864
+          ],
+          "measured_A": {
+            "V": -0.17264229910714285,
+            "W": 0.17264229910714285
+          },
+          "programmed_ccr": [
+            2656,
+            2420,
+            2892,
+            5184
+          ],
+          "ccer": 1365,
+          "bdtr": 36864,
+          "moe": true,
+          "six_outputs_enabled": true,
+          "previous_vd_counts": 2918
+        }
+      }
+    },
+    "vf": {
+      "first_run_ms": null,
+      "start_phase_voltage_vector_peak_V": 15.00200229909541,
+      "current_vector_peak_A": 0.7284941551715299,
+      "selected_adc_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "checkpoints": [
+        {
+          "time_ms": 1000,
+          "rpm": 288.60805511455516,
+          "observer_rpm": 0.0
+        },
+        {
+          "time_ms": 2000,
+          "rpm": 297.58375383934526,
+          "observer_rpm": 0.0
+        },
+        {
+          "time_ms": 3000,
+          "rpm": 297.5848933456259,
+          "observer_rpm": 0.0
+        },
+        {
+          "time_ms": 4000,
+          "rpm": 297.59204282262846,
+          "observer_rpm": 0.0
+        },
+        {
+          "time_ms": 5000,
+          "rpm": 297.59308756938793,
+          "observer_rpm": 0.0
+        }
+      ],
+      "stop_ms": 5000,
+      "simulated_ms": 5000,
+      "pole_loss_V": 0.0,
+      "first_fault": 0,
+      "speed_band_pass": true,
+      "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor",
+      "bus_V": 325,
+      "snapshots": {
+        "267": {
+          "present": false
+        },
+        "268": {
+          "present": false
+        },
+        "269": {
+          "present": false
+        }
+      }
+    },
+    "326V_high_loss": {
+      "first_run_ms": 218,
+      "start_phase_voltage_vector_peak_V": 20.550713271531325,
+      "current_vector_peak_A": 0.5333256102599714,
+      "selected_adc_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "checkpoints": [
+        {
+          "time_ms": 1000,
+          "rpm": 142.97939205433423,
+          "observer_rpm": 138.0
+        },
+        {
+          "time_ms": 2000,
+          "rpm": 307.71574919414877,
+          "observer_rpm": 312.0
+        },
+        {
+          "time_ms": 3000,
+          "rpm": 308.2075532575115,
+          "observer_rpm": 306.0
+        },
+        {
+          "time_ms": 4000,
+          "rpm": 309.9764533276144,
+          "observer_rpm": 306.0
+        },
+        {
+          "time_ms": 5000,
+          "rpm": 305.9321203101392,
+          "observer_rpm": 300.0
+        }
+      ],
+      "stop_ms": 5000,
+      "simulated_ms": 5000,
+      "pole_loss_V": 10.9,
+      "first_fault": 0,
+      "speed_band_pass": true,
+      "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor",
+      "bus_V": 326,
+      "snapshots": {
+        "267": {
+          "present": true,
+          "sector": 5,
+          "raw_jdr": [
+            32800,
+            33008
+          ],
+          "used_offsets": [
+            32800,
+            33008
+          ],
+          "measured_A": {
+            "U": 0.0,
+            "V": 0.0
+          },
+          "programmed_ccr": [
+            2656,
+            2656,
+            2656,
+            5184
+          ],
+          "ccer": 1365,
+          "bdtr": 36864,
+          "moe": true,
+          "six_outputs_enabled": true,
+          "previous_vd_counts": 0
+        },
+        "268": {
+          "present": true,
+          "sector": 5,
+          "raw_jdr": [
+            32800,
+            33296
+          ],
+          "used_offsets": [
+            32800,
+            33008
+          ],
+          "measured_A": {
+            "U": 0.0,
+            "V": -0.17264229910714285
+          },
+          "programmed_ccr": [
+            2656,
+            2420,
+            2892,
+            5184
+          ],
+          "ccer": 1365,
+          "bdtr": 36864,
+          "moe": true,
+          "six_outputs_enabled": true,
+          "previous_vd_counts": 2918
+        },
+        "269": {
+          "present": true,
+          "sector": 1,
+          "raw_jdr": [
+            32992,
+            32576
+          ],
+          "used_offsets": [
+            32704,
+            32864
+          ],
+          "measured_A": {
+            "V": -0.17264229910714285,
+            "W": 0.17264229910714285
+          },
+          "programmed_ccr": [
+            2656,
+            2420,
+            2892,
+            5184
+          ],
+          "ccer": 1365,
+          "bdtr": 36864,
+          "moe": true,
+          "six_outputs_enabled": true,
+          "previous_vd_counts": 2918
+        }
+      }
+    },
+    "320V_high_loss": {
+      "first_run_ms": 222,
+      "start_phase_voltage_vector_peak_V": 20.520280651920444,
+      "current_vector_peak_A": 0.5312462723712071,
+      "selected_adc_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "checkpoints": [
+        {
+          "time_ms": 1000,
+          "rpm": 130.5359929298764,
+          "observer_rpm": 120.0
+        },
+        {
+          "time_ms": 2000,
+          "rpm": 322.9922240566696,
+          "observer_rpm": 318.0
+        },
+        {
+          "time_ms": 3000,
+          "rpm": 312.2141133766469,
+          "observer_rpm": 306.0
+        },
+        {
+          "time_ms": 4000,
+          "rpm": 311.4906903398692,
+          "observer_rpm": 306.0
+        },
+        {
+          "time_ms": 5000,
+          "rpm": 309.83520501627595,
+          "observer_rpm": 306.0
+        }
+      ],
+      "stop_ms": 5000,
+      "simulated_ms": 5000,
+      "pole_loss_V": 10.9,
+      "first_fault": 0,
+      "speed_band_pass": true,
+      "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor",
+      "bus_V": 320,
+      "snapshots": {
+        "267": {
+          "present": true,
+          "sector": 5,
+          "raw_jdr": [
+            32800,
+            33008
+          ],
+          "used_offsets": [
+            32800,
+            33008
+          ],
+          "measured_A": {
+            "U": 0.0,
+            "V": 0.0
+          },
+          "programmed_ccr": [
+            2656,
+            2656,
+            2656,
+            5184
+          ],
+          "ccer": 1365,
+          "bdtr": 36864,
+          "moe": true,
+          "six_outputs_enabled": true,
+          "previous_vd_counts": 0
+        },
+        "268": {
+          "present": true,
+          "sector": 5,
+          "raw_jdr": [
+            32800,
+            33280
+          ],
+          "used_offsets": [
+            32800,
+            33008
+          ],
+          "measured_A": {
+            "U": 0.0,
+            "V": -0.16305106026785715
+          },
+          "programmed_ccr": [
+            2656,
+            2420,
+            2892,
+            5184
+          ],
+          "ccer": 1365,
+          "bdtr": 36864,
+          "moe": true,
+          "six_outputs_enabled": true,
+          "previous_vd_counts": 2918
+        },
+        "269": {
+          "present": true,
+          "sector": 1,
+          "raw_jdr": [
+            32976,
+            32592
+          ],
+          "used_offsets": [
+            32704,
+            32864
+          ],
+          "measured_A": {
+            "V": -0.16305106026785715,
+            "W": 0.16305106026785715
+          },
+          "programmed_ccr": [
+            2656,
+            2420,
+            2892,
+            5184
+          ],
+          "ccer": 1365,
+          "bdtr": 36864,
+          "moe": true,
+          "six_outputs_enabled": true,
+          "previous_vd_counts": 2918
+        }
+      }
+    },
+    "330V_high_loss": {
+      "first_run_ms": 216,
+      "start_phase_voltage_vector_peak_V": 20.587667166773134,
+      "current_vector_peak_A": 0.5349737491245896,
+      "selected_adc_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "checkpoints": [
+        {
+          "time_ms": 1000,
+          "rpm": 146.99541710992094,
+          "observer_rpm": 138.0
+        },
+        {
+          "time_ms": 2000,
+          "rpm": 306.88223643867605,
+          "observer_rpm": 312.0
+        },
+        {
+          "time_ms": 3000,
+          "rpm": 308.7935420473531,
+          "observer_rpm": 306.0
+        },
+        {
+          "time_ms": 4000,
+          "rpm": 310.7157345952201,
+          "observer_rpm": 306.0
+        },
+        {
+          "time_ms": 5000,
+          "rpm": 307.1365683517088,
+          "observer_rpm": 300.0
+        }
+      ],
+      "stop_ms": 5000,
+      "simulated_ms": 5000,
+      "pole_loss_V": 10.9,
+      "first_fault": 0,
+      "speed_band_pass": true,
+      "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor",
+      "bus_V": 330,
+      "snapshots": {
+        "267": {
+          "present": true,
+          "sector": 5,
+          "raw_jdr": [
+            32800,
+            33008
+          ],
+          "used_offsets": [
+            32800,
+            33008
+          ],
+          "measured_A": {
+            "U": 0.0,
+            "V": 0.0
+          },
+          "programmed_ccr": [
+            2656,
+            2656,
+            2656,
+            5184
+          ],
+          "ccer": 1365,
+          "bdtr": 36864,
+          "moe": true,
+          "six_outputs_enabled": true,
+          "previous_vd_counts": 0
+        },
+        "268": {
+          "present": true,
+          "sector": 5,
+          "raw_jdr": [
+            32800,
+            33312
+          ],
+          "used_offsets": [
+            32800,
+            33008
+          ],
+          "measured_A": {
+            "U": 0.0,
+            "V": -0.18223353794642858
+          },
+          "programmed_ccr": [
+            2656,
+            2420,
+            2892,
+            5184
+          ],
+          "ccer": 1365,
+          "bdtr": 36864,
+          "moe": true,
+          "six_outputs_enabled": true,
+          "previous_vd_counts": 2918
+        },
+        "269": {
+          "present": true,
+          "sector": 1,
+          "raw_jdr": [
+            33008,
+            32560
+          ],
+          "used_offsets": [
+            32704,
+            32864
+          ],
+          "measured_A": {
+            "V": -0.18223353794642858,
+            "W": 0.18223353794642858
+          },
+          "programmed_ccr": [
+            2656,
+            2420,
+            2892,
+            5184
+          ],
+          "ccer": 1365,
+          "bdtr": 36864,
+          "moe": true,
+          "six_outputs_enabled": true,
+          "previous_vd_counts": 2918
+        }
+      }
+    }
+  },
+  "motor": {
+    "nominal_torque_Nm": 0.8776927008744227,
+    "synchronous_rpm": 3000.0,
+    "nominal_slip_fraction": 0.09333333333333334,
+    "line_peak_A": 1.7536248173426379,
+    "branch_rms_A": 0.715914333795136,
+    "peak_trip_sinusoid_equivalent_rms_A": 0.9545941546018392,
+    "vf_5Hz_amplitudes_A": [
+      0.24256204452393315,
+      0.24926088762068066,
+      0.13145799166114297
+    ],
+    "vf_window_rows": 320,
+    "foc_peak_abc_A": [
+      0.7265363420758928,
+      0.29313223702566965,
+      0.9705134800502232
+    ],
+    "sources_sha256": {
+      "vf_2328_5hz_20261127_134054_780844": "41c36acaea74341f0e6f3b328ffec25bf20536926d26b845511c85c5922cbea2",
+      "foc_2332_5hz_20261127_181726_030873": "dca167679b9fb139ec2fbfc3cb7f2aaa8e491086721ff2bad3d7c2bc2f00d756"
+    }
+  },
+  "calibration_old_zero_counts": [
+    [
+      -304,
+      304
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      -304,
+      304
+    ]
+  ],
+  "calibration_new_zero_counts": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "partial_calibrations": [
+    {
+      "completions": [
+        15,
+        16
+      ],
+      "restored": true,
+      "state": 10,
+      "pwm": false
+    },
+    {
+      "completions": [
+        15,
+        16
+      ],
+      "restored": false,
+      "state": 10,
+      "pwm": false
+    },
+    {
+      "completions": [
+        16,
+        15
+      ],
+      "restored": true,
+      "state": 10,
+      "pwm": false
+    },
+    {
+      "completions": [
+        16,
+        15
+      ],
+      "restored": false,
+      "state": 10,
+      "pwm": false
+    }
+  ],
+  "alternate_aperture": [
+    {
+      "ccr": [
+        2656,
+        2420,
+        2892,
+        5184
+      ],
+      "switched": true
+    },
+    {
+      "ccr": [
+        2656,
+        2420,
+        5000,
+        4157
+      ],
+      "switched": false
+    }
+  ],
+  "commands": {
+    "default": "FOC",
+    "vf_ack": true,
+    "wrong_mode_rejected": true,
+    "excess_frequency_rejected": true,
+    "live_switch_rejected": true,
+    "rotor_estimate_unavailable_in_vf": true,
+    "stop_disables_pwm": true,
+    "previous_capture_cannot_be_overwritten": true
+  },
+  "raw_trip_replay": {
+    "first_run_ms": null,
+    "start_phase_voltage_vector_peak_V": 2.48025849828826,
+    "current_vector_peak_A": 0.10949032386177168,
+    "selected_adc_pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "checkpoints": [],
+    "stop_ms": 40.0,
+    "simulated_ms": 100,
+    "pole_loss_V": 0.0,
+    "first_fault": 64,
+    "speed_band_pass": null,
+    "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+  },
+  "off_emulated_cases": 64,
+  "off_emulated_max_instructions": 1164,
+  "actual_target_DWT_pending": true,
+  "DWT_limit": 4000,
+  "ADC_age_limit_us": 2000,
+  "raw_current_limit_A": 1.35,
+  "speed_band_all_models_pass": true,
+  "powered_release_qualified": false,
+  "preserved_files": 1810,
+  "web_hmi_sha256": "3a9ba68a1f4319a89fa563370f04f8f97ac54946888e0bdeb1ed63a24c2f9062",
+  "images_sha256": {
+    "ACIM-AIR56B2-LSO_FOC.bin": "0ef028d9a47804954b6ebc8377bb0383f3853bb172aec38b7d71b02ff0fdb3c5",
+    "ACIM-AIR56B2-LSO_FOC.elf": "25faa3c4a1e9383479fce10a473852f8d2e653d648cf047281a06788610621cf",
+    "ACIM-AIR56B2-LSO_FOC.hex": "cc6df2bc8663f96b9cb05054e48f26725d5abc5e4726a773fcb0f9faddea1e87",
+    "UNOQ-LSO_CAPTURE.elf-zsk.bin": "b88365031b428372d835475f44351d7286f47b6dbd51a9749b4d4dce07ff23f0"
+  }
+}

@@ -22,7 +22,7 @@ USART1 = 0x40013800
 
 
 class UnoExchange:
-    def __init__(self, elf, peer_build=None):
+    def __init__(self, elf, peer_build=None, caps=2):
         fw = self.fw = Firmware(elf)
         self.s = fw.sym
         self.mc = self.s['Mci']
@@ -30,6 +30,7 @@ class UnoExchange:
         self.seq = 0
         self.now = 0
         self.peer_build = NEW[1] if peer_build is None else peer_build
+        self.caps = caps
         fw.cpu.mem_map(GPIOA, 0x1000)
         fw.put(GPIOA + 0x10, 0x40)
         fw.put(TIM1 + 0x44, 0x91000)
@@ -87,7 +88,8 @@ class UnoExchange:
         assert frames[0][4] == packet[5]
         assert all(crc32c(frame[:39]) == int.from_bytes(frame[39:], 'little') for frame in frames)
         assert int.from_bytes(frames[0][23:27], 'little') == self.peer_build
-        assert frames[1][2:6] == b'\xe4\x04\x02\x02'
+        assert frames[1][2:5] == bytes((0xe4, 4, self.caps))
+        assert frames[1][5] in (1, 2) and self.caps & frames[1][5]
         return frames
 
     def seed_qualification(self):
@@ -107,8 +109,8 @@ class UnoExchange:
         assert final[0][29] & 32
         return final[1]
 
-    def start(self):
-        reply = self.send(6, 1, struct.pack('<I', 5000))
+    def start(self, mode=6):
+        reply = self.send(mode, 1, struct.pack('<I', 5000))
         return reply and int.from_bytes(reply[1][31:32], 'little') == 1
 
     def emulate_running(self):

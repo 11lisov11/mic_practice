@@ -1,0 +1,167 @@
+{
+  "passed": true,
+  "pair": [
+    2026112329,
+    2026112328
+  ],
+  "hardware_commands": 0,
+  "installed": false,
+  "DWT_limit": 4000,
+  "ADC_age_limit_us": 2000,
+  "offtime_emulator_max": 1152,
+  "actual_target_DWT_pending": true,
+  "wire": {
+    "default": "FOC",
+    "vf_ack": true,
+    "wrong_mode_rejected": true,
+    "excess_frequency_rejected": true,
+    "live_switch_rejected": true,
+    "rotor_estimate_unavailable_in_vf": true,
+    "stop_disables_pwm": true,
+    "previous_capture_cannot_be_overwritten": true
+  },
+  "models": {
+    "VF": {
+      "first_run_ms": null,
+      "start_phase_voltage_vector_peak_V": 15.00200229909541,
+      "current_vector_peak_A": 0.7284941551715299,
+      "selected_adc_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "checkpoints": [
+        {
+          "time_ms": 1000,
+          "rpm": 288.60805511455516,
+          "observer_rpm": 0.0
+        },
+        {
+          "time_ms": 2000,
+          "rpm": 297.58375383934526,
+          "observer_rpm": 0.0
+        },
+        {
+          "time_ms": 3000,
+          "rpm": 297.5848933456259,
+          "observer_rpm": 0.0
+        },
+        {
+          "time_ms": 4000,
+          "rpm": 297.59204282262846,
+          "observer_rpm": 0.0
+        },
+        {
+          "time_ms": 5000,
+          "rpm": 297.59308756938793,
+          "observer_rpm": 0.0
+        }
+      ],
+      "stop_ms": 5000,
+      "simulated_ms": 5000,
+      "pole_loss_V": 0.0,
+      "first_fault": 0,
+      "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor",
+      "vf_frequency_mHz": {
+        "500": 2490,
+        "1000": 4990,
+        "4000": 5000
+      }
+    },
+    "FOC": {
+      "first_run_ms": 138,
+      "start_phase_voltage_vector_peak_V": 8.124422556838212,
+      "current_vector_peak_A": 0.533811653038322,
+      "selected_adc_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "checkpoints": [
+        {
+          "time_ms": 1000,
+          "rpm": 238.33752533698154,
+          "observer_rpm": 234.0
+        },
+        {
+          "time_ms": 2000,
+          "rpm": 305.1977351444796,
+          "observer_rpm": 306.0
+        },
+        {
+          "time_ms": 3000,
+          "rpm": 304.3030153720007,
+          "observer_rpm": 306.0
+        },
+        {
+          "time_ms": 4000,
+          "rpm": 303.371987862696,
+          "observer_rpm": 306.0
+        },
+        {
+          "time_ms": 5000,
+          "rpm": 302.52226671592024,
+          "observer_rpm": 300.0
+        }
+      ],
+      "stop_ms": 5000,
+      "simulated_ms": 5000,
+      "pole_loss_V": 0.0,
+      "first_fault": 0,
+      "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor",
+      "vf_frequency_mHz": {}
+    }
+  },
+  "preserved_files": 1356,
+  "web_hmi_sha256": "067ca0b8f94d902255aa85210e216ec83d46f6496b26a08aaa892d2d5c82fa04",
+  "images_sha256": {
+    "ACIM-AIR56B2-LSO_FOC.bin": "ee461bcaa68ef094843b869333ead5f2dbd40e0c6db0afebf6fca1ad6dc48f95",
+    "ACIM-AIR56B2-LSO_FOC.elf": "700c4c5008352c09893cb27fbccb16809b8fbdc9f7e8fbe393af702e8f7767d4",
+    "ACIM-AIR56B2-LSO_FOC.hex": "f48e6a808c0bbbe4a785c0beade85f1e7c352cb77da2f718643ac2788bce4cc2",
+    "UNOQ-LSO_CAPTURE.elf-zsk.bin": "62f95e805ad003a64c94789e0f5f40ff875f4e9057f0dd2196ebbd3dd9885414"
+  },
+  "overcurrent": {
+    "first_run_ms": null,
+    "start_phase_voltage_vector_peak_V": 0.5302459839357339,
+    "current_vector_peak_A": 0.025134095172944928,
+    "selected_adc_pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "checkpoints": [],
+    "stop_ms": 40.0,
+    "simulated_ms": 100,
+    "pole_loss_V": 0.0,
+    "first_fault": 64,
+    "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+  },
+  "hmi_modes": [
+    "VF_FIXED",
+    "FOC_FIXED"
+  ],
+  "uno_receiver_test": true
+}

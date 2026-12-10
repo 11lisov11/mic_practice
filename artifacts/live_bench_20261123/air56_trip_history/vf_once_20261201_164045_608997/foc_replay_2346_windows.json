@@ -1,0 +1,22 @@
+{
+  "source_sha256": "1233f8fb23ca84b14488187e043c3911cfd28001f04a1e2d7c44c05b1feb764c",
+  "scope": "Last signed sample of each capture window held through that window. Time origin estimated 10 ms before the first window end. Approximate, not full-rate replay.",
+  "source": {
+    "start_ms": 497512,
+    "end_ms": 497749,
+    "elapsed_ms": 237,
+    "rows": 23,
+    "stop_reason": 4,
+    "max_cycles": 1106,
+    "first_fault": 16,
+    "injected_samples": 3584,
+    "dwt_budget_pass": true,
+    "sha256": "1233f8fb23ca84b14488187e043c3911cfd28001f04a1e2d7c44c05b1feb764c"
+  },
+  "failed_model_check": "Traceback (most recent call last):\n  File \"<stdin>\", line 18, in <module>\n  File \"C:\\mic_practice\\tools\\verify_air56_lso_adc_window.py\", line 213, in model_from_timer\n    assert start_peak_v <= startup_limit_V, start_peak_v\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 32.427658981175675\n",
+  "last_state": {
+    "last_control_ms": 224,
+    "state_enum": 4,
+    "first_fault": 0
+  }
+}

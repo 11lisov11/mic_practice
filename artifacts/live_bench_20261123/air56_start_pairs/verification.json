@@ -1,0 +1,583 @@
+{
+  "pair": [
+    2026112337,
+    2026112338
+  ],
+  "recorded": {
+    "report": {
+      "start_ms": 5790958,
+      "end_ms": 5791371,
+      "elapsed_ms": 413,
+      "rows": 40,
+      "stop_reason": 4,
+      "max_cycles": 970,
+      "first_fault": 16,
+      "injected_samples": 6400,
+      "dwt_budget_pass": true,
+      "sha256": "7148a71f583e03f3873e49bfa1126259006c7aa8375333b702d26802bd899f87"
+    },
+    "windows": {
+      "accepted": 200,
+      "rejected": 0,
+      "samples": 6400,
+      "neutral_q_samples": 6400,
+      "min_samples": 31,
+      "max_samples": 33,
+      "min_id_A": -0.0965118408203125,
+      "max_id_A": 0.03536769321986607
+    },
+    "levels": {
+      "start_ms": 5790958,
+      "observer_pole_loss_V": 0.0,
+      "result": "timeout",
+      "steps": [
+        {
+          "limit_at_350_V_DC": 14,
+          "mean_id_A": -0.008991786411830356,
+          "mean_iq_A": 0.046757289341517856
+        },
+        {
+          "limit_at_350_V_DC": 16,
+          "mean_id_A": -0.014386858258928572,
+          "mean_iq_A": 0.04376002720424107
+        },
+        {
+          "limit_at_350_V_DC": 18,
+          "mean_id_A": -0.005994524274553571,
+          "mean_iq_A": 0.053950718470982144
+        }
+      ]
+    },
+    "bus_V": 327.0,
+    "programmed_ccr": [
+      2656,
+      2420,
+      2892,
+      5184
+    ],
+    "ideal_W_minus_V_command_V": 29.055722891566266,
+    "uv": {
+      "present": true,
+      "sector": 5,
+      "raw_jdr": [
+        32912,
+        32912
+      ],
+      "used_offsets": [
+        33000,
+        32950
+      ],
+      "measured_A": {
+        "U": 0.052751813616071425,
+        "V": 0.022779192243303572
+      },
+      "programmed_ccr": [
+        2656,
+        2420,
+        2892,
+        5184
+      ],
+      "ccer": 1365,
+      "bdtr": 48242,
+      "moe": true,
+      "six_outputs_enabled": true,
+      "previous_vd_counts": 2918
+    },
+    "vw": {
+      "present": true,
+      "sector": 1,
+      "raw_jdr": [
+        33088,
+        33056
+      ],
+      "used_offsets": [
+        32952,
+        33030
+      ],
+      "measured_A": {
+        "V": -0.08152553013392858,
+        "W": -0.015585763113839286
+      },
+      "programmed_ccr": [
+        2656,
+        2420,
+        2892,
+        5184
+      ],
+      "ccer": 1365,
+      "bdtr": 48242,
+      "moe": true,
+      "six_outputs_enabled": true,
+      "previous_vd_counts": 2918
+    },
+    "reconstructed_Id_A": -0.05675941933866691,
+    "direct_Id_next_period_A": 0.03807034223934976,
+    "measured_V_difference_A": 0.10430472237723215
+  },
+  "exact_ADC_replay": {
+    "repetitions_per_frame": 16,
+    "compiled_Id_counts_UV_VW": [
+      -95,
+      62
+    ],
+    "compiled_Id_A_UV_VW": [
+      -0.056947980608258925,
+      0.037166050502232144
+    ]
+  },
+  "aperture_tests": [
+    {
+      "duties": [
+        2656,
+        2420,
+        2892
+      ],
+      "request": 0,
+      "status": 0
+    },
+    {
+      "duties": [
+        2656,
+        2420,
+        2892
+      ],
+      "request": 1,
+      "status": 0
+    },
+    {
+      "duties": [
+        2656,
+        2420,
+        2892
+      ],
+      "request": 3,
+      "status": 0
+    },
+    {
+      "duties": [
+        2656,
+        2420,
+        5000
+      ],
+      "request": 0,
+      "status": 0
+    },
+    {
+      "duties": [
+        2656,
+        2420,
+        5000
+      ],
+      "request": 1,
+      "status": 0
+    },
+    {
+      "duties": [
+        2656,
+        2420,
+        5000
+      ],
+      "request": 3,
+      "status": 0
+    },
+    {
+      "duties": [
+        5000,
+        2420,
+        2656
+      ],
+      "request": 0,
+      "status": 0
+    },
+    {
+      "duties": [
+        5000,
+        2420,
+        2656
+      ],
+      "request": 1,
+      "status": 0
+    },
+    {
+      "duties": [
+        5000,
+        2420,
+        2656
+      ],
+      "request": 3,
+      "status": 0
+    },
+    {
+      "duties": [
+        4800,
+        4900,
+        5000
+      ],
+      "request": 0,
+      "status": 1
+    },
+    {
+      "duties": [
+        4800,
+        4900,
+        5000
+      ],
+      "request": 1,
+      "status": 1
+    },
+    {
+      "duties": [
+        4800,
+        4900,
+        5000
+      ],
+      "request": 3,
+      "status": 1
+    }
+  ],
+  "wire_checks": {
+    "default": "FOC",
+    "vf_ack": true,
+    "wrong_mode_rejected": true,
+    "excess_frequency_rejected": true,
+    "live_switch_rejected": true,
+    "rotor_estimate_unavailable_in_vf": true,
+    "stop_disables_pwm": true,
+    "previous_capture_cannot_be_overwritten": true
+  },
+  "models": {
+    "nominal": {
+      "simulation": {
+        "first_run_ms": 140,
+        "start_phase_voltage_vector_peak_V": 8.22028530861253,
+        "current_vector_peak_A": 0.541509523989914,
+        "selected_adc_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "checkpoints": [
+          {
+            "time_ms": 1000,
+            "rpm": 160.40695914129466,
+            "observer_rpm": 162.0
+          },
+          {
+            "time_ms": 2000,
+            "rpm": 306.9847330809325,
+            "observer_rpm": 300.0
+          },
+          {
+            "time_ms": 3000,
+            "rpm": 304.8502791534853,
+            "observer_rpm": 300.0
+          },
+          {
+            "time_ms": 4000,
+            "rpm": 303.61584920307627,
+            "observer_rpm": 300.0
+          },
+          {
+            "time_ms": 5000,
+            "rpm": 302.49365447090975,
+            "observer_rpm": 300.0
+          }
+        ],
+        "stop_ms": 5000,
+        "simulated_ms": 5000,
+        "pole_loss_V": 0.0,
+        "first_fault": 0,
+        "speed_band_pass": true,
+        "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+      },
+      "measured_pairs": {
+        "start_ms": 3514,
+        "complete_windows": 70,
+        "rejected_windows": 0,
+        "uv_samples": 1120,
+        "vw_samples": 1120,
+        "plateau_windows": 0,
+        "plateau_reconstructed_id_A": null,
+        "plateau_direct_id_A": null,
+        "last_reconstructed_id_A": 0.5419049944196428,
+        "last_direct_id_A": 0.5419049944196428,
+        "max_window_difference_A": 0.0011989048549107143
+      }
+    },
+    "nominal_with_loss": {
+      "simulation": {
+        "first_run_ms": 218,
+        "start_phase_voltage_vector_peak_V": 20.550713271531325,
+        "current_vector_peak_A": 0.5332757295503383,
+        "selected_adc_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "checkpoints": [
+          {
+            "time_ms": 1000,
+            "rpm": 139.35573227828647,
+            "observer_rpm": 126.0
+          },
+          {
+            "time_ms": 2000,
+            "rpm": 322.13165390512864,
+            "observer_rpm": 318.0
+          },
+          {
+            "time_ms": 3000,
+            "rpm": 313.6122571855133,
+            "observer_rpm": 306.0
+          },
+          {
+            "time_ms": 4000,
+            "rpm": 310.15577556534305,
+            "observer_rpm": 306.0
+          },
+          {
+            "time_ms": 5000,
+            "rpm": 308.48489246319167,
+            "observer_rpm": 306.0
+          }
+        ],
+        "stop_ms": 5000,
+        "simulated_ms": 5000,
+        "pole_loss_V": 10.9,
+        "first_fault": 0,
+        "speed_band_pass": true,
+        "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+      },
+      "measured_pairs": {
+        "start_ms": 3514,
+        "complete_windows": 109,
+        "rejected_windows": 0,
+        "uv_samples": 1744,
+        "vw_samples": 1744,
+        "plateau_windows": 7,
+        "plateau_reconstructed_id_A": 0.21605978206712373,
+        "plateau_direct_id_A": 0.2162310541892538,
+        "last_reconstructed_id_A": 0.5305153982979911,
+        "last_direct_id_A": 0.5305153982979911,
+        "max_window_difference_A": 0.0017983572823660715
+      }
+    },
+    "archive_rows": {
+      "simulation": {
+        "first_run_ms": null,
+        "start_phase_voltage_vector_peak_V": 16.724028731315144,
+        "current_vector_peak_A": 1.3523652532485393,
+        "selected_adc_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "checkpoints": [],
+        "stop_ms": 400.0625,
+        "simulated_ms": 500,
+        "pole_loss_V": 0.0,
+        "first_fault": 16,
+        "speed_band_pass": null,
+        "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+      },
+      "measured_pairs": {
+        "start_ms": 3514,
+        "complete_windows": 200,
+        "rejected_windows": 0,
+        "uv_samples": 3200,
+        "vw_samples": 3200,
+        "plateau_windows": 144,
+        "plateau_reconstructed_id_A": -0.04515874953497024,
+        "plateau_direct_id_A": -0.048347503419906374,
+        "last_reconstructed_id_A": 0.07672991071428571,
+        "last_direct_id_A": 0.07672991071428571,
+        "max_window_difference_A": 0.005994524274553571
+      }
+    },
+    "no_current": {
+      "simulation": {
+        "first_run_ms": null,
+        "start_phase_voltage_vector_peak_V": 16.724028731315144,
+        "current_vector_peak_A": 1.35103035197186,
+        "selected_adc_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "checkpoints": [],
+        "stop_ms": 400.0625,
+        "simulated_ms": 500,
+        "pole_loss_V": 0.0,
+        "first_fault": 16,
+        "speed_band_pass": null,
+        "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+      },
+      "measured_pairs": {
+        "start_ms": 3514,
+        "complete_windows": 200,
+        "rejected_windows": 0,
+        "uv_samples": 3200,
+        "vw_samples": 3200,
+        "plateau_windows": 140,
+        "plateau_reconstructed_id_A": 0.0,
+        "plateau_direct_id_A": 0.0,
+        "last_reconstructed_id_A": 0.0,
+        "last_direct_id_A": 0.0,
+        "max_window_difference_A": 0.0
+      }
+    },
+    "only_direct_qualifies": {
+      "simulation": {
+        "first_run_ms": null,
+        "start_phase_voltage_vector_peak_V": 0.0,
+        "current_vector_peak_A": 0.0,
+        "selected_adc_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "checkpoints": [],
+        "stop_ms": 400.0625,
+        "simulated_ms": 500,
+        "pole_loss_V": 0.0,
+        "first_fault": 16,
+        "speed_band_pass": null,
+        "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+      },
+      "measured_pairs": {
+        "start_ms": 3514,
+        "complete_windows": 200,
+        "rejected_windows": 0,
+        "uv_samples": 3200,
+        "vw_samples": 3200,
+        "plateau_windows": 0,
+        "plateau_reconstructed_id_A": null,
+        "plateau_direct_id_A": null,
+        "last_reconstructed_id_A": 0.0,
+        "last_direct_id_A": 0.5083356584821428,
+        "max_window_difference_A": 0.5083356584821428
+      }
+    },
+    "only_reconstructed_qualifies": {
+      "simulation": {
+        "first_run_ms": null,
+        "start_phase_voltage_vector_peak_V": 16.724028731315144,
+        "current_vector_peak_A": 1.35103035197186,
+        "selected_adc_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "checkpoints": [],
+        "stop_ms": 400.0625,
+        "simulated_ms": 500,
+        "pole_loss_V": 0.0,
+        "first_fault": 16,
+        "speed_band_pass": null,
+        "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+      },
+      "measured_pairs": {
+        "start_ms": 3514,
+        "complete_windows": 200,
+        "rejected_windows": 0,
+        "uv_samples": 3200,
+        "vw_samples": 3200,
+        "plateau_windows": 140,
+        "plateau_reconstructed_id_A": 0.5083356584821429,
+        "plateau_direct_id_A": 0.0,
+        "last_reconstructed_id_A": 0.5083356584821428,
+        "last_direct_id_A": 0.0,
+        "max_window_difference_A": 0.5083356584821428
+      }
+    },
+    "sparse_vw": {
+      "simulation": {
+        "first_run_ms": null,
+        "start_phase_voltage_vector_peak_V": 0.0,
+        "current_vector_peak_A": 0.0,
+        "selected_adc_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "checkpoints": [],
+        "stop_ms": 400.0625,
+        "simulated_ms": 500,
+        "pole_loss_V": 0.0,
+        "first_fault": 16,
+        "speed_band_pass": null,
+        "scope": "quantized ADC, averaged PWM1 voltage reconstructed from compiled CCR, nominal calculated motor"
+      },
+      "measured_pairs": {
+        "start_ms": 3514,
+        "complete_windows": 0,
+        "rejected_windows": 200,
+        "uv_samples": 4800,
+        "vw_samples": 1600,
+        "plateau_windows": 0,
+        "plateau_reconstructed_id_A": null,
+        "plateau_direct_id_A": null,
+        "last_reconstructed_id_A": null,
+        "last_direct_id_A": null,
+        "max_window_difference_A": null
+      }
+    }
+  },
+  "previous_overcurrent_still_trips": true,
+  "current_limit_A": 1.35,
+  "off_emulator_cases": 64,
+  "off_emulator_max_instructions": 1163,
+  "hardware_DWT_pending": true,
+  "hardware_commands": 0,
+  "archive_files_verified": 1879,
+  "images_sha256": {
+    "ACIM-AIR56B2-LSO_FOC.bin": "7edd444a2cdc2b09bf7f81ea0ac52c6234f4cc3776acb69b05a2b1748df83af6",
+    "ACIM-AIR56B2-LSO_FOC.elf": "1527104e1ad9ef596234274844090783a4da26152a1a419d7d611f365779cc01",
+    "ACIM-AIR56B2-LSO_FOC.hex": "b08895363bf30d09871e11cbe66720fea4000b02bfde790345e565f4998812f6",
+    "UNOQ-LSO_CAPTURE.elf-zsk.bin": "84f43fc6ad620a9b6204cff9320581a17df0961a6c8f1629c0e669f83ab33335"
+  },
+  "passed": true
+}

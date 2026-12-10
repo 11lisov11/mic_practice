@@ -1,0 +1,215 @@
+{
+  "capture_sha256": "1233f8fb23ca84b14488187e043c3911cfd28001f04a1e2d7c44c05b1feb764c",
+  "emulated_elf_sha256": "6158797db9eac5b8e7361098a44de5dd65dafd0ddcc875cc46d1c43e2430dbd1",
+  "bus_sample_during_pwm_V": 317.0,
+  "timer_top": 5312,
+  "frames": {
+    "centered": {
+      "command_dq": [
+        2918,
+        0
+      ],
+      "ccrs": [
+        [
+          2656,
+          2420,
+          2892,
+          5184
+        ],
+        [
+          2656,
+          2420,
+          2892,
+          5184
+        ],
+        [
+          2656,
+          2420,
+          2892,
+          5184
+        ],
+        [
+          2656,
+          2420,
+          2892,
+          5184
+        ]
+      ],
+      "UV": 14.083584337349407,
+      "WV": 28.167168674698814,
+      "WU": 14.083584337349407,
+      "Vd": 16.262322416646956,
+      "Vq": 0.0
+    },
+    "full_clamp_q_zero": {
+      "command_dq": [
+        2918,
+        0
+      ],
+      "ccrs": [
+        [
+          0,
+          0,
+          0,
+          5184
+        ],
+        [
+          472,
+          0,
+          944,
+          5184
+        ],
+        [
+          472,
+          0,
+          944,
+          5184
+        ],
+        [
+          0,
+          0,
+          0,
+          5184
+        ]
+      ],
+      "UV": 14.083584337349398,
+      "WV": 28.167168674698797,
+      "WU": 14.083584337349398,
+      "Vd": 16.262322416646946,
+      "Vq": 0.0
+    },
+    "at_Iq_peak": {
+      "command_dq": [
+        2792,
+        -606
+      ],
+      "ccrs": [
+        [
+          0,
+          0,
+          0,
+          5184
+        ],
+        [
+          282,
+          0,
+          904,
+          5184
+        ],
+        [
+          282,
+          0,
+          904,
+          5184
+        ],
+        [
+          0,
+          0,
+          0,
+          5184
+        ]
+      ],
+      "UV": 8.414344879518072,
+      "WV": 26.97364457831325,
+      "WU": 18.55929969879518,
+      "Vd": 15.573240958314447,
+      "Vq": -3.3816516064257023
+    },
+    "last_computed": {
+      "command_dq": [
+        2735,
+        -729
+      ],
+      "ccrs": [
+        [
+          0,
+          0,
+          0,
+          5184
+        ],
+        [
+          238,
+          0,
+          884,
+          5184
+        ],
+        [
+          238,
+          0,
+          884,
+          5184
+        ],
+        [
+          0,
+          0,
+          0,
+          5184
+        ]
+      ],
+      "UV": 7.101468373493976,
+      "WV": 26.376882530120483,
+      "WU": 19.275414156626507,
+      "Vd": 15.228700229148199,
+      "Vq": -4.057981927710844
+    }
+  },
+  "motor_WV_convention": "first terminal minus second; positive d = (W-V)/sqrt(3) at fixed angle",
+  "profile": {
+    "Rs": 12.23,
+    "Rr": 11.00442222558575,
+    "Lm": 0.4944775988161634,
+    "Ls": 0.528093860573909,
+    "Lr": 0.528093860573909,
+    "model_time_constants_ms": [
+      2.8933866036467686,
+      88.27605470876975
+    ]
+  },
+  "centered_ideal_step_from_zero": {
+    "Id_at_2ms": 0.3645317773082905,
+    "Id_at_10ms": 0.7473378791758835,
+    "Id_at_50ms": 0.9736150190282865,
+    "mean_Id_endpoints_first_25_windows": 0.8279018314351799,
+    "independent_flux_integrator_at_50ms": 0.9736221596794378,
+    "dc_limit_A": 1.3297074747871591
+  },
+  "start_scenarios_at_observed_weak_feedback": {
+    "lower_d": {
+      "controlled_ms": 222,
+      "mean_voltage": {
+        "UV": 8.173489566373602,
+        "WV": 18.54048287745577,
+        "WU": 10.366993311082172,
+        "Vd": 10.70435278020474,
+        "Vq": -0.7311679149028547
+      },
+      "end_Id_A": 1.1485253369134454,
+      "max_Id_A": 1.1485253369134454,
+      "first_above_setpoint_ms": 86
+    },
+    "higher_d": {
+      "controlled_ms": 222,
+      "mean_voltage": {
+        "UV": 9.639051136980353,
+        "WV": 19.278102273960705,
+        "WU": 9.639051136980353,
+        "Vd": 11.13021753733635,
+        "Vq": 0.0
+      },
+      "end_Id_A": 1.211820611958454,
+      "max_Id_A": 1.211820611958454,
+      "first_above_setpoint_ms": 82
+    }
+  },
+  "entered_run": false,
+  "stop_ms": 237,
+  "last_direct_Id_A": 0.050953456333705356,
+  "reference_A": 0.5053383963448661,
+  "required_steady_Vd_at_reference": 6.180288587297713,
+  "last_direct_Id_and_combined_Iq_norm_A": 0.08669085275924596,
+  "measured_Id_resistive_component_V": 0.6231607709612166,
+  "modeled_timer_deadtime_us": 1.3411764705882354,
+  "centered_adverse_line_deadtime_V": 13.606174698795183,
+  "centered_ideal_step_50ms_after_nominal_deadtime_A": 0.5033094589891999,
+  "scope": "Applied gate/terminal voltage and independent winding current were not recorded. Scenarios hold rotor still, start at zero flux, replay command at 317 V, ideal bridge. Endpoints use constrained approximations of the unlogged input histories. The last computed word is not proof it reached the gates. Deadtime illustration assumes continuous conduction and opposed current signs at centered PWM. No hardware access."
+}

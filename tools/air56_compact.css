@@ -1,0 +1,60 @@
+.compact {
+  max-width: 550px;
+  margin: 0 auto;
+  padding: clamp(16px, 6vh, 68px) 14px 28px;
+  gap: 14px;
+  font-family: "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.compact [hidden] { display: none !important; }
+.compact .hero { justify-content: space-between; padding: 0 5px 4px; }
+.compact h1 { margin: 0; font-size: 19px; letter-spacing: .03em; }
+.compact .status-chip { font-size: 13px; padding: 7px 12px; box-shadow: none; }
+.compact #connChip { background: transparent; padding-right: 0; border: 0; color: #becbd4; }
+.compact .panel { padding: clamp(16px, 4vw, 26px); box-shadow: 0 9px 28px #0002; }
+.compact .overview { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.compact .overview .label { font-size: 12px; }
+.compact #targetHz { display: block; font-size: 38px; line-height: 1.25; white-space: nowrap; }
+.compact #sysChip { max-width: 60%; letter-spacing: .035em; }
+.compact #trialInfo { font-size: 14px; margin: 6px 0 22px; color: #c1ccd6; }
+.compact .controls > .button-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.compact .controls .btn { display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: none; }
+.compact .controls .button-row .btn { min-height: 84px; font-size: 23px; padding: 10px; }
+.compact .btn.start { background: #35dbc1; color: #062720; }
+.compact .btn.start:disabled { background: #1c3b39; color: #99c5bf; opacity: 1; }
+.compact .btn.start::before { content: ""; border: 9px solid transparent; border-left: 14px solid; border-right: 0; }
+.compact .btn.stop { background: #344356; color: white; }
+.compact .btn.stop::before { content: ""; width: 15px; height: 15px; border-radius: 2px; background: currentColor; }
+.compact .estop-block { margin-top: 12px; }
+.compact .btn.estop { min-height: 48px; background: #bd1937; color: white; }
+.compact .btn.estop.active { background: #48222e; color: #ffbfcb; border: 1px solid #e86d81; }
+.compact #startNotice { margin-top: 16px; color: #ffcb92; font-size: 14px; }
+.compact .hv-arm-head { margin: 14px 0 0; font-size: 14px; color: #c3ced8; }
+.compact .hv-arm-head.armed { color: #ffcd90; }
+.compact .hv-arm-head .label { display: none; }
+.compact .hv-arm-timer { white-space: nowrap; }
+.compact .options { padding-block: 0; }
+.compact summary { cursor: pointer; color: #c3ced8; padding-block: 17px; font-weight: 600; font-size: 15px; }
+.compact summary::marker { color: #7d969f; }
+.compact .service { border-top: 1px solid var(--stroke); margin-top: 12px; }
+.compact .service > .panel { padding: 0; background: transparent; border: 0; box-shadow: none; }
+.compact .service[open] { padding-bottom: 16px; }
+.compact .power-config { margin-bottom: 12px; }
+.compact .power-config summary { padding-top: 0; padding-bottom: 8px; }
+.compact .mode-row { flex-wrap: wrap; }
+.compact .mode-row .label { margin: 0; }
+.compact .seg { padding: 10px 24px; }
+.compact .seg:disabled { cursor: not-allowed; }
+.compact .hv-choice { display: flex; align-items: center; gap: 12px; margin: 4px 0 16px; cursor: pointer; }
+.compact .hv-choice input { width: 23px; height: 23px; margin: 0; accent-color: #ffba68; flex-shrink: 0; }
+.compact .hv-choice strong { color: #ffce8b; display: block; font-size: 13px; }
+.compact .status-footer { margin: 0; text-align: center; }
+.compact .card-value { overflow-wrap: anywhere; }
+.compact :focus-visible { outline: 3px solid #92e4fa; outline-offset: 3px; }
+@media (max-width: 380px) {
+  .compact .controls .button-row .btn { min-height: 68px; font-size: 19px; }
+  .compact .access-row { grid-template-columns: 1fr; }
+  .compact .mode-row { gap: 6px; }
+  .compact #targetHz { font-size: 31px; }
+}

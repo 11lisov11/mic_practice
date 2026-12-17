@@ -182,14 +182,39 @@ def parameter_snapshot(rtu):
     return {str(p): rtu.parameter(p) for p in PARAMETERS}
 
 
-def telemetry(rtu):
+def absolute_encoder_position(low_word, high_word, encoder_bits):
+    if type(encoder_bits) is not int or not 17 <= encoder_bits <= 23:
+        raise ValueError("T3D absolute encoder resolution must be 17..23 bits")
+    position = low_word | (high_word << 16)
+    counts_per_turn = 1 << encoder_bits
+    if position >= counts_per_turn:
+        raise ProtocolError(
+            f"Absolute position {position} exceeds the selected {encoder_bits}-bit range"
+        )
+    return {
+        "single_turn_counts": position,
+        "counts_per_turn": counts_per_turn,
+        "angle_deg": 360.0 * position / counts_per_turn,
+    }
+
+
+def read_encoder(rtu, encoder_bits):
+    """Read single-turn absolute position and speed in one FC04 request."""
+    registers = rtu.read(4, 0x0014, 8)
+    position = absolute_encoder_position(*registers[:2], encoder_bits)
+    return dict(position, rpm=i16(registers[7]) / 10.0, alarm=registers[6])
+
+
+def telemetry(rtu, *, encoder_bits=None):
     start = rtu.clock()
     a = rtu.read(4, 0, 7)
     b = rtu.read(4, 9, 7)
-    c = rtu.read(4, 0x12, 2)
+    encoder_read_start = rtu.clock()
+    c = rtu.read(4, 0x12, 4 if encoder_bits is not None else 2)
+    encoder_read_end = rtu.clock()
     d = rtu.read(4, 0x17, 5)
     end = rtu.clock()
-    return dict(rpm=i16(a[0]), position_raw=i32(a[5], a[6]),
+    result = dict(rpm=i16(a[0]), position_raw=i32(a[5], a[6]),
                 torque_percent=i16(b[0]), current_a=b[2] / 10,
                 torque_command_percent=i16(b[6]), di_raw=c[0], do_raw=c[1],
                 regen_load_percent=d[0], alarm=d[3], rpm_tenths=i16(d[4]) / 10,
@@ -198,3 +223,8 @@ def telemetry(rtu):
                 # The manufacturer's DI word is HIGH/LOW, not normalized function state.
                 # Electrical mapping is commissioned independently; do not infer active-low here.
                 raw_blocks=[a, b, c, d])
+    if encoder_bits is not None:
+        result["encoder"] = dict(absolute_encoder_position(*c[2:], encoder_bits),
+                                 read_start_monotonic=encoder_read_start,
+                                 read_end_monotonic=encoder_read_end)
+    return result

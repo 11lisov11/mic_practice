@@ -64,25 +64,50 @@ def requested_load(profile, t, limits, seed=20261122):
     return amplitude * [rng.choice((.25, 1.)) for _ in range(32)][min(31, int((t-1)/.5))]
 
 
-def bench_problem(s, expected_pair, expected_run=None, require_running=True):
+def diagnostic_problem(s, expected_pair):
     if not isinstance(s, dict):
         return "missing_bench_status"
     if [s.get("fw_build"), s.get("mc_fw_build")] != list(expected_pair):
         return "firmware_pair_changed"
-    for key in ("mc_age_ms", "mc_current_age_ms"):
-        limit = 300 if key == "mc_age_ms" else 750
-        if not number(s.get(key)) or not 0 <= s[key] < limit:
-            return "stale_"+key
-    for key in ("mc_fault_current_mask", "mc_fault_occurred_mask", "estop"):
-        if s.get(key) != 0:
+    if not number(s.get("mc_age_ms")) or not 0 <= s["mc_age_ms"] < 300:
+        return "stale_mc_age_ms"
+    for key in ("mc_diag_valid", "research_native_valid"):
+        if type(s.get(key)) is not int or s[key] != 1:
+            return "invalid_or_missing_"+key
+    for key in ("mc_transport_fault", "bp_fault", "hmi_local_stop_latched",
+                "mc_fault_current_mask", "mc_fault_occurred_mask", "estop",
+                "mc_uart_error_flags", "algorithm_fault"):
+        if type(s.get(key)) is not int or s[key] != 0:
             return "fault_or_missing_"+key
-    if s.get("mc_current_zero_ready") != 1 or s.get("mc_current_telemetry_valid") != 1:
+    if s.get("configured_load_condition") == "unloaded":
+        return "unloaded_profile_only"
+    if "mc_fault_live_mask_available" in s:
+        seq = s.get("mc_live_reply_sequence")
+        if (s["mc_fault_live_mask_available"] is not True
+                or s.get("mc_fault_mask_scope") != "live_and_occurred"
+                or type(seq) is not int or not 0 <= seq <= 255
+                or type(s.get("bp_seq")) is not int or s["bp_seq"] != seq):
+            return "invalid_live_diagnostic"
+    return None
+
+
+def bench_problem(s, expected_pair, expected_run=None, require_running=True):
+    issue = diagnostic_problem(s, expected_pair)
+    if issue:
+        return issue
+    if not number(s.get("mc_current_age_ms")) or not 0 <= s["mc_current_age_ms"] < 750:
+        return "stale_mc_current_age_ms"
+    if any(type(s.get(k)) is not int or s[k] != 1 for k in
+           ("mc_current_zero_ready", "mc_current_telemetry_valid")):
         return "current_not_ready"
-    if s.get("mc_current_frozen") != 0:
+    rms = s.get("mc_current_rms_a")
+    if not isinstance(rms, list) or len(rms) != 3 or not all(number(x) and x >= 0 for x in rms):
+        return "invalid_phase_currents"
+    if type(s.get("mc_current_frozen")) is not int or s["mc_current_frozen"] != 0:
         return "current_frozen"
     if not number(s.get("freq_cmd")) or not 0 < s["freq_cmd"] <= 5:
         return "frequency_outside_qualified_stage"
-    if require_running and s.get("pwm") != 1:
+    if require_running and (type(s.get("pwm")) is not int or s["pwm"] != 1):
         return "air_pwm_off"
     identity = (s.get("run_id"), s.get("run_start_ms"))
     if any(type(v) is not int or not 0 <= v < 2**32 for v in identity):
@@ -124,8 +149,21 @@ def readiness(config):
         missing.append("di_conducting_bit")
     if type(q.get("do_conducting_bit")) is not int or q["do_conducting_bit"] not in (0, 1):
         missing.append("do_conducting_bit")
-    if type(config.get("expected_algorithm")) is not int:
+    pair = config.get("expected_firmware_pair")
+    if (not isinstance(pair, list) or len(pair) != 2
+            or any(type(v) is not int or v <= 0 for v in pair)):
+        missing.append("expected_firmware_pair")
+    elif pair == [2026121503, 2026121502]:
+        missing.append("unloaded_profile_only")
+    if type(config.get("expected_algorithm")) is not int or config["expected_algorithm"] not in (1, 2):
         missing.append("expected_algorithm")
+    for key in ("require_observer_valid", "require_nis"):
+        if key in config and type(config[key]) is not bool:
+            missing.append(key)
+    if "servo_encoder_bits" in config:
+        bits = config["servo_encoder_bits"]
+        if type(bits) is not int or not 17 <= bits <= 23:
+            missing.append("servo_encoder_bits")
     # P065/066=25%, P075=500 rpm; overspeed alarm is specified at 120%.
     hard_power = .25 * limits.rated_torque_nm * 600 * math.pi / 30
     hard_energy = limits.max_energy_j + hard_power * 1.2
@@ -168,7 +206,7 @@ class LoadControl:
         quantization_allowance = .02*self.limits.rated_torque_nm*self.limits.max_rpm*math.pi/30
         if measured_power > self.limits.max_power_w + quantization_allowance:
             return self.trip("measured_regen_power")
-        if nis is not None and (not number(nis) or nis >= self.limits.nis_limit):
+        if nis is not None and (not number(nis) or not 0 <= nis < self.limits.nis_limit):
             return self.trip("observer_invalid")
         # Conservative trapezoid-free energy budget: charge the whole interval at
         # the larger of the last command and the current drive torque estimate.

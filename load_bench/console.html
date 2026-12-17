@@ -2,9 +2,14 @@
 <title>Нагрузочный стенд T3D</title>
 <style>body{font:16px/1.55 system-ui;margin:0;background:#f2f5f8;color:#182532}main{max-width:850px;margin:40px auto;padding:28px;background:white;border-radius:18px}h1{font-size:30px;margin:0 0 8px}p{margin:12px 0}.card{background:#f3f6fa;padding:18px;border-radius:12px;margin:18px 0}button,select{font:inherit;padding:11px 15px;border:1px solid #bdc9d7;border-radius:8px;margin:5px;background:white}button{cursor:pointer}button.primary{background:#155c99;color:white}button.stop{background:#a82424;color:white}button:disabled{opacity:.4;cursor:not-allowed}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}small{color:#526575}#mode{font-weight:600;color:#155c99}</style>
 <main><h1>Нагрузочный стенд T3D</h1><div id="kit"></div><p id="mode">Симуляция и проверка подключения</p>
-<p>Асинхронник запускается штатной панелью стенда. Эта программа задаёт только противодействующий момент сервопривода.</p>
+<p>Ты запускаешь АИР на <a id="air-panel" target="_blank" rel="noopener noreferrer">панели Uno Q</a>. Здесь можно заранее включить запись вала или подготовить прогон с нагрузкой.</p>
+<div class="card">
+<button id="links" onclick="job('links')">Проверить Uno Q и T3D</button>
+<button id="observe" class="primary" onclick="job('observe')">Записать вал без нагрузки</button>
+<p id="observe-help">Запись ждёт пуск АИР и заканчивается после выключения ШИМ или через 60 секунд вращения.</p>
+</div>
 <div class="card"><label>Нагрузка <select id="profile"><option value="zero">Без нагрузки</option><option value="step" selected>Ступень</option><option value="ramp">Плавное изменение</option><option value="sine">Синусоидальная</option><option value="prbs">Псевдослучайная</option></select></label><br>
-<button class="primary" onclick="job('simulate')">Проверить в симуляции</button><button onclick="job('probe')">Прочитать T3D</button><button onclick="job('red_probe')">Прочитать красную плату</button><button id="live" disabled onclick="job('run')">Запустить нагрузку</button><button class="stop" onclick="stopJob()">Снять нагрузку и остановить</button></div>
+<button class="primary" onclick="job('simulate')">Проверить в симуляции</button><button onclick="job('probe')">Прочитать T3D</button><button onclick="job('red_probe')">Прочитать красную плату</button><button id="live" disabled onclick="job('run')">Подготовить нагрузку</button><button id="job-stop" class="stop" onclick="stopJob()">Остановить опыт</button></div>
 <p id="red_status">Красная плата работает на штатной прошивке. Перепрошивка не нужна.</p>
 <div id="message" aria-live="polite"></div><div class="card"><b>Первичная настройка</b><p>Перед первым опытом проверяем подключение, параметры привода, тормозной узел и снятие нагрузки при обрыве связи.</p><details><summary>Что осталось проверить</summary><p id="ready"></p><small>Порты назначаются один раз в конфигурации; остальные USB-устройства программа не открывает.</small><p id="configuration"></p></details></div>
 <div id="outcome"></div><details><summary>Подробности последней проверки</summary><pre id="result"></pre></details><p><small>Момент из T3D — оценка привода. Он не заменяет измерение датчиком момента. Программные кнопки не заменяют физическую цепь остановки.</small></p></main>
@@ -14,7 +19,47 @@ names.do_conducting_bit='Полярность выходов состояния'
 Object.assign(names,{red_board_watchdog_backend:'Режим watchdog красной платы',red_board_mcu_confirmed:'Точная модель чипа красной платы',red_board_gpio_map_verified:'Проверенная распиновка красной платы',red_board_firmware_installed_and_verified:'Установка и проверка watchdog на красной плате',red_board_firmware_identity:'Идентификатор прошивки красной платы'});
 Object.assign(names,{red_board_output_permit_tested:'Электрическая проверка выхода разрешения',regen_power_rating_is_continuous:'Подтверждённая длительная мощность тормозного резистора',stock_requires_supervised_bench:'Режим опытов под наблюдением оператора',red_board_backend:'Режим подключения красной платы'});
 names.continuous_regen_power_envelope='Длительный отвод мощности при сохранённой нагрузке';
-async function refresh(){let s=await(await fetch('/api/status')).json();document.querySelector('#kit').textContent=s.kit;document.querySelector('#message').textContent=s.message;document.querySelector('#red_status').textContent=s.red_board?.backend==='stock_hid'?'Красная плата работает на штатной прошивке. Опыты проводим под наблюдением оператора; при зависании ПК выход сам не выключается. Физическая кнопка остановки действует отдельно от ПК.':'Выбран специальный режим подключения красной платы.';document.querySelector('#ready').textContent=s.missing.length?'Осталось проверить: '+[...new Set(s.missing.map(x=>names[x]||x))].join(', '):'Первичные проверки записаны. Готовность повторно проверяется при запуске.';document.querySelector('#live').disabled=s.busy||s.missing.length>0;document.querySelector('#configuration').textContent='Конфигурация: '+s.config;document.querySelector('#result').textContent=s.result?JSON.stringify(s.result,null,2):'';document.querySelector('#outcome').textContent=s.result?.simulation?'Симуляция завершена. Данные синтетические; команды оборудованию не отправлялись.':s.result?.folder?'Результаты: '+s.result.folder:'';}
+Object.assign(names, {unloaded_profile_only: 'Профиль АИР предназначен только для холостого хода', expected_firmware_pair: 'Версии Uno и Nucleo'});
+function showOutcome(s) {
+  const result=s.result;
+  const lines=[];
+  if (result?.simulation) lines.push('Симуляция. Команды оборудованию не отправлялись.');
+  if (result?.folder) lines.push('Журнал: '+result.folder);
+  if (result?.mode==='observe') lines.push('Отсчётов при включённом ШИМ: '+result.samples);
+  if (result?.air && result?.t3d) {
+    lines.push('Uno Q по Wi-Fi — '+(result.air.connected?'связь есть':'нет связи'));
+    if (result.air.load_condition==='unloaded') lines.push('Текущий профиль АИР — холостой ход');
+    lines.push('T3D по RS-485 — '+(result.t3d.connected?'связь есть':result.t3d.error||'нет связи'));
+  }
+  const channels={watchdog_disarm:'Снятие разрешения',zero_torque_readback:'Нулевой момент',AIR_stop:'Остановка АИР'};
+  if (result?.stop_results) {
+    for(const [key,title] of Object.entries(channels)) {
+      const row=result.stop_results[key];
+      lines.push(title+' — '+(row?.acknowledged===true?'подтверждено':'НЕТ ПОДТВЕРЖДЕНИЯ '+(row?.error||'')));
+    }
+  }
+  document.querySelector('#outcome').textContent=lines.join(' · ');
+}
+async function refresh(){
+  const s=await(await fetch('/api/status')).json();
+  document.querySelector('#kit').textContent=s.kit;
+  document.querySelector('#message').textContent=s.message;
+  const airLink=document.querySelector('#air-panel');
+  const airUrl=new URL(s.bench_url);
+  if (['http:','https:'].includes(airUrl.protocol)) airLink.href=airUrl.href;
+  document.querySelector('#red_status').textContent=s.red_board?.backend==='stock_hid'?'Красная плата работает на штатной прошивке. Опыты проводим под наблюдением оператора; при зависании ПК выход сам не выключается. Физическая кнопка остановки действует отдельно от ПК.':'Выбран специальный режим подключения красной платы.';
+  document.querySelector('#ready').textContent=s.missing.length?'Осталось проверить: '+[...new Set(s.missing.map(x=>names[x]||x))].join(', '):'Первичные проверки записаны. Готовность повторно проверяется при запуске.';
+  document.querySelector('#links').disabled=s.busy;
+  document.querySelector('#observe').disabled=s.busy||!s.servo_port_configured;
+  document.querySelector('#observe-help').textContent=s.servo_port_configured?'Запись ждёт пуск АИР и заканчивается после выключения ШИМ или через 60 секунд вращения.':'Укажи COM-порт адаптера RS-485 для подключения T3D.';
+  document.querySelector('#live').disabled=s.busy||!s.servo_port_configured||s.missing.length>0;
+  const stop=document.querySelector('#job-stop');
+  stop.disabled=!['observe','run','simulate'].includes(s.mode);
+  stop.textContent=s.mode==='observe'?'Остановить запись':s.mode==='run'?'Снять нагрузку и остановить АИР':'Остановить опыт';
+  document.querySelector('#configuration').textContent='Конфигурация: '+s.config;
+  document.querySelector('#result').textContent=s.result?JSON.stringify(s.result,null,2):'';
+  showOutcome(s);
+}
 async function job(mode){let r=await fetch('/api/job',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,profile:document.querySelector('#profile').value})});let s=await r.json();if(!r.ok)document.querySelector('#message').textContent=s.error;await refresh();}
 async function stopJob(){await fetch('/api/stop',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});await refresh();}
 refresh();setInterval(()=>refresh().catch(()=>document.querySelector('#message').textContent='Нет связи с локальной программой'),1000);

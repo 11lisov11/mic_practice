@@ -1,0 +1,109 @@
+{
+  "pair": [
+    2026121607,
+    2026121608
+  ],
+  "pc_only": true,
+  "installed": false,
+  "images": {
+    "ACIM-AIR56B2-LSO_FOC.bin": "e0c6f6b8f46c1c961f136698b70087332336106b5e577d71c1284857d669fd88",
+    "ACIM-AIR56B2-LSO_FOC.elf": "eb553eca977e3cbd6703ad7f3e7ff6adf0156195b9d7b6396039916b7ddf9d86",
+    "ACIM-AIR56B2-LSO_FOC.hex": "fdd5b814d4cb49437e55e07c8c0b1893d13fd7ca38ad6b6874be656dedfbfcf8",
+    "UNOQ-LSO_CAPTURE.elf-zsk.bin": "a89bd7c837e0829d56d58f0dfc3ba81631ab339442d45bacf00ef68f2f3c2e28"
+  },
+  "2026121606": {
+    "first_fault": 64,
+    "trip_at": 16,
+    "recorded_samples": 23,
+    "post_trip_ccr_writes": 28
+  },
+  "2026121608": {
+    "first_fault": 64,
+    "trip_at": 16,
+    "recorded_samples": 16,
+    "post_trip_ccr_writes": 0,
+    "simulated_pad_levels": {
+      "start_ms": 3515,
+      "external_output_measured": false,
+      "bottom": {
+        "samples": 15,
+        "levels": {
+          "UH": "high",
+          "VH": "high",
+          "WH": "high",
+          "UL": "low",
+          "VL": "low",
+          "WL": "low",
+          "SD": "high",
+          "BIF": "low"
+        },
+        "last_raw": 6553927,
+        "last_cnt": 100
+      },
+      "apex": {
+        "samples": 15,
+        "levels": {
+          "UH": "low",
+          "VH": "low",
+          "WH": "low",
+          "UL": "high",
+          "VL": "high",
+          "WL": "high",
+          "SD": "high",
+          "BIF": "low"
+        },
+        "last_raw": 332661112,
+        "last_cnt": 5076
+      }
+    }
+  },
+  "sqr1_before": [
+    [
+      "0x50000030",
+      5177,
+      false,
+      1,
+      1
+    ]
+  ],
+  "sqr1_after": [
+    5012,
+    5006,
+    5016,
+    5006,
+    5006,
+    5015,
+    5017,
+    5014,
+    5017,
+    5016,
+    5008,
+    4988,
+    4256,
+    1256,
+    5015,
+    5016,
+    5015,
+    5013
+  ],
+  "blocked_write": false,
+  "ccm_size": 8432,
+  "ccm_remaining": 12,
+  "sram_after_reserve": 48,
+  "probe": {
+    "tim1_writes": [],
+    "instructions_only": [
+      29,
+      120,
+      89,
+      41
+    ]
+  },
+  "modes": 3,
+  "same_off_vectors": 1536,
+  "off_max_instructions": [
+    1158,
+    1066,
+    794
+  ]
+}

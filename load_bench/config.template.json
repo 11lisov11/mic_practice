@@ -6,8 +6,10 @@
   "expected_firmware_pair": [2026112013, 2026111810],
   "expected_algorithm": null,
   "require_observer_valid": true,
+  "require_nis": true,
   "profile_seed": 20261122,
   "modbus": {"unit": 1, "baud": 19200, "parity": "E"},
+  "servo_encoder_bits": 17,
   "servo_usb": {"port": null, "vid": null, "pid": null, "serial_number": null, "location": null},
   "red_board": {
     "backend": "stock_hid",

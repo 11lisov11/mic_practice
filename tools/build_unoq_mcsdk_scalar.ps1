@@ -109,7 +109,9 @@ try {
         sketch = $sketchPath
         target = "Arduino UNO Q supervisory UART peer for NUCLEO-G431RB"
         transport = ("Serial1 / D0-D1, {0} 8N1, protocol v0x{1:X2}" -f $uartBaudMatch.Groups[1].Value, $protocolVersion)
-        control_mode = $(if ($sketchSource -match 'ma_wire_mode\(g_ma_algorithm\)') {
+        control_mode = $(if ($sketchSource -match 'decode_air56_live_faults\(') {
+            "AIR56 V/f or LSO-FOC, stopped-only selection. Adaptive PWM blocked."
+        } elseif ($sketchSource -match 'ma_wire_mode\(g_ma_algorithm\)') {
             "Native algorithm selection: V/F, sensorless FOC, FOC with adaptive PWM; stopped-only configuration; no raw DUTY/service outputs"
         } else {
             "Scalar V/F only; raw DUTY, FOC, MIC and service outputs are not sent to MCSDK"

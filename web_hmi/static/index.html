@@ -53,6 +53,15 @@
   <div id="simpleState" role="status" aria-live="polite">Подключение…</div>
 <div class="freq-block">
           <div class="label">Частота (Гц)</div>
+          <div id="air56Presets" hidden>
+            <div class="button-row">
+              <button type="button" class="btn ghost" data-hz="5" disabled>5 Гц · 5 с</button>
+              <button type="button" class="btn ghost" data-hz="50" disabled>50 Гц · 22 с</button>
+            </div>
+            <p class="hv-arm-note" id="air56Profile" role="status"></p>
+            <p class="hv-arm-note" id="air56Fault"></p>
+            <button type="button" class="btn ghost full" id="air56Clear" disabled>Сбросить сохранённую ошибку</button>
+          </div>
           <div class="freq-row">
             <input aria-label="Задание частоты поля, Гц" id="freqSlider" type="range" min="0" max="50" step="0.1" value="10" />
           </div>
@@ -60,7 +69,7 @@
         </div>
   <p class="simple-note" id="simpleField">Частота поля: —</p>
 <div class="button-row">
-          <button class="btn start" id="startBtn">Пуск</button>
+          <button class="btn start" id="startBtn" disabled>Пуск</button>
           <button class="btn stop" id="stopBtn">Стоп</button>
         </div><div class="estop-block">
           <button class="btn estop full" id="estopBtn">Аварийный стоп</button>
@@ -198,8 +207,8 @@
             <div class="card-value" id="pwmVal">0</div>
           </div>
           <div class="card">
-            <div class="card-label">Скорость</div>
-            <div class="card-value" id="speedVal">0 об/мин</div>
+            <div class="card-label">Скорость вала</div>
+            <div class="card-value" id="speedVal">Нет данных</div>
           </div>
           <div class="card">
             <div class="card-label">Шина DC</div>

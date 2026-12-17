@@ -68,6 +68,20 @@ let fanTimer = null;
 let lastFanDuty = null;
 let pfcOn = false;
 let supportedModes = ["VF"];
+const boundedAir56Pairs = new Map([
+  [2026121503, 2026121502],
+  [2026121511, 2026121512],
+  [2026121607, 2026121608],
+  [2026121609, 2026121610],
+]);
+let boundedAir56 = false;
+let air56Request = null;
+let profileBusy = false;
+let startBusy = false;
+let statusEpoch = 0;
+const presets = document.getElementById("air56Presets");
+const clearHistory = document.getElementById("air56Clear");
+const presetButtons = Array.from(document.querySelectorAll("[data-hz]"));
 let hvArmed = false;
 let hvArmConfirmPhrase = "";
 let hvArmLastError = "";
@@ -249,6 +263,7 @@ function mcFaultSummary(data, code) {
   if (mcLocalStopLatched(data)) return "ЛОКАЛЬНЫЙ STOP B1 (PC13)";
   const frozen = data.foc_runtime?.available ? data.foc_runtime.first_fault : null;
   if (Number(data.algorithm_fault) === 3 && frozen?.reason_ru) return `MA_STALE: ${frozen.reason_ru}`;
+  if (Number(code) !== 5) return mcFaultName(code);
   if (Number(data.mc_diag_valid || 0) !== 1) return mcFaultName(code);
   const names = ["NONE", "CRC", "VERSION", "REPLAY", "ESTOP", "SERVICE",
     "COMMAND", "FREQUENCY", "MCSDK", "VBUS", "START", "UART TX", "UART RX", "TIMEOUT", "RX BUFFER"];
@@ -941,20 +956,87 @@ function scheduleFanSend(value) {
   }, 160);
 }
 
-startBtn.addEventListener("click", async () => {
+async function selectAir56Profile(change) {
+  if (profileBusy || startBusy || hvArmed || !boundedAir56) return;
+  profileBusy = true;
+  statusEpoch++;
   startBtn.disabled = true;
-  const capable=document.getElementById("manualConfig")?.hidden===false;
-  if (capable && Number(freqSlider.value)<=0) {
-    document.getElementById("manualState").textContent="Задайте частоту выше 0 Гц перед пуском.";
-    startBtn.disabled=false;
-    return;
+  air56Request = null;
+  try {
+    await change();
+  } finally {
+    profileBusy = false;
+    await refreshStatus();
   }
-  if (capable && hvArmBlock && !hvArmBlock.hidden && !hvArmed) {
-    const armed=await apiHvArm("arm", hvArmConfirmPhrase);
-    if (!armed.ok) { await refreshStatus(); startBtn.disabled=false; return; }
+}
+
+presetButtons.forEach(btn => btn.addEventListener("click", () => {
+  if (!btn.disabled) selectAir56Profile(() => apiCmd(`SET FREQ ${btn.dataset.hz}`));
+}));
+
+clearHistory?.addEventListener("click", () => {
+  if (!clearHistory.disabled) selectAir56Profile(() => apiSequence("/api/clear-history"));
+});
+
+function showAir56Profile(data) {
+  boundedAir56 = boundedAir56Pairs.has(data.fw_build);
+  air56Request = null;
+  if (presets) presets.hidden = !boundedAir56;
+  freqSlider.closest(".freq-row").hidden = boundedAir56;
+  freqSlider.disabled = boundedAir56;
+  if (!boundedAir56) return;
+  const known = data.mc_fw_build === boundedAir56Pairs.get(data.fw_build) && data.air56_operator_schema === 1;
+  const fresh = Number.isInteger(data.mc_age_ms) && data.mc_age_ms >= 0 && data.mc_age_ms < 300;
+  const editable = known && fresh && data.state === "SAFE" && data.pwm === 0 &&
+    data.hmi_hv_armed === 0 && !profileBusy && !startBusy;
+  const algo = data.mc_confirmed_algorithm;
+  if (clearHistory) clearHistory.disabled = !editable || data.air56_clear_available !== true;
+  const confirmed = data.algorithm_selected === data.algorithm_requested &&
+    ((algo === "V/f" && data.algorithm_selected === 1) || (algo === "FOC" && data.algorithm_selected === 2));
+  presetButtons.forEach(btn => {
+    btn.disabled = !editable || !confirmed || (btn.dataset.hz === "50" && algo !== "V/f");
+  });
+  supportedModes = editable ? ["VF", "FOC"] : [];
+  const seconds = data.air56_duration_s;
+  if (known && fresh && !data.air56_profile_problem && confirmed && !profileBusy &&
+      ((data.freq_cmd === 5 && seconds === 5) ||
+       (data.freq_cmd === 50 && seconds === 22 && algo === "V/f"))) {
+    air56Request = {algorithm:data.algorithm_selected, runlimit_s:seconds};
   }
-  await apiSequence("/api/start-sequence", capable ? {manual:true} : {});
-  await refreshStatus();
+  document.getElementById("air56Profile").textContent = !known ? "Нужна совместимая версия сервера" :
+    data.pwm === 1 ? "Опыт выполняется" : data.air56_profile_problem ||
+    (air56Request ? `${algo} · Холостой ход · Автостоп через ${seconds} с` : "Ожидается подтверждение режима");
+  document.getElementById("air56Fault").textContent = data.mc_diag_valid === 1 ?
+    `Активные ошибки: ${data.mc_fault_active_names?.join(", ") || "нет"}. Сохранённые: ${data.mc_fault_history_names?.join(", ") || "нет"}.` :
+    "Нет свежей диагностики";
+}
+
+startBtn.addEventListener("click", async () => {
+  if (startBusy || profileBusy || startBtn.disabled || (boundedAir56 && !air56Request)) return;
+  startBusy = true;
+  statusEpoch++;
+  startBtn.disabled = true;
+  try {
+    if (boundedAir56) {
+      await apiSequence("/api/start-sequence", air56Request);
+    } else {
+      const capable = document.getElementById("manualConfig")?.hidden === false;
+      if (capable && Number(freqSlider.value) <= 0) {
+        document.getElementById("manualState").textContent = "Задайте частоту выше 0 Гц перед пуском.";
+        return;
+      }
+      if (capable && hvArmBlock && !hvArmBlock.hidden && !hvArmed) {
+        const armed = await apiHvArm("arm", hvArmConfirmPhrase);
+        if (!armed.ok) return;
+      }
+      await apiSequence("/api/start-sequence", capable ? {manual:true} : {});
+    }
+  } catch {
+    hvArmLastError = "Ответ на пуск потерян. Проверьте состояние привода.";
+  } finally {
+    startBusy = false;
+    await refreshStatus();
+  }
 });
 
 if (hvArmBtn) {
@@ -1045,6 +1127,10 @@ modeButtons.forEach((btn) => {
   btn.addEventListener("click", async () => {
     const mode = btn.dataset.mode;
     if (!supportedModes.includes(mode)) return;
+    if (boundedAir56) {
+      await selectAir56Profile(() => apiSequence("/api/algorithm", {algorithm:mode === "VF" ? 1 : 2}));
+      return;
+    }
     setModeUI(mode);
     await apiCmd(`MODE ${mode}`);
   });
@@ -1133,8 +1219,11 @@ logDownload.addEventListener("click", async () => {
 });
 
 async function refreshStatus() {
+  const epoch = ++statusEpoch;
   try {
     const data = await apiStatus();
+    if (epoch !== statusEpoch) return;
+    controlCookieActive = Number(data.hmi_ui_session_active) === 1;
     controlAuthRequired = Number(data.hmi_control_auth_required || 0) === 1;
     if (controlAccessBlock) controlAccessBlock.hidden = !controlAuthRequired || Boolean(controlToken);
     if (controlAuthRequired && controlToken) setAccessStatus(true, "Ключ загружен на этом устройстве");
@@ -1142,12 +1231,13 @@ async function refreshStatus() {
     supportedModes = Array.isArray(data.mc_supported_modes) && data.mc_supported_modes.length
       ? data.mc_supported_modes
       : ["VF"];
+    showAir56Profile(data);
     modeButtons.forEach((btn) => {
       const available = supportedModes.includes(btn.dataset.mode);
       btn.disabled = !available;
       btn.title = available ? "" : "Не поддерживается загруженной прошивкой контроллера";
     });
-    setModeUI(data.mode);
+    setModeUI(boundedAir56 ? (data.mc_confirmed_algorithm === "V/f" ? "VF" : data.mc_confirmed_algorithm || "—") : data.mode);
     setFrequencyFromStatus(data);
     setSystemStatus(data);
     updateDriveDiagnostics(data);
@@ -1165,11 +1255,14 @@ async function refreshStatus() {
       linkVal.textContent = `${linkState} / bad=${mcBad} / ${mcAge >= 0 ? `${mcAge.toFixed(0)} мс` : "—"}`;
     }
     pwmVal.textContent = data.pwm;
-    speedVal.textContent = Number(data.enc_ok || 0) === 1 && Number(data.enc_speed_ok || 0) === 1
-      ? `${Number(data.enc_rpm || 0).toFixed(0)} об/мин`
-      : "Не измеряется";
-    speedVal.title = Number(data.enc_ok || 0) === 1 && Number(data.enc_speed_ok || 0) === 1
-      ? "Измеренная скорость по квалифицированному энкодеру"
+    const encoderValid = data.enc_ok === 1 && data.enc_speed_ok === 1 &&
+      Number.isFinite(data.enc_rpm) && data.enc_source !== "disabled" && data.enc_enabled !== 0;
+    const measured = encoderValid && (!boundedAir56 || (
+      data.enc_enabled === 1 && data.enc_bus_ok === 1 && data.speed_source === "encoder" &&
+      data.speed_measured_rpm === data.enc_rpm &&
+      Number.isInteger(data.enc_age_ms) && data.enc_age_ms >= 0 && data.enc_age_ms < 300));
+    speedVal.textContent = measured ? `${data.enc_rpm.toFixed(0)} об/мин` : "Нет измерения";
+    speedVal.title = measured ? "Измеренная скорость по энкодеру"
       : `Обороты вала не квалифицированы. Задание поля: ${Number(data.freq_cmd ?? data.freq ?? 0).toFixed(1)} Гц.`;
     vdcVal.textContent = `${data.vdc.toFixed(2)} В`;
 
@@ -1209,7 +1302,8 @@ async function refreshStatus() {
     }
 
     if (typeof data.pfc === "number") pfcOn = Number(data.pfc) === 1;
-    startBtn.disabled = !manualStartAllowed(data, hvArmed);
+    startBtn.disabled = startBusy || profileBusy || !manualStartAllowed(data, hvArmed) ||
+      (boundedAir56 && (!air56Request || Number(data.hmi_hv_enabled || 0) !== 1 || !hvArmed));
 
     let brakeDuty = typeof data.brake_duty === "number" ? data.brake_duty : 0;
     if (!brakeDragging && brakeSlider) {
@@ -1242,10 +1336,12 @@ async function refreshStatus() {
       const encDeg = typeof data.enc_deg === "number" ? data.enc_deg : 0;
       const encRpm = typeof data.enc_rpm === "number" ? data.enc_rpm : null;
       let text = encOk ? `${encDeg.toFixed(1)} deg (${encRaw})` : `-- (${encRaw})`;
-      if (encOk && encRpm !== null && Number(data.enc_speed_ok) === 1) {
+      if (measured) {
         text += ` / ${encRpm.toFixed(1)} rpm`;
       }
-      if (["uno_q_i2c2", "nucleo_g431_i2c1"].includes(data.enc_source) && !encOk) {
+      if (data.enc_source === "disabled" || data.enc_enabled === 0) {
+        text = "Энкодер отключён";
+      } else if (["uno_q_i2c2", "nucleo_g431_i2c1"].includes(data.enc_source) && !encOk) {
         const sensorStatus = Number(data.enc_status || 0);
         text = Number(data.enc_bus_ok) !== 1 ? "AS5600: нет связи"
           : !(sensorStatus & 0x20) ? "AS5600: нет магнита"
@@ -1269,7 +1365,19 @@ async function refreshStatus() {
     const ts = new Date(data.ts);
     lastUpdate.textContent = `Обновлено ${ts.toLocaleTimeString("ru-RU")}`;
   } catch (err) {
+    if (epoch !== statusEpoch) return;
+    air56Request = null;
+    simpleLastStatus = null;
+    controlCookieActive = false;
+    supportedModes = [];
+    if (clearHistory) clearHistory.disabled = true;
+    const algorithmSelect = document.getElementById("algorithmSelect");
+    if (algorithmSelect) algorithmSelect.disabled = true;
+    presetButtons.forEach(btn => { btn.disabled = true; });
+    modeButtons.forEach(btn => { btn.disabled = true; });
     setConnection(false);
+    speedVal.textContent = "Нет данных";
+    if (encVal) encVal.textContent = "Нет данных";
     setSystemStatus(null);
     updateDriveDiagnostics(null);
     startBtn.disabled = true;
@@ -1466,7 +1574,7 @@ function updateSimpleUI(data) {
     tone = "error";
   } else if (running) { text = "Работает"; tone = "running"; }
   banner.textContent = text; banner.dataset.state = tone;
-  clear.hidden = !(fresh && !running && active === 0 && (estop || occurred || Number(data.mc_fault || 0) || Number(data.mc_transport_fault || 0)));
+  clear.hidden = boundedAir56 || !(fresh && !running && active === 0 && (estop || occurred || Number(data.mc_fault || 0) || Number(data.mc_transport_fault || 0)));
   const hz = Number(data.mc_frequency_reference_hz);
   document.getElementById("simpleField").textContent = fresh && Number(data.mc_frequency_reference_valid) === 1 && Number.isFinite(hz)
     ? `Частота поля: ${hz.toFixed(1)} Гц` : "Частота поля: —";
@@ -1482,7 +1590,7 @@ function updateSimpleUI(data) {
 }
 document.getElementById("simpleClear")?.addEventListener("click", async event => {
   const s = simpleLastStatus;
-  if (!s || Number(s.pwm) !== 0 || Number(s.mc_fault_current_mask) !== 0 || !Number.isFinite(Number(s.mc_age_ms)) || Number(s.mc_age_ms) < 0 || Number(s.mc_age_ms) >= 300) return;
+  if (boundedAir56 || !s || Number(s.pwm) !== 0 || Number(s.mc_fault_current_mask) !== 0 || !Number.isFinite(Number(s.mc_age_ms)) || Number(s.mc_age_ms) < 0 || Number(s.mc_age_ms) >= 300) return;
   event.target.disabled = true;
   try { await apiCmd("CLEAR"); await refreshStatus(); }
   finally { event.target.disabled = false; }
@@ -1495,6 +1603,17 @@ function updateAlgorithmUI(data) {
   const requested=Number(data.algorithm_requested),selected=Number(data.algorithm_selected);
   const running=Number(data.pwm)===1;
   if(document.activeElement!==select)select.value=String(requested||1);
+  for (const option of Array.from(select.options || [])) {
+    option.hidden = boundedAir56 && Number(option.value) > 2;
+    option.disabled = option.hidden;
+  }
+  if (boundedAir56) {
+    select.disabled = !supportedModes.length;
+    document.getElementById("algorithmNote").textContent = requested === selected
+      ? "Смена режима доступна до выдачи разрешения на пуск."
+      : "Ожидание подтверждения Nucleo";
+    return;
+  }
   select.disabled=!fresh||running;
   const names={1:'Скалярный V/f',2:'Векторный FOC',3:'FOC · адаптивное положение ШИМ',4:'Измерение параметров на неподвижной оси'};
   document.getElementById('simpleMode').textContent=fresh?names[selected]||'Ожидание режима':'Режим не подтверждён';
@@ -1521,12 +1640,19 @@ function updateAlgorithmUI(data) {
 }
 const updateSimpleBase=updateSimpleUI;
 updateSimpleUI=function(data){updateSimpleBase(data);updateAlgorithmUI(data);};
-document.getElementById('algorithmSelect')?.addEventListener('change',async event=>{
-  const algo=Number(event.target.value);event.target.disabled=true;
-  try{
-    const response=await fetch('/api/algorithm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({algorithm:algo})});
-    const result=await response.json();
-    if(!result.ok)document.getElementById('algorithmNote').textContent=result.error||'Команда отклонена';
+document.getElementById("algorithmSelect")?.addEventListener("change", async (event) => {
+  const select = event.target;
+  const algorithm = Number(select.value);
+  if (select.disabled || ![1, 2, 3, 4].includes(algorithm)) return;
+  const change = () => apiSequence("/api/algorithm", {algorithm});
+  if (boundedAir56) {
+    if (algorithm <= 2 && supportedModes.length) await selectAir56Profile(change);
+    return;
+  }
+  select.disabled = true;
+  try {
+    await change();
+  } finally {
     await refreshStatus();
-  }finally{updateAlgorithmUI(simpleLastStatus||{});}
+  }
 });

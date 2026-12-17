@@ -6,12 +6,32 @@ permissions:
   contents: read
 
 jobs:
-  mcsdk-clear-ack:
+  bench-regressions:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install pytest
-      - run: python -m pytest -q tests/test_mcsdk_clear_ack.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install 'pytest>=9' msgpack -r requirements-load-bench.txt
+      - name: Run offline regressions
+        run: >-
+          python -m pytest -q
+          tests/test_t3d_observe.py
+          tests/test_t3d_load_bench.py
+          tests/test_red_board_load.py
+          tests/test_t3d_stepdir_check.py
+          tests/test_air56_hmi_transaction.py
+          tests/test_air56_release_guard.py
+          tests/test_air56_break_adc.py
+          tests/test_air56_idle_watch.py
+          tests/test_mcsdk_clear_ack.py
+          tests/test_air56_operator_hmi.py
+          tests/test_air56_vf_scurve.py
+      - name: Check Uno Q control ownership
+        run: python tools/uno_control_ownership_selftest.py --outdir build/uno-ownership
+      - name: Verify the HMI command guard
+        run: python tools/web_hmi_command_guard_selftest.py > "$RUNNER_TEMP/hmi-command-guard.json"

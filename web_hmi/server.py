@@ -4987,7 +4987,9 @@ class AppState:
                                              "mc_fault_occurred_mask", "mc_fault_motor_state",
                                              "mc_fault_sequence", "mc_fault_tx_status", "mc_bad_cnt",
                                              "mc_last_bad_reason", "mc_last_uart_error_flags", "mc_last_tx_status"))
-            key += (active, local_stop_latched(data))
+            retained = (_as_int(data, "mc_diag_valid", 0) == 1 and reason
+                        and not data.get("mc_fault_live_mask_available"))
+            key += ("retained" if retained else "live", active, local_stop_latched(data))
         with self._lock:
             if key == self._last_fault_diag_key:
                 return

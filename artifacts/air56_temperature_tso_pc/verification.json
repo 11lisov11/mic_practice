@@ -1,0 +1,135 @@
+{
+  "pair": [
+    2026121609,
+    2026121610
+  ],
+  "pc_only": true,
+  "installed": false,
+  "images": {
+    "ACIM-AIR56B2-LSO_FOC.bin": "31e0bffe3335fd55614219315f7d5e2acfc9196609cef1252812ac6095801986",
+    "ACIM-AIR56B2-LSO_FOC.elf": "8028e3e25e6445c20531210f00798db6ebc4d34d6674a19b9ba0fede2c99b224",
+    "ACIM-AIR56B2-LSO_FOC.hex": "1e9f48f38de54a1e36d359607da0de9694256c2a0e2f0f75dc5a2f4d20449faf",
+    "UNOQ-LSO_CAPTURE.elf-zsk.bin": "9eac193ef57b51ff1b125c4fc16a6f0a5972e955adf3d69943b20d1b37c14263"
+  },
+  "tick_adc_flags": [
+    [
+      2,
+      65535,
+      156
+    ],
+    [
+      3,
+      10255,
+      156
+    ],
+    [
+      4,
+      10256,
+      156
+    ],
+    [
+      5,
+      10257,
+      156
+    ],
+    [
+      6,
+      10256,
+      156
+    ],
+    [
+      7,
+      10256,
+      158
+    ],
+    [
+      8,
+      10256,
+      158
+    ],
+    [
+      9,
+      10256,
+      158
+    ],
+    [
+      10,
+      10256,
+      158
+    ],
+    [
+      11,
+      10256,
+      158
+    ],
+    [
+      12,
+      10256,
+      158
+    ],
+    [
+      13,
+      10256,
+      158
+    ],
+    [
+      14,
+      10256,
+      158
+    ],
+    [
+      15,
+      65535,
+      158
+    ]
+  ],
+  "decoder_cases": 131072,
+  "sw3": "1-2 TSO assumed",
+  "sensor_verified": false,
+  "model": "1.16 V at 25 C, 18 mV/C nominal",
+  "fault_replay": {
+    "first_fault": 64,
+    "trip_at": 16,
+    "recorded_samples": 16,
+    "post_trip_ccr_writes": 0,
+    "simulated_pad_levels": {
+      "start_ms": 3515,
+      "external_output_measured": false,
+      "bottom": {
+        "samples": 15,
+        "levels": {
+          "UH": "high",
+          "VH": "high",
+          "WH": "high",
+          "UL": "low",
+          "VL": "low",
+          "WL": "low",
+          "SD": "high",
+          "BIF": "low"
+        },
+        "last_raw": 6553927,
+        "last_cnt": 100
+      },
+      "apex": {
+        "samples": 15,
+        "levels": {
+          "UH": "low",
+          "VH": "low",
+          "WH": "low",
+          "UL": "high",
+          "VL": "high",
+          "WL": "high",
+          "SD": "high",
+          "BIF": "low"
+        },
+        "last_raw": 332661112,
+        "last_cnt": 5076
+      }
+    }
+  },
+  "adc_cases": 19,
+  "ccm_size": 8432,
+  "ccm_remaining": 12,
+  "sram_after_reserve": 48,
+  "same_off_vectors": 1536
+}

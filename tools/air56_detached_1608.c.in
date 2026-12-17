@@ -1,0 +1,212 @@
+/* SRAM instrument for an electrically detached Nucleo only. No motor or IPM.
+ * No ADC, communications, flash programming, or production command path.
+ * Reset always returns to the original boot image. */
+#include "main.h"
+#include "mc_math.h"
+#include "air56_vf_scurve.h"
+#include <string.h>
+extern void SystemClock_Config(void);
+extern void HAL_IncTick(void);
+extern volatile uint32_t uwTick;
+extern TIM_HandleTypeDef htim1;
+extern PWMC_R3_2_Handle_t PWM_Handle_M1;
+#define LOG ((volatile uint32_t *)0x20001000U)
+#define STOP() (TIM1->BDTR &= ~TIM_BDTR_MOE)
+static __attribute__((noreturn)) void finish(unsigned code) {
+    __disable_irq();
+    STOP();
+    TIM1->CCER=0;
+    TIM1->CR1 &= ~TIM_CR1_CEN;
+    LOG[5]=TIM1->BDTR; LOG[6]=TIM1->SR; LOG[7]=uwTick;
+    LOG[1]=code;
+    __DSB();
+    for (;;) __NOP(); /* independent watchdog resets to 1608 */
+}
+void Error_Handler(void) { finish(101); }
+static void fault(void) {
+    LOG[15]=SCB->CFSR;
+    LOG[16]=__get_IPSR();
+    LOG[17]=SCB->HFSR;
+    finish(102);
+}
+static void tick(void) {
+    HAL_IncTick();
+    if (uwTick>4450) finish(103);
+}
+static void brk(void) { finish(104); }
+__attribute__((naked,used,section(".entry"))) void entry(void) {
+    __asm volatile("cpsid i\n ldr sp, =0x20005800\n b begin_test");
+}
+__attribute__((used,section(".vectors"))) void (*const vectors[128])(void) = {
+    [0]=(void*)0x20005800, [1]=entry, [2 ... 14]=fault, [15]=tick,
+    [16 ... 16+TIM1_BRK_TIM15_IRQn-1]=fault, [16+TIM1_BRK_TIM15_IRQn]=brk,
+    [17+TIM1_BRK_TIM15_IRQn ... 127]=fault
+};
+/* Generated verbatim from 1608. */
+@TIM1_INIT@
+@VF_VOLTAGE@
+/* Only the sample callback is replaced. There are no current sensors here. */
+static uint16_t record_compare(PWMC_Handle_t *p) {
+    if (p->CntPhA<2200 || p->CntPhA>3100 || p->CntPhB<2200 || p->CntPhB>3100 ||
+        p->CntPhC<2200 || p->CntPhC>3100) finish(105);
+    TIM1->CCR1=p->CntPhA;
+    TIM1->CCR2=p->CntPhB;
+    TIM1->CCR3=p->CntPhC;
+    return 0;
+}
+static void guard(void) {
+    if (!(GPIOA->IDR & 64U) || (TIM1->SR & (TIM_SR_BIF|TIM_SR_B2IF)) ||
+        (TIM1->BDTR & ~TIM_BDTR_MOE)!=0x2393c72U || TIM1->AF1!=0x201) finish(106);
+}
+static void next_frame(void) {
+    unsigned t=DWT->CYCCNT;
+    while (!(TIM1->SR & TIM_SR_UIF))
+        if (DWT->CYCCNT-t>22000) finish(107);
+    TIM1->SR=~TIM_SR_UIF;
+    guard();
+}
+#ifdef SD_CAPTURE
+/* Only on a physically disconnected header. Read PA6 and PA8 without
+ * changing either pin or TIM1. EXTI latches even between software reads.
+ * The EXTI NVIC line is not enabled. TIM1 Break remains independent. */
+#define SD_MASK (1U<<6)
+#define UH_MASK (1U<<8)
+#define MON_MASK (SD_MASK|UH_MASK)
+#define N_FRAMES 4800U
+#define TRACK ((volatile uint8_t *)0x20003800U)
+static void watch_init(void) {
+    if ((SYSCFG->EXTICR[1] & SYSCFG_EXTICR2_EXTI6) ||
+        (SYSCFG->EXTICR[2] & SYSCFG_EXTICR3_EXTI8) ||
+        NVIC_GetEnableIRQ(EXTI9_5_IRQn) ||
+        ((GPIOA->MODER >> 12)&3U)!=2 || ((GPIOA->AFR[0] >> 24)&15U)!=6)
+        finish(117);
+    EXTI->RTSR1 &= ~MON_MASK;
+    EXTI->FTSR1 |= MON_MASK;
+    EXTI->IMR1 |= MON_MASK;
+    EXTI->PR1=MON_MASK;
+    __DSB();
+    LOG[18]=EXTI->IMR1; LOG[19]=EXTI->FTSR1;
+    LOG[20]=GPIOA->MODER; LOG[21]=GPIOA->AFR[0];
+    LOG[22]=SYSCFG->EXTICR[1]; LOG[23]=SYSCFG->EXTICR[2];
+    if ((LOG[18]&MON_MASK)!=MON_MASK || (LOG[19]&MON_MASK)!=MON_MASK ||
+        (EXTI->PR1&MON_MASK)) finish(118);
+}
+static void watch_frame(unsigned n) {
+    unsigned begin=DWT->CYCCNT;
+    unsigned all=~0U, any=0, reads=0;
+    while (!(TIM1->SR & TIM_SR_UIF)) {
+        unsigned a=GPIOA->IDR;
+        all &= a;
+        any |= a;
+        ++reads;
+        if (DWT->CYCCNT-begin>22000) finish(107);
+    }
+    TIM1->SR=~TIM_SR_UIF;
+    unsigned pending=EXTI->PR1 & MON_MASK;
+    EXTI->PR1=pending;
+    TRACK[n]=((pending&SD_MASK)?1:0) | ((pending&UH_MASK)?2:0) |
+        ((all&SD_MASK)?0:4) | ((all&UH_MASK)?0:8) |
+        ((any&SD_MASK)?16:0) | ((any&UH_MASK)?32:0);
+    LOG[24]+=reads;
+    if (n==0 || reads<LOG[25]) LOG[25]=reads;
+    if (pending&SD_MASK) ++LOG[26];
+    if (pending&UH_MASK) ++LOG[27];
+    guard();
+}
+#else
+#define N_FRAMES 64000U
+#endif
+static void copy_words(uint32_t dst, uint32_t src, uint32_t bytes) {
+    for (unsigned i=0;i<bytes;i+=4)
+        *(volatile uint32_t*)(dst+i)=src ? *(const uint32_t*)(src+i):0;
+}
+__attribute__((used,noreturn)) void begin_test(void) {
+    SCB->VTOR=(uint32_t)vectors;
+    SCB->CPACR |= 0xfU<<20;
+    __DSB(); __ISB();
+    copy_words(0x20000000,0x080120b0,0x73c);
+    copy_words(0x2000073c,0,0x1800-0x73c);
+    copy_words(0x10000000,0x080001d8,0x20f0);
+    uwTick=0;
+    LOG[0]=0x160805aa; LOG[1]=1;
+    __enable_irq();
+    HAL_Init();
+    SystemClock_Config();
+    if (SystemCoreClock!=170000000) finish(108);
+    __HAL_RCC_CORDIC_CLK_ENABLE();
+    CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
+    DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
+    MX_TIM1_Init();
+    LOG[8]=TIM1->BDTR; LOG[9]=TIM1->AF1; LOG[10]=TIM1->CR1;
+    LOG[11]=TIM1->CCMR1; LOG[12]=TIM1->CCMR2; LOG[13]=TIM1->ARR;
+    if (TIM1->ARR!=5312 || TIM1->PSC || TIM1->RCR!=1 || TIM1->CR1!=0x120 ||
+        TIM1->CCMR1!=0x6868 || TIM1->CCMR2!=0x7868 || TIM1->BDTR!=0x2393c72 ||
+        TIM1->AF1!=0x201 || !(GPIOA->IDR & 64)) finish(109);
+    PWMC_Handle_t *p=&PWM_Handle_M1._Super;
+    if (p->PWMperiod!=PWM_PERIOD_CYCLES || p->PWMperiod!=10625 ||
+        p->hT_Sqrt3!=36806 || p->PWMperiod/2!=TIM1->ARR) finish(110);
+    p->pFctSetADCSampPointSectX=record_compare;
+    TIM1->CR2=0;
+    TIM1->CCR4=5184;
+    TIM1->CCER=0x555;
+    TIM1->EGR=TIM_EGR_UG;
+    TIM1->SR=~TIM_SR_UIF;
+    guard();
+    TIM1->DIER=TIM_DIER_BIE;
+    NVIC_EnableIRQ(TIM1_BRK_TIM15_IRQn);
+    TIM1->CR1 |= TIM_CR1_CEN;
+    for (unsigned i=0;i<1600;i++) next_frame();
+    IWDG->KR=0xCCCC; /* reset if execution stalls, even without the probe */
+    IWDG->KR=0x5555;
+    IWDG->PR=3;
+    IWDG->RLR=1500;
+    while (IWDG->SR) { if (uwTick>500) finish(111); }
+    IWDG->KR=0xAAAA;
+#ifdef SD_CAPTURE
+    watch_init();
+#endif
+    /* IWDG synchronisation spans multiple carriers. Discard its pending UIF
+       before waiting for a full new TIM1 update with the outputs still off. */
+    TIM1->SR=~TIM_SR_UIF;
+    __DSB();
+    next_frame();
+    next_frame();
+    guard();
+#ifdef DETACHED_MEASURE
+    TIM1->BDTR |= TIM_BDTR_MOE;
+#endif
+    LOG[14]=TIM1->BDTR;
+    uint16_t ticks=0, mhz=0;
+    uint32_t phase=0, increment=0;
+    int16_t amplitude=0;
+    for (unsigned n=0;n<N_FRAMES;n++) {
+        unsigned begin=DWT->CYCCNT;
+#ifdef DETACHED_MEASURE
+        if (!(TIM1->BDTR & TIM_BDTR_MOE)) finish(112);
+#else
+        if (TIM1->BDTR & TIM_BDTR_MOE) finish(116);
+#endif
+        if (!(n%32)) {
+            mhz=AIR56_VfNext(&ticks,false);
+            increment=(mhz*67109U)/250U;
+            /* Same short V/f law with 320 V mathematical normalization only. */
+            float peak=mhz*(15.0f/5000.0f);
+            amplitude=(int16_t)(peak*(1.7320508076f*32767.0f)/320.0f);
+            if (mhz>5000 || amplitude>2661) finish(113);
+            IWDG->KR=0xAAAA;
+        }
+        phase+=increment;
+        if (PWMC_SetPhaseVoltage(p,AIR56_VfVoltage((int16_t)(phase>>16),amplitude)))
+            finish(114);
+        LOG[2]=n+1; LOG[3]=mhz;
+        unsigned cost=DWT->CYCCNT-begin;
+        if (cost>LOG[4]) LOG[4]=cost;
+        if (cost>8500 || (TIM1->SR & TIM_SR_UIF)) finish(115);
+#ifdef SD_CAPTURE
+        watch_frame(n);
+#else
+        next_frame();
+#endif
+    }
+    finish(0);
+}

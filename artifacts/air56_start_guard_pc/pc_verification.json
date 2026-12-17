@@ -1,0 +1,753 @@
+{
+  "pair": [
+    2026121511,
+    2026121512
+  ],
+  "passed": true,
+  "hardware_commands": 0,
+  "installed": false,
+  "hardware_tests": false,
+  "pc_only": true,
+  "physical_trip_cause": null,
+  "metadata": {
+    "images": {
+      "ACIM-AIR56B2-LSO_FOC.bin": "55081642f4887200196a690b4c0cd3c44dd1460307996e50ceb00dd1f247701b",
+      "ACIM-AIR56B2-LSO_FOC.elf": "b9d0c431a6420cd1d65898a7123eaff38601fa061a65557ff34eb39265d40073",
+      "ACIM-AIR56B2-LSO_FOC.hex": "c5ec2011f3b0bbd68e9b8eb7eec2022c11dfdf644475a096ccfb90bb1966c652",
+      "UNOQ-LSO_CAPTURE.elf-zsk.bin": "b2a1eba7febe85fe1a1c24d29c781fd5a1e3d9448d021550db4302ca4a37c73f"
+    },
+    "source_manifest": "ee5331732170c1e585d670c25fafc9fb32f0f1df4eaa689933e5578ccd2e84c9",
+    "uno_static_bytes": 225466,
+    "uno_remaining_bytes": 36678,
+    "web_server": "b18dc7f3e0fdd95b94f99a28aa721c37265332ba4582245a9935ad0e787ea771"
+  },
+  "before": [
+    {
+      "delay": 0,
+      "divider": 0,
+      "state": 4,
+      "moe": true,
+      "past": "0x0",
+      "enable_writes": [
+        "0x80106bc"
+      ]
+    },
+    {
+      "delay": 0,
+      "divider": 0,
+      "state": 4,
+      "moe": true,
+      "past": "0x0",
+      "enable_writes": [
+        "0x8010758"
+      ]
+    }
+  ],
+  "normal": {
+    "delay": 0,
+    "divider": 0,
+    "state": 4,
+    "moe": true,
+    "past": "0x0",
+    "enable_writes": [
+      "0x800bb82"
+    ]
+  },
+  "break_at_bootstrap": [
+    {
+      "delay": 0,
+      "divider": 0,
+      "state": 16,
+      "moe": false,
+      "past": "0x400",
+      "enable_writes": []
+    },
+    {
+      "delay": 0,
+      "divider": 1,
+      "state": 16,
+      "moe": false,
+      "past": "0x400",
+      "enable_writes": []
+    },
+    {
+      "delay": 0,
+      "divider": 2,
+      "state": 16,
+      "moe": false,
+      "past": "0x400",
+      "enable_writes": []
+    },
+    {
+      "delay": 0,
+      "divider": 3,
+      "state": 16,
+      "moe": false,
+      "past": "0x400",
+      "enable_writes": []
+    },
+    {
+      "delay": 1,
+      "divider": 0,
+      "state": 16,
+      "moe": false,
+      "past": "0x400",
+      "enable_writes": []
+    },
+    {
+      "delay": 1,
+      "divider": 1,
+      "state": 16,
+      "moe": false,
+      "past": "0x400",
+      "enable_writes": []
+    },
+    {
+      "delay": 1,
+      "divider": 2,
+      "state": 16,
+      "moe": false,
+      "past": "0x400",
+      "enable_writes": []
+    },
+    {
+      "delay": 1,
+      "divider": 3,
+      "state": 16,
+      "moe": false,
+      "past": "0x400",
+      "enable_writes": []
+    },
+    {
+      "delay": 20,
+      "divider": 0,
+      "state": 16,
+      "moe": false,
+      "past": "0x400",
+      "enable_writes": []
+    },
+    {
+      "delay": 20,
+      "divider": 1,
+      "state": 16,
+      "moe": false,
+      "past": "0x400",
+      "enable_writes": []
+    },
+    {
+      "delay": 20,
+      "divider": 2,
+      "state": 16,
+      "moe": false,
+      "past": "0x400",
+      "enable_writes": []
+    },
+    {
+      "delay": 20,
+      "divider": 3,
+      "state": 16,
+      "moe": false,
+      "past": "0x400",
+      "enable_writes": []
+    }
+  ],
+  "output_guards": {
+    "paths": [
+      "R3_2_TurnOnLowSides",
+      "R3_2_SwitchOnPWM",
+      "R3_2_RLTurnOnLowSides",
+      "R3_2_RLSwitchOnPWM"
+    ],
+    "cases_per_path": 13,
+    "cases": [
+      "healthy",
+      "bif",
+      "b2if",
+      "sd_low",
+      "no_irq",
+      "no_bke",
+      "polarity",
+      "filter",
+      "auto_enable",
+      "routing",
+      "active",
+      "past",
+      "during_write"
+    ]
+  },
+  "adc_guards": {
+    "before_stale": [
+      32800,
+      33008,
+      32873,
+      32710
+    ],
+    "corrected": [
+      32800,
+      33008,
+      32864,
+      32704
+    ],
+    "incomplete": [
+      {
+        "completions": [
+          15,
+          16
+        ],
+        "restored": false,
+        "state": 10,
+        "pwm": false
+      },
+      {
+        "completions": [
+          15,
+          16
+        ],
+        "restored": true,
+        "state": 10,
+        "pwm": false
+      },
+      {
+        "completions": [
+          16,
+          15
+        ],
+        "restored": false,
+        "state": 10,
+        "pwm": false
+      },
+      {
+        "completions": [
+          16,
+          15
+        ],
+        "restored": true,
+        "state": 10,
+        "pwm": false
+      }
+    ],
+    "adc_cases": {
+      "complete": {
+        "outputs_remain_enabled": true,
+        "current_stamp_advanced": true
+      },
+      "late": {
+        "outputs_remain_enabled": true,
+        "current_stamp_advanced": true
+      },
+      "missing": {
+        "outputs_remain_enabled": false,
+        "current_stamp_advanced": false,
+        "diagnostic": {
+          "start_ms": 3514,
+          "origin": "pair_irq",
+          "adc_isr": [
+            64,
+            0
+          ],
+          "adc_jdr1": [
+            32752,
+            32800
+          ],
+          "injected_sequence_complete": [
+            true,
+            false
+          ],
+          "injected_queue_overflow": [
+            false,
+            false
+          ],
+          "sector": 5,
+          "timer_counter": 5200,
+          "timer_compare": [
+            2600,
+            2512,
+            2800,
+            5184
+          ]
+        }
+      },
+      "overflow": {
+        "outputs_remain_enabled": false,
+        "current_stamp_advanced": false,
+        "diagnostic": {
+          "start_ms": 3514,
+          "origin": "pair_irq",
+          "adc_isr": [
+            64,
+            1088
+          ],
+          "adc_jdr1": [
+            32752,
+            32800
+          ],
+          "injected_sequence_complete": [
+            true,
+            true
+          ],
+          "injected_queue_overflow": [
+            false,
+            true
+          ],
+          "sector": 5,
+          "timer_counter": 5200,
+          "timer_compare": [
+            2600,
+            2512,
+            2800,
+            5184
+          ]
+        }
+      },
+      "uev_pending": {
+        "outputs_remain_enabled": false,
+        "current_stamp_advanced": false,
+        "diagnostic": {
+          "start_ms": 3514,
+          "origin": "pair_irq",
+          "adc_isr": [
+            64,
+            64
+          ],
+          "adc_jdr1": [
+            32752,
+            32800
+          ],
+          "injected_sequence_complete": [
+            true,
+            true
+          ],
+          "injected_queue_overflow": [
+            false,
+            false
+          ],
+          "sector": 5,
+          "timer_counter": 5200,
+          "timer_compare": [
+            2600,
+            2512,
+            2800,
+            5184
+          ]
+        }
+      },
+      "next_update": {
+        "outputs_remain_enabled": false,
+        "current_stamp_advanced": false,
+        "diagnostic": {
+          "start_ms": 3514,
+          "origin": "next_timer_update",
+          "adc_isr": [
+            64,
+            0
+          ],
+          "adc_jdr1": [
+            32752,
+            32800
+          ],
+          "injected_sequence_complete": [
+            true,
+            false
+          ],
+          "injected_queue_overflow": [
+            false,
+            false
+          ],
+          "sector": 5,
+          "timer_counter": 5200,
+          "timer_compare": [
+            2600,
+            2512,
+            2800,
+            5184
+          ]
+        }
+      }
+    },
+    "age_wrap_states": [
+      16,
+      4,
+      6
+    ],
+    "stopped_timer": true,
+    "missing_cc1": true,
+    "preemption": {
+      "queued": [
+        0,
+        0
+      ],
+      "pwm": false,
+      "diagnostic": {
+        "start_ms": 3515,
+        "origin": "next_timer_update",
+        "adc_isr": [
+          0,
+          0
+        ],
+        "adc_jdr1": [
+          33000,
+          33000
+        ],
+        "injected_sequence_complete": [
+          false,
+          false
+        ],
+        "injected_queue_overflow": [
+          false,
+          false
+        ],
+        "sector": 5,
+        "timer_counter": 0,
+        "timer_compare": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "queues": [
+      "ADC1",
+      "ADC2"
+    ]
+  },
+  "regular_wait": {
+    "cases": 32,
+    "cases_masked_in_injected_window": 0,
+    "masked_instruction_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "slots": {
+    "compiled_phase_cases": 33,
+    "old_overlap": true,
+    "max_wait_ticks_in_fixture": 6375,
+    "queue_timeout": true,
+    "result_timeout": true
+  },
+  "races": [
+    "up",
+    "near_bottom",
+    "near_top",
+    "queue1",
+    "queue2",
+    "busy"
+  ],
+  "stack_fixture": {
+    "frames": {
+      "main": 8,
+      "AIR56_OffDwtService": 24,
+      "MC_RunMotorControlTasks": 16,
+      "MC_Scheduler": 176,
+      "TSK_MediumFrequencyTaskM1": 216
+    },
+    "exception_bytes": 208,
+    "lowest_sp": "0x20005428",
+    "bss_end": "0x20005150",
+    "margin": 728,
+    "tick_address": "0x20005010",
+    "tick_stores": []
+  },
+  "software_trips": {
+    "2026121208": {
+      "frames": 16,
+      "stop_frame": 16,
+      "outputs_off": true,
+      "tag_roundtrip": true,
+      "tags_synthetic": true,
+      "archive": "4c413079beba430b86fa9a774cbcfc6d596b66b2b9b83b94c348902279bd373f"
+    },
+    "2026121222": {
+      "frames": 16,
+      "stop_frame": 16,
+      "outputs_off": true,
+      "tag_roundtrip": true,
+      "tags_synthetic": true,
+      "archive": "04d4e50ac2c6b3502cc4d4a4a95bd83e0a89440fa97b82b75b3d598218128d32"
+    },
+    "2026121210": {
+      "frames": 16,
+      "stop_frame": 16,
+      "outputs_off": true,
+      "tag_roundtrip": true,
+      "tags_synthetic": true,
+      "archive": "b799a58dbaf02918a32f9eeb74e6f1ac8cbbc238d603bfa3295501b2b3191b1f"
+    },
+    "2026121218": {
+      "frames": 16,
+      "stop_frame": 16,
+      "outputs_off": true,
+      "tag_roundtrip": true,
+      "tags_synthetic": true,
+      "archive": "0f8d9e46f50f0bd33b04d29f229254176e8b0d51f881c2653b54112a14429378"
+    },
+    "2026121204": {
+      "frames": 16,
+      "stop_frame": 16,
+      "outputs_off": true,
+      "tag_roundtrip": true,
+      "tags_synthetic": true,
+      "archive": "2cd625bbadecdc536589a111b7f8c61ae8e9711caff5430bb6c3e6b688c542b4"
+    },
+    "2026121212": {
+      "frames": 16,
+      "stop_frame": 16,
+      "outputs_off": true,
+      "tag_roundtrip": true,
+      "tags_synthetic": true,
+      "archive": "2adeea49acf7eca2ed11a94f8fcafb0152fa78e8bcb0d5f9e3a386f30b8e95f6"
+    },
+    "2026121202": {
+      "frames": 16,
+      "stop_frame": 16,
+      "outputs_off": true,
+      "tag_roundtrip": true,
+      "tags_synthetic": true,
+      "archive": "de7bd045c4481ecd65299e78828785c51d254edc6a5529c6a428fa58a3ce3edc"
+    }
+  },
+  "break_history": {
+    "preceding_frames": 16,
+    "first_sequence": 3,
+    "last_sequence": 18,
+    "retention_after_moe_clear": true,
+    "rejects_ack_without_all_history": true
+  },
+  "masks": {
+    "break_only": "0x400",
+    "adc_only": "0x40",
+    "overlap": "0x440"
+  },
+  "idle": {
+    "sum_step": 3808,
+    "successor_preserved": true,
+    "excluded_cases": 4
+  },
+  "ccm_bytes": 8264,
+  "calibration": {
+    "rejects_saved_break": true,
+    "rejects_mismatched_frames": true,
+    "detects_reference_change_live": true
+  },
+  "voltage_sweeps": [
+    {
+      "elf": "e77e7a5dbc820c271dc0e6f290af2b25e64d5b01dd239deffd3a4d01f770a982",
+      "initial": 31440,
+      "voltage": "0f09feb6fe88bb8488577ffc8a7acf35d4ad29d816619ab431aca45a18e33791",
+      "faults": "54a72eb23ca5767d488c0ea1d9df9912bfc9dd1fd6eb6f7459611a17c10d0746",
+      "samples": 8192
+    },
+    {
+      "elf": "b9d0c431a6420cd1d65898a7123eaff38601fa061a65557ff34eb39265d40073",
+      "initial": 47201,
+      "voltage": "0f09feb6fe88bb8488577ffc8a7acf35d4ad29d816619ab431aca45a18e33791",
+      "faults": "1b1e198bb67f8f0e249544fbe8c663849855c23efb8637bf78b22c7d3ecb54e9",
+      "samples": 8192
+    }
+  ],
+  "packets": {
+    "legacy_decoder_cases": 67081,
+    "local_stop_checks": 66,
+    "legacy_1501_failure_reproduced": true,
+    "elf_fault_cases": 13,
+    "rpc_roundtrips": 30,
+    "rejected_frames": 13,
+    "invalid_hmi_cases": 6
+  },
+  "host": {
+    "sd_cases": {
+      "overlap_50605": {
+        "state": "ordered_dma_reads",
+        "falling_dma_tick": 40130,
+        "rising_dma_tick": 90735,
+        "dma_read_separation_us": 297.6764705882353,
+        "final_high": true,
+        "dma_isr": 8704,
+        "rg_status": 0,
+        "dma_remaining": [
+          0,
+          0
+        ],
+        "electrical_width_measured": false
+      },
+      "overlap_14197": {
+        "state": "ordered_dma_reads",
+        "falling_dma_tick": 40130,
+        "rising_dma_tick": 54327,
+        "dma_read_separation_us": 83.51176470588236,
+        "final_high": true,
+        "dma_isr": 8704,
+        "rg_status": 0,
+        "dma_remaining": [
+          0,
+          0
+        ],
+        "electrical_width_measured": false
+      },
+      "overlap_None": {
+        "state": "fall_only",
+        "falling_dma_tick": 40130,
+        "rising_dma_tick": null,
+        "dma_read_separation_us": null,
+        "final_high": false,
+        "dma_isr": 512,
+        "rg_status": 0,
+        "dma_remaining": [
+          0,
+          1
+        ],
+        "electrical_width_measured": false
+      },
+      "adc_only_None": {
+        "state": "no_edges",
+        "falling_dma_tick": null,
+        "rising_dma_tick": null,
+        "dma_read_separation_us": null,
+        "final_high": true,
+        "dma_isr": 0,
+        "rg_status": 0,
+        "dma_remaining": [
+          1,
+          1
+        ],
+        "electrical_width_measured": false
+      },
+      "overcapture_None": {
+        "state": "dma_error_or_overrun",
+        "falling_dma_tick": 40410,
+        "rising_dma_tick": null,
+        "dma_read_separation_us": null,
+        "final_high": false,
+        "dma_isr": 512,
+        "rg_status": 1,
+        "dma_remaining": [
+          0,
+          1
+        ],
+        "electrical_width_measured": false
+      }
+    },
+    "scheduled_off_test": {
+      "cases": 64,
+      "iterations": 512,
+      "deferred_for_short_slot": true,
+      "deferred_for_pending_systick": true,
+      "pwm_interlock": true
+    },
+    "archive_defers_ack_for_page_315": true,
+    "first_break_preserved": true,
+    "software_interlocks_checked": true,
+    "adc_timeout_checked": true,
+    "PC_scalar_5": {
+      "stop_ms": 5000,
+      "timer": true,
+      "points": [
+        {
+          "ms": 2000,
+          "frequency_Hz": 5.0,
+          "phase_peak_V": 14.998
+        },
+        {
+          "ms": 4000,
+          "frequency_Hz": 5.0,
+          "phase_peak_V": 14.998
+        }
+      ]
+    },
+    "PC_scalar_50": {
+      "stop_ms": 22000,
+      "timer": true,
+      "points": [
+        {
+          "ms": 2000,
+          "frequency_Hz": 5.0,
+          "phase_peak_V": 19.999
+        },
+        {
+          "ms": 4000,
+          "frequency_Hz": 10.0,
+          "phase_peak_V": 35.916
+        },
+        {
+          "ms": 6000,
+          "frequency_Hz": 15.0,
+          "phase_peak_V": 53.88
+        },
+        {
+          "ms": 8000,
+          "frequency_Hz": 20.0,
+          "phase_peak_V": 71.838
+        },
+        {
+          "ms": 10000,
+          "frequency_Hz": 25.0,
+          "phase_peak_V": 89.802
+        },
+        {
+          "ms": 12000,
+          "frequency_Hz": 30.0,
+          "phase_peak_V": 107.76
+        },
+        {
+          "ms": 14000,
+          "frequency_Hz": 35.0,
+          "phase_peak_V": 125.718
+        },
+        {
+          "ms": 16000,
+          "frequency_Hz": 40.0,
+          "phase_peak_V": 143.682
+        },
+        {
+          "ms": 18000,
+          "frequency_Hz": 45.0,
+          "phase_peak_V": 145.955
+        },
+        {
+          "ms": 20000,
+          "frequency_Hz": 50.0,
+          "phase_peak_V": 145.955
+        }
+      ]
+    }
+  },
+  "pwm_windows": 115712,
+  "acquisition_ticks": 184,
+  "averaged_model": {
+    "model": "nominal averaged inverter from compiled CCR, no load",
+    "bus_V": 320,
+    "vector_peak_A": 1.0433577715725755,
+    "terminal_model_rpm": 2983.049481462254
+  }
+}

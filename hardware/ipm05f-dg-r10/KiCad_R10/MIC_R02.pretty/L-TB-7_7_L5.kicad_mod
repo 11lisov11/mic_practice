@@ -1,0 +1,110 @@
+(footprint "L-TB-7_7_L5"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "L5"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "094c9f48-f6a3-45c0-a60b-e5ace1cc92c1")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Value" "1mH"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7c319769-26a7-4947-b0e1-11c9e4799dc1")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "618b1f41-ec54-4e92-a9b3-eab5967faecd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "deaaa623-2420-4b72-93d0-be92d6b1fd65")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -3.5 -3.5)
+		(end 3.5 -3.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "b2c991f8-086a-4a19-8978-660cbd638aad")
+	)
+	(fp_line
+		(start -3.5 3.5)
+		(end -3.5 -3.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "eb4ef2f4-313a-4594-8edf-d22004fdd41b")
+	)
+	(fp_line
+		(start 3.5 -3.5)
+		(end 3.5 3.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "bb89bb60-a36e-4b89-94c6-355dcde8902e")
+	)
+	(fp_line
+		(start 3.5 3.5)
+		(end -3.5 3.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "9fdecaec-372a-4d1c-a294-195d97afd35e")
+	)
+	(pad "1" smd rect
+		(at -3 0)
+		(size 3 4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "3d1effdd-a0d3-4e69-84a2-9970ce2ae7f6")
+	)
+	(pad "2" smd rect
+		(at 3 0)
+		(size 3 4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "f7f79224-d94c-46a1-aabb-bea3c5893f13")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/L-TB-7_7_L5.wrl" (offset (xyz 0 0 0)) (scale (xyz 0.3937007874 0.3937007874 0.3937007874)) (rotate (xyz 0 0 0)))
+)

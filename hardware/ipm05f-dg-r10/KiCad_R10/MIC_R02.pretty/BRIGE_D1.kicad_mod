@@ -1,0 +1,132 @@
+(footprint "BRIGE_D1"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "D1"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(uuid "bb4f9d47-5ae3-4dfb-912b-6825469e74e7")
+		(effects
+			(font
+				(size 0.78 0.78)
+				(thickness 0.105)
+			)
+		)
+	)
+	(property "Value" "KBL406G"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8e280cee-6add-4d42-8017-dec79d2a43ab")
+		(effects
+			(font
+				(size 0.78 0.78)
+				(thickness 0.105)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a5211cdd-e587-4770-a63c-f18510709a3f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "384a1704-df22-4de1-b8bb-cb844dd3d424")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -1.5 -9.104751)
+		(end 1.5 -9.104751)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "e103ddc4-81c3-4ca1-aeb2-c78c4deac3b3")
+	)
+	(fp_line
+		(start -1.5 9.10475)
+		(end -1.5 -9.104751)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "6fa81e22-dc2d-4bdc-8054-8f9e52284d9d")
+	)
+	(fp_line
+		(start 1.5 -9.104751)
+		(end 1.5 9.10475)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "4b96ab37-f272-494d-99d4-5affa740b257")
+	)
+	(fp_line
+		(start 1.5 9.10475)
+		(end -1.5 9.10475)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "9453a400-1b88-4dd7-991e-3ab138cbc8b8")
+	)
+	(pad "1" thru_hole oval
+		(at 0 7.604)
+		(size 3 3.003)
+		(drill 1.45)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "decb71ed-2868-4d03-8bec-ef16a92883e0")
+	)
+	(pad "2" thru_hole oval
+		(at 0 2.556)
+		(size 3 3.003)
+		(drill 1.45)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "3f2bd437-6029-47c3-8572-7655213fbbe8")
+	)
+	(pad "3" thru_hole oval
+		(at 0 -2.651)
+		(size 3 3.003)
+		(drill 1.45)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "a866f0ac-ad62-4c39-93a4-6f7661470c2e")
+	)
+	(pad "4" thru_hole rect
+		(at 0 -7.604)
+		(size 3 3)
+		(drill 1.45)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "ec673978-c9d3-4e9c-9d8c-e8dffe29dbd1")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/BRIGE_D1.wrl" (offset (xyz 0 0 0)) (scale (xyz 0.3937007874 0.3937007874 0.3937007874)) (rotate (xyz 0 0 0)))
+)

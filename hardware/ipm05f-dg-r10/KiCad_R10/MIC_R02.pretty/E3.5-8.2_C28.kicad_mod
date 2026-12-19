@@ -1,0 +1,85 @@
+(footprint "E3.5-8.2_C28"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "C28"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "6dae95d2-759c-4c7a-b5ee-9b6ca86aceae")
+		(effects
+			(font
+				(size 0.78 0.78)
+				(thickness 0.105)
+			)
+		)
+	)
+	(property "Value" "100µ"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "397e6bf5-876f-4392-952c-a34fae9e024b")
+		(effects
+			(font
+				(size 0.78 0.78)
+				(thickness 0.105)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4437daab-bdb6-447c-8204-98d86f0b4e0b")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b3e1bb0b-fc37-4b98-954b-cfb21f9274f9")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_circle
+		(center 0 0)
+		(end 4.100001 0)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "84865d91-736d-4ba1-83bb-950fd9bdbf41")
+	)
+	(pad "1" thru_hole oval
+		(at -1.75 0)
+		(size 2.5 2.502)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "bb3a2c72-db39-40b3-9932-d4b3677c509e")
+	)
+	(pad "2" thru_hole oval
+		(at 1.75 0)
+		(size 2.5 2.502)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "60360919-71e7-4fdf-8d36-c439c914c637")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/E3.5-8.2_C28.wrl" (offset (xyz 0 0 0)) (scale (xyz 0.3937007874 0.3937007874 0.3937007874)) (rotate (xyz 0 0 0)))
+)

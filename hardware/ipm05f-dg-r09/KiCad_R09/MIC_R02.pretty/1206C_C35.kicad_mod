@@ -1,0 +1,110 @@
+(footprint "1206C_C35"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "C35"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "466d52d4-830a-4409-af3e-ba2841464f25")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Value" "47µ"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "09a0cd4b-6534-4ef4-8fed-efef55fdf5f8")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8ef21230-6af9-42a4-8619-87a5252984a5")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8b717d7a-b079-4018-9770-c9cf502c4029")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -1.87 -0.75)
+		(end 1.87 -0.75)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "016690ab-baae-4e9b-87d8-eebdaef0d768")
+	)
+	(fp_line
+		(start -1.87 0.75)
+		(end -1.87 -0.75)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "61454778-c968-4a54-9a8e-ee0635490a9d")
+	)
+	(fp_line
+		(start 1.87 -0.75)
+		(end 1.87 0.75)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "01d76f50-efaf-46ee-97c7-218f94c35b39")
+	)
+	(fp_line
+		(start 1.87 0.75)
+		(end -1.87 0.75)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "f32c3789-5707-4f42-b3cb-664a173e7f28")
+	)
+	(pad "1" smd rect
+		(at 1.27 0)
+		(size 1.2 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "e1fcacce-2a84-4457-8574-301611a81976")
+	)
+	(pad "2" smd rect
+		(at -1.27 0)
+		(size 1.2 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "a721a0ae-886e-4f61-b4ec-a291e15f28bb")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/1206C_C35.wrl" (offset (xyz 0 0 0)) (scale (xyz 0.3937007874 0.3937007874 0.3937007874)) (rotate (xyz 0 0 0)))
+)

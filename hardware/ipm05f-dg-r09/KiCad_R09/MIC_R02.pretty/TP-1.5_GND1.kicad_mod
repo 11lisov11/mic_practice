@@ -1,0 +1,105 @@
+(footprint "TP-1.5_GND1"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "GND1"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "35012e69-9c33-40fc-a42d-6a701bd0b3e8")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Value" "0V"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "afd63182-1a8c-49f7-b0ca-53e3a8df8c3a")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b8490901-8a34-4a6f-977c-e8250656c03d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "410d67a7-ebdf-4af6-a477-0dbd8eb71353")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -0.75 -0.7505)
+		(end 0.75 -0.7505)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "1a14aa4e-e4f7-429e-a5ea-240bed9f481d")
+	)
+	(fp_line
+		(start -0.75 0.7505)
+		(end -0.75 -0.7505)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "a5be5958-9747-4a8f-adf9-f73828aa0c33")
+	)
+	(fp_line
+		(start 0.75 -0.7505)
+		(end 0.75 0.7505)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "c6d89d3e-ce2f-4aad-b3bb-1b8db5f57270")
+	)
+	(fp_line
+		(start 0.75 0.7505)
+		(end -0.75 0.7505)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "80b164f3-aeb8-4be9-b030-c5fe93b14734")
+	)
+	(pad "1" thru_hole oval
+		(at 0 0)
+		(size 1.5 1.501)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "b99617b0-6058-44bd-afd3-bcbd30f1428d")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/TP-1.5_GND1.wrl" (offset (xyz 0 0 0)) (scale (xyz 0.3937007874 0.3937007874 0.3937007874)) (rotate (xyz 0 0 0)))
+)

@@ -1,0 +1,114 @@
+(footprint "SIP2_J4"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "J4"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(uuid "0835b9b7-ccd6-44e0-b5e5-9f3b87f96683")
+		(effects
+			(font
+				(size 0.78 0.78)
+				(thickness 0.105)
+			)
+		)
+	)
+	(property "Value" "RES"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b05f4a3b-3c4b-4acc-b5bc-9bbd68a7065a")
+		(effects
+			(font
+				(size 0.78 0.78)
+				(thickness 0.105)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "61b9da96-469a-41b1-b9b3-04bf783437ea")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "51223ef6-8f62-4aa5-a26f-e93937885268")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -1.27 -2.54)
+		(end 1.27 -2.54)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "b0f8529b-709d-496f-87fe-79c25d5f43d0")
+	)
+	(fp_line
+		(start -1.27 2.54)
+		(end -1.27 -2.54)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "ccd63623-1c94-4620-b710-61120970ada3")
+	)
+	(fp_line
+		(start 1.27 -2.54)
+		(end 1.27 2.54)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "2937c2ea-8f4e-4fdf-b085-735e9ca82e6f")
+	)
+	(fp_line
+		(start 1.27 2.54)
+		(end -1.27 2.54)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "2f64e952-e782-421c-8795-af5655c9b07d")
+	)
+	(pad "1" thru_hole rect
+		(at 0 -1.27)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "8ac9abfb-21d1-4f93-b184-07e7a8c802fa")
+	)
+	(pad "2" thru_hole oval
+		(at 0 1.27)
+		(size 2 2.001999)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "b6236a75-bac6-47eb-9a93-55ad0b5b6e75")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/SIP2_J4.wrl" (offset (xyz 0 0 0)) (scale (xyz 0.3937007874 0.3937007874 0.3937007874)) (rotate (xyz 0 0 0)))
+)

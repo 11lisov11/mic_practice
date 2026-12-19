@@ -14,7 +14,7 @@
 			)
 		)
 	)
-	(property "Value" "47µ"
+	(property "Value" "DNP"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
@@ -50,7 +50,7 @@
 			)
 		)
 	)
-	(attr smd)
+	(attr smd dnp exclude_from_pos_files)
 	(fp_line
 		(start -1.87 -0.75)
 		(end 1.87 -0.75)
@@ -94,14 +94,14 @@
 	(pad "1" smd rect
 		(at 1.27 0)
 		(size 1.2 1.5)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(thermal_bridge_angle 45)
 		(uuid "d89bfad7-9c3c-4f23-a2d8-a38781b8ca78")
 	)
 	(pad "2" smd rect
 		(at -1.27 0)
 		(size 1.2 1.5)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(thermal_bridge_angle 45)
 		(uuid "102d928c-3343-4149-984d-8093ff54ed7e")
 	)

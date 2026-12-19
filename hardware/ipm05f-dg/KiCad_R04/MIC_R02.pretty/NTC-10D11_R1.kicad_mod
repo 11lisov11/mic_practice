@@ -1,0 +1,114 @@
+(footprint "NTC-10D11_R1"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "R1"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "de6f587f-05e8-45dc-9eed-057f46f3a9ea")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Value" "10D11"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c65287af-3d0a-41d7-8b75-ad49021d3449")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7041224e-9495-4e7f-a17e-027c18bc9915")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e6709d78-8eeb-41a4-a923-ea289e570ed9")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -4.524 -2.2835)
+		(end 4.524 -2.2835)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "067ebcad-83cb-46f7-8619-583c5ade2c3f")
+	)
+	(fp_line
+		(start -4.524 2.2835)
+		(end -4.524 -2.2835)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "22424614-a9bf-4777-bcb6-f4dabb7a92d9")
+	)
+	(fp_line
+		(start 4.524 -2.2835)
+		(end 4.524 2.2835)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "7f5e139e-0ac8-4d91-98d9-3f2068050b65")
+	)
+	(fp_line
+		(start 4.524 2.2835)
+		(end -4.524 2.2835)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "b018c0ca-28b6-4d17-bbf9-9090e4540bd1")
+	)
+	(pad "1" thru_hole oval
+		(at -3.523999 -1.2825)
+		(size 2 2.001999)
+		(drill 1.05)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "648c2ac1-2a3f-4d58-8855-ce8aeecd0a3f")
+	)
+	(pad "2" thru_hole oval
+		(at 3.524 1.2825)
+		(size 2 2.001999)
+		(drill 1.05)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "fbdbdf34-638c-41d6-896d-10a08c33aacd")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/NTC-10D11_R1.wrl" (offset (xyz 0 0 0)) (scale (xyz 0.3937007874 0.3937007874 0.3937007874)) (rotate (xyz 0 0 0)))
+)

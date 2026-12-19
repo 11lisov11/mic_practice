@@ -1,0 +1,105 @@
+(footprint "TP-1.5_DAC1"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "DAC1"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "cca122d6-8e7b-422a-997f-4643412f7a11")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Value" "DAC"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a3c2cc44-3ecc-4356-bf61-db02304839f0")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1f93ee04-99a3-40a6-aae6-e3a4857df0c2")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "06255788-34ee-4dfa-9105-f92b2e1f3c2d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -0.75 -0.750501)
+		(end 0.75 -0.750501)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "311f4671-dd8f-40fe-bd8e-323900133b6e")
+	)
+	(fp_line
+		(start -0.75 0.7505)
+		(end -0.75 -0.750501)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "e3abdefb-14a4-471f-9280-05fac2cefb67")
+	)
+	(fp_line
+		(start 0.75 -0.750501)
+		(end 0.75 0.7505)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "4c0b38da-e08f-4553-8de6-628fa2c437e0")
+	)
+	(fp_line
+		(start 0.75 0.7505)
+		(end -0.75 0.7505)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "2ce3bba1-3156-4bf6-82bd-ab3a8877e825")
+	)
+	(pad "1" thru_hole oval
+		(at 0 0)
+		(size 1.5 1.501)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "2b1a169d-4947-4e6d-87a1-0c1fe6c961df")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/TP-1.5_DAC1.wrl" (offset (xyz 0 0 0)) (scale (xyz 0.3937007874 0.3937007874 0.3937007874)) (rotate (xyz 0 0 0)))
+)

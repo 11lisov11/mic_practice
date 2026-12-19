@@ -1,0 +1,114 @@
+(footprint "ZNR-07D_RV1"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "RV1"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(uuid "5fa7f9d1-fb14-4b30-9be4-5e477113909c")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Value" "7D431"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4b63a042-645b-4b5e-80b6-fe56347c0afb")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1e5cbd60-4bb6-4efe-a899-ce2a8f4d1ce0")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1ee5c415-620c-47d6-a7eb-ab6d2ee907dd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -1 -3.541)
+		(end 1 -3.541)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "63a90f12-55b9-472a-8470-25b4c5862045")
+	)
+	(fp_line
+		(start -1 3.541)
+		(end -1 -3.541)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "f378da64-bab0-4cca-b624-c2c6bc62eddb")
+	)
+	(fp_line
+		(start 1 -3.541)
+		(end 1 3.541)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "c54114cb-cfc4-4595-860f-e4e0add7f638")
+	)
+	(fp_line
+		(start 1 3.541)
+		(end -1 3.541)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "1e18b654-8fa3-42a8-9581-f8a6477484f6")
+	)
+	(pad "1" thru_hole oval
+		(at 0 -2.54)
+		(size 2 2.001999)
+		(drill 0.95)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "da0bdf34-0878-48d2-abe6-2d3ed26c870a")
+	)
+	(pad "2" thru_hole oval
+		(at 0 2.54)
+		(size 2 2.001999)
+		(drill 0.95)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "8827af18-4551-484d-b6a4-673e705823ca")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/ZNR-07D_RV1.wrl" (offset (xyz 0 0 0)) (scale (xyz 0.3937007874 0.3937007874 0.3937007874)) (rotate (xyz 0 0 0)))
+)

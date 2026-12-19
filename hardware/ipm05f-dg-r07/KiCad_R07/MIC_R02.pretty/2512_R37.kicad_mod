@@ -1,0 +1,110 @@
+(footprint "2512_R37"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "R37"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(uuid "67a8adba-c0d3-4a24-9b65-81ffec4dbe24")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Value" "0R1 1W 1%"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5c848257-7984-4d47-b2f8-2edf3a6e20ab")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "60a11962-c859-42d4-a6d1-6c0fa6691429")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "acb51810-9dd6-445c-9bb6-071d6d62d94f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -1.778 -4)
+		(end 1.777999 -4)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "b7d08241-e7fa-486d-82c2-ff9a5b95f8b6")
+	)
+	(fp_line
+		(start -1.778 4)
+		(end -1.778 -4)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "e12da517-73ec-4397-8132-cdc67975aa82")
+	)
+	(fp_line
+		(start 1.777999 -4)
+		(end 1.777999 4)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "97f7e49e-9c81-4ade-ad60-733db9a5626c")
+	)
+	(fp_line
+		(start 1.777999 4)
+		(end -1.778 4)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "ee744175-af69-48f4-94c5-72b448adf73c")
+	)
+	(pad "1" smd rect
+		(at 0 3)
+		(size 3.556 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "e3ad147a-2ff7-4771-8b6f-242ae1c33bd0")
+	)
+	(pad "2" smd rect
+		(at 0 -3)
+		(size 3.556 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "dc6b63f1-a8de-4765-91f2-9fb1d2de2fda")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/2512_R37.wrl" (offset (xyz 0 0 0)) (scale (xyz 0.3937007874 0.3937007874 0.3937007874)) (rotate (xyz 0 0 0)))
+)

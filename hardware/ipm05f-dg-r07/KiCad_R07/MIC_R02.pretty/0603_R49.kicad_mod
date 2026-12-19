@@ -1,0 +1,110 @@
+(footprint "0603_R49"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "R49"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "272df63c-cef1-4327-84c0-0ec6c2b364b7")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Value" "22R"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "34ce8f4d-f144-4102-8cbc-ed70b99fafdd")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "24c75965-2e7c-48eb-974c-090df6a6b2fd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fb951478-ef31-4a34-aaa0-b3c6dbf77704")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -1.0735 -0.382)
+		(end 1.0735 -0.382)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "e29a7c3d-37b8-423d-9128-d93abbd37db0")
+	)
+	(fp_line
+		(start -1.0735 0.382)
+		(end -1.0735 -0.382)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "589aa27b-8c20-4db1-a8d3-8a7047442cce")
+	)
+	(fp_line
+		(start 1.0735 -0.382)
+		(end 1.0735 0.382)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "5f01f798-c707-4a79-8cac-18644bd5596d")
+	)
+	(fp_line
+		(start 1.0735 0.382)
+		(end -1.0735 0.382)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "d64e6fbc-2fea-47cb-80da-ea968340dc6a")
+	)
+	(pad "1" smd rect
+		(at -0.6925 -0.001)
+		(size 0.762 0.762)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "752b086e-95ca-48cf-881a-38208a5f05ca")
+	)
+	(pad "2" smd rect
+		(at 0.6925 0.001)
+		(size 0.762 0.762)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "25be7e46-a6a7-476f-9088-cceea82e6c6b")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/0603_R49.wrl" (offset (xyz 0 0 0)) (scale (xyz 0.3937007874 0.3937007874 0.3937007874)) (rotate (xyz 0 0 0)))
+)

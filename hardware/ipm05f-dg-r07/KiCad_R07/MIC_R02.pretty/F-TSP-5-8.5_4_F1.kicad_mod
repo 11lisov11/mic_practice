@@ -1,0 +1,114 @@
+(footprint "F-TSP-5-8.5_4_F1"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "F1"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "5fc86a74-cc88-42c7-ad1d-9050367c9077")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Value" "T3.15A 250V"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9267ee36-afbe-402a-a101-d3f2ecce208b")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0dbf8683-7bb2-45ab-85e2-42f9bec47031")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a3feca4e-10c1-49dc-96c7-4ae85cc57526")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -3.44 -0.901)
+		(end 3.44 -0.901)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "5add35e0-e2fe-4224-bb21-a53118f52b6a")
+	)
+	(fp_line
+		(start -3.44 0.900999)
+		(end -3.44 -0.901)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "b3c4a386-5fb7-4007-896f-dd5985d28aa8")
+	)
+	(fp_line
+		(start 3.44 -0.901)
+		(end 3.44 0.900999)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "2af458d1-2498-41f5-8a86-883bc4042e47")
+	)
+	(fp_line
+		(start 3.44 0.900999)
+		(end -3.44 0.900999)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "aed55ffb-acce-42fc-82d8-da4f829e56e5")
+	)
+	(pad "1" thru_hole oval
+		(at 2.54 0)
+		(size 1.8 1.802)
+		(drill 0.95)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "939dabfc-56ca-4743-bec8-1da9d7a0ea8d")
+	)
+	(pad "2" thru_hole oval
+		(at -2.54 0)
+		(size 1.8 1.802)
+		(drill 0.95)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "b26152e4-a017-4f19-abf3-ac7fae80dcdb")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/F-TSP-5-8.5_4_F1.wrl" (offset (xyz 0 0 0)) (scale (xyz 0.3937007874 0.3937007874 0.3937007874)) (rotate (xyz 0 0 0)))
+)

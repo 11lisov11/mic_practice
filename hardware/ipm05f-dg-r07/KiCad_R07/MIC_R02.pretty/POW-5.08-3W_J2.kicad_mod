@@ -1,0 +1,123 @@
+(footprint "POW-5.08-3W_J2"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "J2"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "02a3aafc-aa11-47c4-a18b-032144eb9017")
+		(effects
+			(font
+				(size 0.78 0.78)
+				(thickness 0.105)
+			)
+		)
+	)
+	(property "Value" "MOTOR"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "48050705-476a-48b2-ac9b-134f9cab33d4")
+		(effects
+			(font
+				(size 0.78 0.78)
+				(thickness 0.105)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "27cc3539-05f0-404e-adfe-aa61cb1b2b2d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "abec1ae2-03fb-417f-a7eb-f457537c7037")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -6.580001 -1.5)
+		(end 6.58 -1.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "8de453c8-f256-4e03-a84c-e1174166b9ca")
+	)
+	(fp_line
+		(start -6.580001 1.5)
+		(end -6.580001 -1.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "3a435b2d-478a-41e8-b1bb-e57b0bfce2de")
+	)
+	(fp_line
+		(start 6.58 -1.5)
+		(end 6.58 1.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "8ebb5454-d4f1-437f-ab4c-190880a1abfa")
+	)
+	(fp_line
+		(start 6.58 1.5)
+		(end -6.580001 1.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "edc03711-fe4b-4dc3-a945-c3e3e8df8aba")
+	)
+	(pad "1" thru_hole rect
+		(at -5.08 0)
+		(size 3 3)
+		(drill 1.4)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "e72e2917-7097-4b9f-bead-fd392666af77")
+	)
+	(pad "2" thru_hole rect
+		(at 0 0)
+		(size 3 3)
+		(drill 1.4)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "ee4dce1e-3aea-4fbf-ae56-8d058ac96280")
+	)
+	(pad "3" thru_hole rect
+		(at 5.08 0)
+		(size 3 3)
+		(drill 1.4)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "1950c8ec-e173-43f3-a906-10ac19225687")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/POW-5.08-3W_J2.wrl" (offset (xyz 0 0 0)) (scale (xyz 0.3937007874 0.3937007874 0.3937007874)) (rotate (xyz 0 0 0)))
+)

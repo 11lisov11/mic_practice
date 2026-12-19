@@ -1,0 +1,132 @@
+(footprint "ELQ-UU9.8_L1"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "L1"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(uuid "5ee905bc-57dc-4d5b-b8a7-c62738bc9db1")
+		(effects
+			(font
+				(size 0.78 0.78)
+				(thickness 0.105)
+			)
+		)
+	)
+	(property "Value" "20mH 2.5A"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e130a783-78d2-41b1-9a25-50d9b82a72ce")
+		(effects
+			(font
+				(size 0.78 0.78)
+				(thickness 0.105)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7861f81e-939f-4c1e-8bdc-83c348e8da2a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d59befc5-00bb-48af-8d36-0e567128531f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -4.5 -5)
+		(end 4.5 -5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "74e28034-5efc-458d-a695-568cf9bf5c4d")
+	)
+	(fp_line
+		(start -4.5 5)
+		(end -4.5 -5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "45afaa58-236d-4b8a-8859-fdb3dc96d382")
+	)
+	(fp_line
+		(start 4.5 -5)
+		(end 4.5 5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "c40c4bed-d1e1-41f9-bfa0-17b522c7c1da")
+	)
+	(fp_line
+		(start 4.5 5)
+		(end -4.5 5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "07f032c1-0e83-4ad3-9b3d-cc5649d87d72")
+	)
+	(pad "1" thru_hole rect
+		(at -3.5 4)
+		(size 2 2)
+		(drill 0.95)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "597544d7-a3c6-4fe9-b6ad-0085f3f3111d")
+	)
+	(pad "2" thru_hole rect
+		(at 3.5 4)
+		(size 2 2)
+		(drill 0.95)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "76980759-2ecc-489d-8506-4e08d0c295af")
+	)
+	(pad "3" thru_hole rect
+		(at 3.5 -4)
+		(size 2 2)
+		(drill 0.95)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "82cefc16-f254-423d-9726-a479c13848d1")
+	)
+	(pad "4" thru_hole rect
+		(at -3.5 -4)
+		(size 2 2)
+		(drill 0.95)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "a7a67350-59b1-4f34-8a6a-b694812aa146")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/ELQ-UU9.8_L1.wrl" (offset (xyz 0 0 0)) (scale (xyz 0.3937007874 0.3937007874 0.3937007874)) (rotate (xyz 0 0 0)))
+)

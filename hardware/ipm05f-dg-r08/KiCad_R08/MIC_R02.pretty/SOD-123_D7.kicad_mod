@@ -1,0 +1,110 @@
+(footprint "SOD-123_D7"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "D7"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(uuid "5ab32580-fe0a-4a0e-aaf8-40b3f78aa66d")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Value" "BAT46W"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7d99f460-9672-472b-a969-f446edd69833")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "23ff2237-cf82-443c-a0d9-cbf25e5c2801")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d31a045c-777f-4f3b-8191-abc7f1be2f89")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -0.4 -2.355001)
+		(end 0.4 -2.355001)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "0ecb2103-2868-449f-a43b-07e78c19601c")
+	)
+	(fp_line
+		(start -0.4 2.355)
+		(end -0.4 -2.355001)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "59d963c1-38d2-4254-a872-a4e7dcc05066")
+	)
+	(fp_line
+		(start 0.4 -2.355001)
+		(end 0.4 2.355)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "ec9113d1-0478-4c73-b8c2-3bf36a9d5ff4")
+	)
+	(fp_line
+		(start 0.4 2.355)
+		(end -0.4 2.355)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "804a9df0-963b-456d-9c96-614f94a48a26")
+	)
+	(pad "A" smd rect
+		(at 0 1.905)
+		(size 0.8 0.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "1b88ba99-e737-44af-8de1-60ceceead072")
+	)
+	(pad "K" smd rect
+		(at 0 -1.905)
+		(size 0.8 0.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "6fca8cd6-3536-4a20-bf16-2523424978f8")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/SOD-123_D7.wrl" (offset (xyz 0 0 0)) (scale (xyz 0.3937007874 0.3937007874 0.3937007874)) (rotate (xyz 0 0 0)))
+)

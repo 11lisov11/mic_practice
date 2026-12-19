@@ -1,0 +1,110 @@
+(footprint "2512_R7"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "R7"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(uuid "7a31f42a-4d8b-4371-b756-1d9c30328d1c")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Value" "0R1 1W 1%"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d84d8ecf-85d8-4a94-9d1f-39eae8ec85fb")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "56657b8f-c241-4c6e-8413-1bced866e9bf")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c93edaca-afe5-4237-83c0-b35b7e758d50")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -1.778 -4)
+		(end 1.778 -4)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "453802da-9ec6-405e-bbbf-d6bce5134ee1")
+	)
+	(fp_line
+		(start -1.778 4)
+		(end -1.778 -4)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "8e1518cc-afde-4be7-b520-c7bc34f9c353")
+	)
+	(fp_line
+		(start 1.778 -4)
+		(end 1.778 4)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "67a141b2-cfcb-410b-b0c7-80e8fac37502")
+	)
+	(fp_line
+		(start 1.778 4)
+		(end -1.778 4)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "c350fda3-dda0-4ab1-b999-83cbb68b1cb1")
+	)
+	(pad "1" smd rect
+		(at 0 3)
+		(size 3.556 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "1f1cbf9c-0e98-44c6-b225-8382b43d31f5")
+	)
+	(pad "2" smd rect
+		(at 0 -3)
+		(size 3.556 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "afacc7dd-3cb6-4ca8-91d9-4531e0c27b1e")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/2512_R7.wrl" (offset (xyz 0 0 0)) (scale (xyz 0.3937007874 0.3937007874 0.3937007874)) (rotate (xyz 0 0 0)))
+)

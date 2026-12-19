@@ -1,0 +1,105 @@
+(footprint "TP-1.5_TEST1"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "TEST1"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "c8e1c9a6-285b-469f-b6b3-c18d5ca1c47a")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Value" "TSO"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "67905ec8-d113-47b8-ad95-50c9464c80a3")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "72cbbb12-ef4a-4805-9a6d-62352f759708")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "65c016b6-4f23-41d1-b75c-721ca41f38ff")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -0.6985 -0.699)
+		(end 0.6985 -0.699)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "2afc7661-fdb3-4a40-8b8f-a3afed0d2228")
+	)
+	(fp_line
+		(start -0.6985 0.699001)
+		(end -0.6985 -0.699)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "1b6837f8-f5d3-420a-b3f4-7a4e64f5c0ad")
+	)
+	(fp_line
+		(start 0.6985 -0.699)
+		(end 0.6985 0.699001)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "d48a8b58-0e18-4cdb-b816-c39e2633cec3")
+	)
+	(fp_line
+		(start 0.6985 0.699001)
+		(end -0.6985 0.699001)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "38089c32-d148-4405-957d-8c8359fadc21")
+	)
+	(pad "1" thru_hole oval
+		(at 0 0)
+		(size 1.397 1.398)
+		(drill 0.75)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "3d8de504-f65b-4d86-8f3c-2f8e7c8abdc9")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/TP-1.5_TEST1.wrl" (offset (xyz 0 0 0)) (scale (xyz 0.3937007874 0.3937007874 0.3937007874)) (rotate (xyz 0 0 0)))
+)

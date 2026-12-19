@@ -1,0 +1,110 @@
+(footprint "0805_R16"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "R16"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(uuid "808687ba-caff-446e-b484-975bdb17283e")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Value" "13k"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "418e874d-9993-4c83-af88-5932fca86fc1")
+		(effects
+			(font
+				(size 0.44 0.44)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "261893fc-abdc-4f3a-93d0-3afcec81e3eb")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2ccdbb7a-04de-4a35-9e00-bcf04593955b")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -0.508 -1.4715)
+		(end 0.508 -1.4715)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "b2b245b9-2300-4a02-b5b4-a6f695880ed3")
+	)
+	(fp_line
+		(start -0.508 1.4715)
+		(end -0.508 -1.4715)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "6f427cb0-e0f1-408a-b528-b89e913eab47")
+	)
+	(fp_line
+		(start 0.508 -1.4715)
+		(end 0.508 1.4715)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "8a6fd726-39db-4348-8e87-12dafd8b54df")
+	)
+	(fp_line
+		(start 0.508 1.4715)
+		(end -0.508 1.4715)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "1c992eb5-93bd-49a6-93e7-fc4695c9ee94")
+	)
+	(pad "1" smd rect
+		(at 0 0.9)
+		(size 1.016 1.143)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "779c9cd8-1117-45df-8cc3-07ce70a7d674")
+	)
+	(pad "2" smd rect
+		(at 0 -0.9)
+		(size 1.016 1.143)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "44bf99ac-3011-4eac-b069-308ad5b54e45")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/0805_R16.wrl" (offset (xyz 0 0 0)) (scale (xyz 0.3937007874 0.3937007874 0.3937007874)) (rotate (xyz 0 0 0)))
+)

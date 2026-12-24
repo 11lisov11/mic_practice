@@ -1,5 +1,7 @@
 # МИК · исследовательский стенд асинхронного привода
 
+[Рукопись v3, PDF](docs/dissertation_2_9_3/MIC_dissertation_v3.pdf) · [Word](docs/dissertation_2_9_3/MIC_dissertation_v3.docx) · [План проверки перед защитой](docs/MIC_DEFENSE_RU.md)
+
 [Задачи Codex и рукопись](CODEX_TASKS_RU.md) · [План на месяц](docs/MIC_MONTH_CURRENT_RU.md)
 
 Ниже сохранено описание прежней сборки. STEVAL-IPM15B с сообщением о коротком замыкании исключён из текущего плана. Новые IPM05F ещё не проверены. Уставки защит в этой редакции не менялись.

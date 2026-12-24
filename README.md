@@ -2,7 +2,13 @@
 
 **Основной стенд на 24.12.2026** — две NUCLEO-G474RE, по одной на каждую заказанную IPM05F. Arduino Uno Q координирует работу и собирает данные. Первым планируется канал A. Совместная работа A+B пока рассматривается только в модели. Поставка и проверка комплектов не подтверждены.
 
-[Состав и статус оборудования](docs/MIC_HARDWARE_STATUS_RU.md) · [Совместимость A и B](docs/NUCLEO_AB_COMPATIBILITY_RU.md) · [Задачи Codex](https://github.com/11lisov11/mic_practice/blob/codex/current-basis-20261224/CODEX_TASKS_RU.md)
+[Состав и статус оборудования](docs/MIC_HARDWARE_STATUS_RU.md) · [Совместимость A и B](docs/NUCLEO_AB_COMPATIBILITY_RU.md) · [Задачи Codex](CODEX_TASKS_RU.md)
+
+[Рукопись v5, PDF](docs/dissertation_2_9_3/MIC_dissertation_v5.pdf) · [Word](docs/dissertation_2_9_3/MIC_dissertation_v5.docx) · [Источники расчётов и сборка](docs/MIC_REVISION_V5_RU.md)
+
+После отдельной калибровки режим +3 рад/с достигнут в моделировании. Проверка на стенде остаётся открытой. [Результаты по каждому пуску](https://github.com/11lisov11/mic_theory/blob/60f69a03f42b3524846a1336e70eb05cb992a9e0/research/mic_speed/tracking.csv)
+
+[Экспериментальная проверка](docs/MIC_DEFENSE_RU.md) · [Архив v3](docs/dissertation_2_9_3/MIC_dissertation_v3.pdf) · [План на месяц](docs/MIC_MONTH_CURRENT_RU.md)
 
 ## Прежняя сборка и результаты
 

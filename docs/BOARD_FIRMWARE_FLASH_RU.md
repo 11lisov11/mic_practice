@@ -1,5 +1,7 @@
 # Комплект прошивок MIC_AI
 
+> **Прежняя сборка.** Образы G431RB нельзя применять на G474RE. STEVAL-IPM15B исключена после сообщения о КЗ. [План для NUCLEO-G474RE](MIC_HARDWARE_STATUS_RU.md).
+
 > Этот документ описывает исторический комплект. Для 2111/2112 используйте [карточку стенда](bench-validation.md) и [опубликованные образы](https://github.com/11lisov11/mic_practice/releases/tag/v0.2.0-bench.1).
 
 Этот комплект предназначен для `NUCLEO-G431RB` (`STM32G431RBT6`), переходной платы `X-NUCLEO-IHM09M2`, силового модуля `STEVAL-IPM15B` и `Arduino UNO Q`. Это именно UNO Q: бинарник не подходит для классической Arduino Uno AVR.

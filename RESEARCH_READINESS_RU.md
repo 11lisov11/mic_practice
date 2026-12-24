@@ -1,5 +1,7 @@
 # Готовность проекта к научному исследованию
 
+> **Прежняя сборка.** Вывод о готовности относится к проверке от 26.07.2026. На каналы A и B он не распространяется. [План для NUCLEO-G474RE](docs/MIC_HARDWARE_STATUS_RU.md).
+
 Дата последней проверки низковольтного стенда: 2026-07-26.
 
 Текущий `bench_gate_report.py` возвращает `ready_for_active_pwm=true` для
@@ -130,7 +132,7 @@ MIC/FOC исследовательские серии в этот проход �
    Для текущего предзапускового этапа до активного PWM использовать `--profile bringup`.
    Для полного низковольтного этапа без требований HV/calibration/matrix использовать `--profile low_voltage`.
    Если `bench_gate_ready_for_active_pwm=false`, сначала выполнить `next_actions`
-   из readiness summary. Для текущего стенда ожидаемые физические шаги:
+   из readiness summary. Для стенда на дату проверки предполагались следующие шаги.
    `run_runtime_static_preflight` после отключения HV/J7 и разряда DC-шины,
    при повторе low-side HIGH — `run_static_low_isolation_preflight`, затем
    `run_uart_loopback` с отключенными от STM32 TX/RX и восстановление HMI/status.

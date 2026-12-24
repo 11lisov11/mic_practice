@@ -1,6 +1,6 @@
 # Поэтапная Сборка И Проверка MIC_AI REV 2.0
 
-> **Статус:** этапы ниже относятся к legacy-сборке Blue Pill. Для новой связки `NUCLEO-G431RB + X-NUCLEO-IHM09M2` сначала использовать [NUCLEO_G431_MIGRATION_RU.md](NUCLEO_G431_MIGRATION_RU.md); распиновки и питание двух вариантов не смешивать.
+> **Архив Blue Pill.** Последующий [вариант G431RB](NUCLEO_G431_MIGRATION_RU.md) также относится к прежнему стенду. Для [двух NUCLEO-G474RE и IPM05F](docs/MIC_HARDWARE_STATUS_RU.md) нужна отдельная проверка распиновки и питания. Сборку по этому документу не выполнять.
 
 Эта инструкция относится к схеме [MIC_AI_REV2_SCHEMATIC.pdf](output/pdf/MIC_AI_REV2_SCHEMATIC.pdf). Каждый этап выполняется только после успешного предыдущего.
 

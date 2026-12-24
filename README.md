@@ -1,6 +1,8 @@
 # МИК · исследовательский стенд асинхронного привода
 
-[Рукопись v4, PDF](docs/dissertation_2_9_3/MIC_dissertation_v4.pdf) · [Word](docs/dissertation_2_9_3/MIC_dissertation_v4.docx) · [Источники расчётов и сборка](docs/MIC_REVISION_V4_RU.md)
+[Рукопись v5, PDF](docs/dissertation_2_9_3/MIC_dissertation_v5.pdf) · [Word](docs/dissertation_2_9_3/MIC_dissertation_v5.docx) · [Источники расчётов и сборка](docs/MIC_REVISION_V5_RU.md)
+
+После отдельной калибровки режим +3 рад/с достигнут в моделировании. Проверка на стенде остаётся открытой. [Результаты по каждому пуску](https://github.com/11lisov11/mic_theory/blob/60f69a03f42b3524846a1336e70eb05cb992a9e0/research/mic_speed/tracking.csv)
 
 [Следующее задание](CODEX_TASKS_RU.md) · [Экспериментальная проверка](docs/MIC_DEFENSE_RU.md) · [Архив v3](docs/dissertation_2_9_3/MIC_dissertation_v3.pdf) · [Исходный план на месяц](docs/MIC_MONTH_CURRENT_RU.md)
 
